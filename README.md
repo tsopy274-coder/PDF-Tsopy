@@ -20,11 +20,11 @@ PDF-Tsopy — Free PDF Editor for Windows
 <p><b>Τοπικός επεξεργαστής PDF για Windows — χωρίς cloud, χωρίς συνδρομή.</b></p>
 
 [License: GPL v3](https://www.gnu.org/licenses/gpl-3.0)
-[Latest release](https://github.com/tsopy100/PDF-Tsopy/releases/latest)
+[Latest release](https://tsopy274-coder.github.io/PDF-Tsopy/releases/latest)
 [Platform](https://github.com/tsopy100/PDF-Tsopy)
 
-🌐 <a href="https://tsopy100.github.io/PDF-Tsopy/">Ιστοσελίδα</a> ·
-⬇ <a href="https://github.com/tsopy100/PDF-Tsopy/releases/latest">Λήψη</a> ·
+🌐 <a href="https://tsopy274-coder.github.io/PDF-Tsopy/">Ιστοσελίδα</a> ·
+⬇ <a href="https://tsopy274-coder.github.io/PDF-Tsopy/releases/latest">Λήψη</a> ·
 📋 <a href="CHANGELOG.md">Changelog</a> ·
 🇬🇧 <a href="#-english">English</a>
 </div>
