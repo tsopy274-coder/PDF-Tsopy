@@ -115,6 +115,6 @@ OCR για αναγνώριση κειμένου από σαρωμένα έγγ�
 <br>
 Developed by Haris Tsopelas
 <br>
-<a href="https://github.com/tsopy100">GitHub</a> ·
+<a href="https://github.com/tsopy274-coder">GitHub</a> ·
 <a href="https://tsopy274-coder.github.io/PDF-Tsopy/">Official Website</a>
 </p>
