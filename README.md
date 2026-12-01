@@ -1,5 +1,3 @@
-
-
 🇬🇧 English
 PDF-Tsopy — Free PDF Editor for Windows
 <div align="center">
@@ -29,6 +27,8 @@ PDF-Tsopy — Free PDF Editor for Windows
 <img src="screenshot3.png" alt="PDF-Tsopy - Conversion / OCR" width="800"/>
 
 </div>
+
+
 🇬🇧 English
 What is PDF-Tsopy?
 PDF-Tsopy is a free desktop PDF editor for Windows, designed to make working with PDF documents simple, powerful and accessible.
