@@ -1,16 +1,4 @@
-<div align="center">
 
-<img src="screenshot1.png" alt="PDF-Tsopy - Main window" width="800"/>
-
-<br><br>
-
-<img src="screenshot2.png" alt="PDF-Tsopy - Editing" width="800"/>
-
-<br><br>
-
-<img src="screenshot3.png" alt="PDF-Tsopy - Conversion / OCR" width="800"/>
-
-</div>
 
 🇬🇧 English
 PDF-Tsopy — Free PDF Editor for Windows
@@ -28,7 +16,19 @@ PDF-Tsopy — Free PDF Editor for Windows
 📋 <a href="CHANGELOG.md">Changelog</a> ·
 🇬🇧 <a href="#-english">English</a>
 </div>
+<div align="center">
 
+<img src="screenshot1.png" alt="PDF-Tsopy - Main window" width="800"/>
+
+<br><br>
+
+<img src="screenshot2.png" alt="PDF-Tsopy - Editing" width="800"/>
+
+<br><br>
+
+<img src="screenshot3.png" alt="PDF-Tsopy - Conversion / OCR" width="800"/>
+
+</div>
 🇬🇧 English
 What is PDF-Tsopy?
 PDF-Tsopy is a free desktop PDF editor for Windows, designed to make working with PDF documents simple, powerful and accessible.
