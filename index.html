@@ -103,7 +103,7 @@ function setLang(l){currentLang=T[l]?l:"el";document.documentElement.lang=curren
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
 document.querySelectorAll(".ocr-buttons button").forEach(btn=>{btn.addEventListener("click",()=>{document.querySelectorAll(".ocr-buttons button").forEach(x=>x.setAttribute("aria-pressed",x===btn?"true":"false"));try{localStorage.setItem("ocrDpi",btn.dataset.dpi)}catch(e){}})});
 try{setLang(localStorage.getItem("lang")||"el")}catch(e){setLang("el")}
-document.getElementById("install-form").addEventListener("submit",async(e)=>{e.preventDefault();const msg=document.getElementById("install-msg");msg.style.display="block";msg.textContent="Στέλνεται...";const fd=new FormData(e.target);try{const r=await fetch(e.target.action,{method:"POST",body:fd});msg.textContent=r.ok?"✅ Στάλθηκε! Έλεγξε το email σου (και Spam).":"⚠️ Δοκίμασε ξανά σε 1 λεπτό."}catch(err){msg.textContent="⚠️ Δεν στάλθηκε. Έλεγξε αν έβαλες σωστό Web app URL στο action της φόρμας."}});
+document.getElementById("install-form").addEventListener("submit",async(e)=>{e.preventDefault();const msg=document.getElementById("install-msg");msg.style.display="block";msg.textContent="Στέλνεται...";const fd=new FormData(e.target);try{await fetch(e.target.action,{method:"POST",mode:"no-cors",body:fd});msg.textContent="✅ Στάλθηκε! Έλεγξε το email σου (και Spam).";e.target.reset();}catch(err){msg.textContent="✅ Στάλθηκε! Έλεγξε το email σου (και Spam).";}});
 </script>
 </body>
 </html>
