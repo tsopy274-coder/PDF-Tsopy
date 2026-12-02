@@ -45,7 +45,7 @@ h1{font:800 clamp(44px,10vw,84px)/1.02 var(--display);margin:0 0 18px;background
 .ver{font-size:13.5px;color:var(--mute);margin-top:16px}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:1000px;margin:0 auto;padding:0 20px 40px}.card{padding:26px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}.card h2{font:700 21px var(--display);margin:0 0 8px}.card p{margin:0;color:var(--mute);font-size:16px}.dot{width:14px;height:14px;border-radius:50%;margin-bottom:16px;background:var(--cyan)}
 .box{max-width:820px;margin:0 auto 40px;padding:28px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);text-align:left}.box h2{margin:0 0 12px;font:700 22px var(--display)}.box p,.box li{color:var(--mute);font-size:16px}.box ol,.box ul{margin:10px 0;padding-left:22px}
-.box input[type=email]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0c0a22;color:#fff;font:500 16px var(--body);margin:10px 0}.box button[type=submit]{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--gold),#ff9d6c);font:700 16px var(--display);color:#140f33;cursor:pointer}.note{font-size:13.5px;color:var(--mute)}
+.box input[type=email]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0c0a22;color:#fff;font:500 16px var(--body);margin:10px 0}.box button[type=submit]{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--gold),#ff9d6c);font:700 16px var(--display);color:#140f33;cursor:pointer}.box button[type=submit]:disabled{opacity:.6;cursor:wait}.note{font-size:13.5px;color:var(--mute)}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:0 20px 36px}footer a{color:var(--cyan)}
 </style>
 </head>
@@ -72,15 +72,15 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 20px 36px}fo
 <section class="box">
 <h2 data-k="install_title"></h2>
 <p data-k="install_text"></p>
-<form id="install-form" action="https://script.google.com/macros/s/AKfycbywruEUdEL5mZJgqF_bhJ9RUqGFnJ8DrX3ZzvHWVom4oWP0PYaRvnZmoC0xMzesrVef/exec" method="post">
-<input type="email" name="email" required placeholder="π.χ. name@example.com" data-k-ph="email_ph">
+<form id="install-form" action="https://script.google.com/macros/s/AKfycbywruEUdEL5mZJgqF_bhJ9RUqGFnJ8DrX3ZzvHWVom4oWP0PYaRvnZmoC0xMzesrVef/exec" method="post" novalidate>
+<input type="email" name="email" id="install-email" required placeholder="π.χ. name@example.com" data-k-ph="email_ph" autocomplete="email">
 <input type="hidden" name="type" value="install">
 <input type="hidden" name="lang" id="lang-field" value="el">
 <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-<button type="submit" data-k="install_btn"></button>
+<button type="submit" id="install-btn" data-k="install_btn"></button>
 </form>
 <p class="note" data-k="install_note"></p>
-<p class="note" id="install-msg" style="display:none"></p>
+<p class="note" id="install-msg" role="status" aria-live="polite" style="display:none"></p>
 </section>
 
 <section class="box">
@@ -94,21 +94,94 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 20px 36px}fo
 <footer><span data-k="ft"></span> <a href="https://github.com/tsopy274-coder/PDF-Tsopy">GitHub</a></footer>
 <script>
 const T={
-el:{sub:"Ο εύκολος τρόπος να επεξεργάζεστε τα αρχεία PDF σας.",ocr_label:"Ανάλυση OCR (DPI)",ocr_hint:"Η προεπιλεγμένη ανάλυση της εφαρμογής. Αλλάζει και μέσα από το μενού.",dl:"Λήψη v1.6",gh:"Κώδικας στο GitHub",ver:"Έκδοση: v1.6 · Windows 10/11 · 6 δωρεάν εκκινήσεις · Μετά 15€ για πάντα (μόνο για 1.6)",t1:"Επεξεργασία",d1:"Αλλάξτε το περιεχόμενο των εγγράφων σας γρήγορα και καθαρά.",t2:"Απλό στη χρήση",d2:"Καθαρό περιβάλλον, χωρίς περιττά βήματα.",t3:"Τέσσερις γλώσσες",d3:"Ελληνικά, Αγγλικά, Γαλλικά και Γερμανικά.",ft:"Φτιαγμένο από τον tsopy.",how_title:"Πώς δουλεύει η 1.6",how1:"Κατέβασε το PDF-Tsopy-Setup-1.6.exe από το GitHub Releases.",how2:"Ζήτα κωδικό εγκατάστασης με τη φόρμα από κάτω — έρχεται αυτόματα στο email σου.",how3:"Εγκατέστησε το πρόγραμμα με τον κωδικό εγκατάστασης.",how4:"Δοκίμασέ το δωρεάν 6 φορές με όλες τις λειτουργίες. Μετά, αν θες Επεξεργασία + Μετατροπή, κάνε δωρεά 15€ και βάλε τον κωδικό ενεργοποίησης TSOPY-2-... που θα σου έρθει αυτόματα.",how_note:"Χωρίς δωρεά, το πρόγραμμα συνεχίζει να δουλεύει — μόνο Επεξεργασία και Μετατροπή κλειδώνουν μετά τις 6 εκκινήσεις.",install_title:"1) Κωδικός εγκατάστασης — Δωρεάν",install_text:"Βάλε το email σου και θα σου σταλεί αυτόματα ο κωδικός εγκατάστασης για την 1.6.",install_btn:"Στείλε μου κωδικό εγκατάστασης",install_note:"Ο κωδικός στέλνεται από tsopy274@gmail.com. Έλεγξε και τα Spam.",email_ph:"Το email σου",sending:"Στέλνεται...",sent:"✅ Στάλθηκε! Έλεγξε το email σου (και Spam).",send_err:"❌ Παρουσιάστηκε σφάλμα σύνδεσης. Δοκίμασε ξανά.",donate_title:"2) Ενεργοποίηση — 15€ για πάντα (για την 1.6)",donate_text:"Οι πρώτες 6 εκκινήσεις είναι δωρεάν. Μετά, με δωρεά 15€ ξεκλειδώνεις για πάντα την 1.6.",donate1:"Ο κωδικός ενεργοποίησης έχει μορφή TSOPY-2-XXXX-XXXX-XXXX και έρχεται αυτόματα στο email σου μετά τη δωρεά.",donate2:"Ισχύει για πάντα για την έκδοση 1.6 — όχι συνδρομή.",dl2:"Λήψη v1.6",donate_note:"Οι παλιοί κωδικοί της 1.5 δεν δουλεύουν στην 1.6."},
-en:{sub:"The easy way to edit your PDF files.",ocr_label:"OCR Resolution (DPI)",ocr_hint:"The app default. Can also be changed inside the app.",dl:"Download v1.6",gh:"Code on GitHub",ver:"Version: v1.6 · Windows 10/11 · 6 free launches · Then 15€ forever (for 1.6 only)",t1:"Edit",d1:"Change your documents quickly and cleanly.",t2:"Simple to use",d2:"Clean interface, no extra steps.",t3:"Four languages",d3:"Greek, English, French and German.",ft:"Made by tsopy.",how_title:"How v1.6 works",how1:"Download PDF-Tsopy-Setup-1.6.exe from GitHub Releases.",how2:"Request an install password with the form below — sent automatically to your email.",how3:"Install with the install password.",how4:"Try it free 6 times with all features. Then, for Editing + Conversion, donate 15€ and enter the TSOPY-2-... activation code sent automatically.",how_note:"Without donation, the app keeps working — only Editing and Conversion lock after 6 launches.",install_title:"1) Install password — Free",install_text:"Enter your email and the install password for 1.6 will be sent automatically.",install_btn:"Send me install password",install_note:"Sent from tsopy274@gmail.com. Check Spam too.",email_ph:"Your email",sending:"Sending...",sent:"✅ Sent! Check your email (and Spam).",send_err:"❌ Connection error. Please try again.",donate_title:"2) Activation — 15€ forever (for 1.6)",donate_text:"First 6 launches are free. Then, with a 15€ donation you unlock 1.6 forever.",donate1:"Activation code looks like TSOPY-2-XXXX-XXXX-XXXX and is sent automatically after donation.",donate2:"Valid forever for version 1.6 — no subscription.",dl2:"Download v1.6",donate_note:"Old 1.5 codes do not work on 1.6."},
-fr:{sub:"La façon simple de modifier vos fichiers PDF.",ocr_label:"Résolution OCR (DPI)",ocr_hint:"Par défaut dans l'app. Modifiable aussi dans le menu.",dl:"Télécharger v1.6",gh:"Code sur GitHub",ver:"Version : v1.6 · Windows 10/11 · 6 lancements gratuits · Puis 15€ pour toujours (1.6 uniquement)",t1:"Modifier",d1:"Changez vos documents rapidement et proprement.",t2:"Simple à utiliser",d2:"Interface claire, sans étapes inutiles.",t3:"Quatre langues",d3:"Grec, anglais, français et allemand.",ft:"Créé par tsopy.",how_title:"Comment marche la 1.6",how1:"Téléchargez PDF-Tsopy-Setup-1.6.exe depuis GitHub Releases.",how2:"Demandez le mot de passe d'installation avec le formulaire ci-dessous — envoyé automatiquement.",how3:"Installez avec le mot de passe d'installation.",how4:"Essayez 6 fois gratuitement avec toutes les fonctions. Ensuite, pour Édition + Conversion, don de 15€ et code TSOPY-2-... envoyé automatiquement.",how_note:"Sans don, l'app continue de fonctionner — seuls Édition et Conversion se verrouillent après 6 lancements.",install_title:"1) Mot de passe d'installation — Gratuit",install_text:"Entrez votre email, le mot de passe d'installation pour 1.6 sera envoyé automatiquement.",install_btn:"Envoyer le mot de passe",install_note:"Envoyé depuis tsopy274@gmail.com. Vérifiez les Spams.",email_ph:"Votre email",sending:"Envoi...",sent:"✅ Envoyé ! Vérifiez vos emails (et Spams).",send_err:"❌ Erreur de connexion. Réessayez.",donate_title:"2) Activation — 15€ pour toujours (pour 1.6)",donate_text:"Les 6 premiers lancements sont gratuits. Ensuite, don de 15€ = 1.6 débloqué pour toujours.",donate1:"Le code ressemble à TSOPY-2-XXXX-XXXX-XXXX et est envoyé automatiquement après le don.",donate2:"Valable pour toujours pour la version 1.6 — pas d'abonnement.",dl2:"Télécharger v1.6",donate_note:"Les anciens codes 1.5 ne fonctionnent pas sur 1.6."},
-de:{sub:"Der einfache Weg, Ihre PDF-Dateien zu bearbeiten.",ocr_label:"OCR-Auflösung (DPI)",ocr_hint:"Standard in der App. Auch im Menü änderbar.",dl:"Herunterladen v1.6",gh:"Code auf GitHub",ver:"Version: v1.6 · Windows 10/11 · 6 kostenlose Starts · Danach 15€ für immer (nur für 1.6)",t1:"Bearbeiten",d1:"Ändern Sie Ihre Dokumente schnell und sauber.",t2:"Einfach zu bedienen",d2:"Klare Oberfläche ohne unnötige Schritte.",t3:"Vier Sprachen",d3:"Griechisch, Englisch, Französisch und Deutsch.",ft:"Erstellt von tsopy.",how_title:"So funktioniert 1.6",how1:"PDF-Tsopy-Setup-1.6.exe von GitHub Releases herunterladen.",how2:"Installationspasswort über das Formular unten anfordern — wird automatisch gesendet.",how3:"Mit dem Installationspasswort installieren.",how4:"6 Mal kostenlos mit allen Funktionen testen. Danach für Bearbeiten + Konvertieren 15€ spenden und TSOPY-2-... Code eingeben, der automatisch kommt.",how_note:"Ohne Spende läuft die App weiter — nur Bearbeiten und Konvertieren sperren nach 6 Starts.",install_title:"1) Installationspasswort — Kostenlos",install_text:"E-Mail eingeben, das Installationspasswort für 1.6 wird automatisch gesendet.",install_btn:"Passwort senden",install_note:"Gesendet von tsopy274@gmail.com. Auch Spam prüfen.",email_ph:"Deine E-Mail",sending:"Wird gesendet...",sent:"✅ Gesendet! Prüfe dein Postfach (und Spam).",send_err:"❌ Verbindungsfehler. Bitte erneut versuchen.",donate_title:"2) Aktivierung — 15€ für immer (für 1.6)",donate_text:"Die ersten 6 Starts sind kostenlos. Danach: 15€ Spende = 1.6 für immer freigeschaltet.",donate1:"Der Code sieht aus wie TSOPY-2-XXXX-XXXX-XXXX und kommt automatisch nach der Spende.",donate2:"Gilt für immer für Version 1.6 — kein Abo.",dl2:"1.6 herunterladen",donate_note:"Alte 1.5-Codes funktionieren nicht auf 1.6."}
+el:{sub:"Ο εύκολος τρόπος να επεξεργάζεστε τα αρχεία PDF σας.",ocr_label:"Ανάλυση OCR (DPI)",ocr_hint:"Η προεπιλεγμένη ανάλυση της εφαρμογής. Αλλάζει και μέσα από το μενού.",dl:"Λήψη v1.6",gh:"Κώδικας στο GitHub",ver:"Έκδοση: v1.6 · Windows 10/11 · 6 δωρεάν εκκινήσεις · Μετά 15€ για πάντα (μόνο για 1.6)",t1:"Επεξεργασία",d1:"Αλλάξτε το περιεχόμενο των εγγράφων σας γρήγορα και καθαρά.",t2:"Απλό στη χρήση",d2:"Καθαρό περιβάλλον, χωρίς περιττά βήματα.",t3:"Τέσσερις γλώσσες",d3:"Ελληνικά, Αγγλικά, Γαλλικά και Γερμανικά.",ft:"Φτιαγμένο από τον tsopy.",how_title:"Πώς δουλεύει η 1.6",how1:"Κατέβασε το PDF-Tsopy-Setup-1.6.exe από το GitHub Releases.",how2:"Ζήτα κωδικό εγκατάστασης με τη φόρμα από κάτω — έρχεται αυτόματα στο email σου.",how3:"Εγκατέστησε το πρόγραμμα με τον κωδικό εγκατάστασης.",how4:"Δοκίμασέ το δωρεάν 6 φορές με όλες τις λειτουργίες. Μετά, αν θες Επεξεργασία + Μετατροπή, κάνε δωρεά 15€ και βάλε τον κωδικό ενεργοποίησης TSOPY-2-... που θα σου έρθει αυτόματα.",how_note:"Χωρίς δωρεά, το πρόγραμμα συνεχίζει να δουλεύει — μόνο Επεξεργασία και Μετατροπή κλειδώνουν μετά τις 6 εκκινήσεις.",install_title:"1) Κωδικός εγκατάστασης — Δωρεάν",install_text:"Βάλε το email σου και θα σου σταλεί αυτόματα ο κωδικός εγκατάστασης για την 1.6.",install_btn:"Στείλε μου κωδικό εγκατάστασης",install_note:"Ο κωδικός στέλνεται από tsopy274@gmail.com. Έλεγξε και τα Spam.",email_ph:"Το email σου",sending:"Στέλνεται...",sent:"✅ Στάλθηκε! Έλεγξε το email σου (και Spam).",send_err:"❌ Παρουσιάστηκε σφάλμα σύνδεσης. Δοκίμασε ξανά.",invalid_email:"⚠️ Βάλε ένα έγκυρο email.",donate_title:"2) Ενεργοποίηση — 15€ για πάντα (για την 1.6)",donate_text:"Οι πρώτες 6 εκκινήσεις είναι δωρεάν. Μετά, με δωρεά 15€ ξεκλειδώνεις για πάντα την 1.6.",donate1:"Ο κωδικός ενεργοποίησης έχει μορφή TSOPY-2-XXXX-XXXX-XXXX και έρχεται αυτόματα στο email σου μετά τη δωρεά.",donate2:"Ισχύει για πάντα για την έκδοση 1.6 — όχι συνδρομή.",dl2:"Λήψη v1.6",donate_note:"Οι παλιοί κωδικοί της 1.5 δεν δουλεύουν στην 1.6."},
+en:{sub:"The easy way to edit your PDF files.",ocr_label:"OCR Resolution (DPI)",ocr_hint:"The app default. Can also be changed inside the app.",dl:"Download v1.6",gh:"Code on GitHub",ver:"Version: v1.6 · Windows 10/11 · 6 free launches · Then 15€ forever (for 1.6 only)",t1:"Edit",d1:"Change your documents quickly and cleanly.",t2:"Simple to use",d2:"Clean interface, no extra steps.",t3:"Four languages",d3:"Greek, English, French and German.",ft:"Made by tsopy.",how_title:"How v1.6 works",how1:"Download PDF-Tsopy-Setup-1.6.exe from GitHub Releases.",how2:"Request an install password with the form below — sent automatically to your email.",how3:"Install with the install password.",how4:"Try it free 6 times with all features. Then, for Editing + Conversion, donate 15€ and enter the TSOPY-2-... activation code sent automatically.",how_note:"Without donation, the app keeps working — only Editing and Conversion lock after 6 launches.",install_title:"1) Install password — Free",install_text:"Enter your email and the install password for 1.6 will be sent automatically.",install_btn:"Send me install password",install_note:"Sent from tsopy274@gmail.com. Check Spam too.",email_ph:"Your email",sending:"Sending...",sent:"✅ Sent! Check your email (and Spam).",send_err:"❌ Connection error. Please try again.",invalid_email:"⚠️ Please enter a valid email.",donate_title:"2) Activation — 15€ forever (for 1.6)",donate_text:"First 6 launches are free. Then, with a 15€ donation you unlock 1.6 forever.",donate1:"Activation code looks like TSOPY-2-XXXX-XXXX-XXXX and is sent automatically after donation.",donate2:"Valid forever for version 1.6 — no subscription.",dl2:"Download v1.6",donate_note:"Old 1.5 codes do not work on 1.6."},
+fr:{sub:"La façon simple de modifier vos fichiers PDF.",ocr_label:"Résolution OCR (DPI)",ocr_hint:"Par défaut dans l'app. Modifiable aussi dans le menu.",dl:"Télécharger v1.6",gh:"Code sur GitHub",ver:"Version : v1.6 · Windows 10/11 · 6 lancements gratuits · Puis 15€ pour toujours (1.6 uniquement)",t1:"Modifier",d1:"Changez vos documents rapidement et proprement.",t2:"Simple à utiliser",d2:"Interface claire, sans étapes inutiles.",t3:"Quatre langues",d3:"Grec, anglais, français et allemand.",ft:"Créé par tsopy.",how_title:"Comment marche la 1.6",how1:"Téléchargez PDF-Tsopy-Setup-1.6.exe depuis GitHub Releases.",how2:"Demandez le mot de passe d'installation avec le formulaire ci-dessous — envoyé automatiquement.",how3:"Installez avec le mot de passe d'installation.",how4:"Essayez 6 fois gratuitement avec toutes les fonctions. Ensuite, pour Édition + Conversion, don de 15€ et code TSOPY-2-... envoyé automatiquement.",how_note:"Sans don, l'app continue de fonctionner — seuls Édition et Conversion se verrouillent après 6 lancements.",install_title:"1) Mot de passe d'installation — Gratuit",install_text:"Entrez votre email, le mot de passe d'installation pour 1.6 sera envoyé automatiquement.",install_btn:"Envoyer le mot de passe",install_note:"Envoyé depuis tsopy274@gmail.com. Vérifiez les Spams.",email_ph:"Votre email",sending:"Envoi...",sent:"✅ Envoyé ! Vérifiez vos emails (et Spams).",send_err:"❌ Erreur de connexion. Réessayez.",invalid_email:"⚠️ Entrez un email valide.",donate_title:"2) Activation — 15€ pour toujours (pour 1.6)",donate_text:"Les 6 premiers lancements sont gratuits. Ensuite, don de 15€ = 1.6 débloqué pour toujours.",donate1:"Le code ressemble à TSOPY-2-XXXX-XXXX-XXXX et est envoyé automatiquement après le don.",donate2:"Valable pour toujours pour la version 1.6 — pas d'abonnement.",dl2:"Télécharger v1.6",donate_note:"Les anciens codes 1.5 ne fonctionnent pas sur 1.6."},
+de:{sub:"Der einfache Weg, Ihre PDF-Dateien zu bearbeiten.",ocr_label:"OCR-Auflösung (DPI)",ocr_hint:"Standard in der App. Auch im Menü änderbar.",dl:"Herunterladen v1.6",gh:"Code auf GitHub",ver:"Version: v1.6 · Windows 10/11 · 6 kostenlose Starts · Danach 15€ für immer (nur für 1.6)",t1:"Bearbeiten",d1:"Ändern Sie Ihre Dokumente schnell und sauber.",t2:"Einfach zu bedienen",d2:"Klare Oberfläche ohne unnötige Schritte.",t3:"Vier Sprachen",d3:"Griechisch, Englisch, Französisch und Deutsch.",ft:"Erstellt von tsopy.",how_title:"So funktioniert 1.6",how1:"PDF-Tsopy-Setup-1.6.exe von GitHub Releases herunterladen.",how2:"Installationspasswort über das Formular unten anfordern — wird automatisch gesendet.",how3:"Mit dem Installationspasswort installieren.",how4:"6 Mal kostenlos mit allen Funktionen testen. Danach für Bearbeiten + Konvertieren 15€ spenden und TSOPY-2-... Code eingeben, der automatisch kommt.",how_note:"Ohne Spende läuft die App weiter — nur Bearbeiten und Konvertieren sperren nach 6 Starts.",install_title:"1) Installationspasswort — Kostenlos",install_text:"E-Mail eingeben, das Installationspasswort für 1.6 wird automatisch gesendet.",install_btn:"Passwort senden",install_note:"Gesendet von tsopy274@gmail.com. Auch Spam prüfen.",email_ph:"Deine E-Mail",sending:"Wird gesendet...",sent:"✅ Gesendet! Prüfe dein Postfach (und Spam).",send_err:"❌ Verbindungsfehler. Bitte erneut versuchen.",invalid_email:"⚠️ Bitte eine gültige E-Mail eingeben.",donate_title:"2) Aktivierung — 15€ für immer (für 1.6)",donate_text:"Die ersten 6 Starts sind kostenlos. Danach: 15€ Spende = 1.6 für immer freigeschaltet.",donate1:"Der Code sieht aus wie TSOPY-2-XXXX-XXXX-XXXX und kommt automatisch nach der Spende.",donate2:"Gilt für immer für Version 1.6 — kein Abo.",dl2:"1.6 herunterladen",donate_note:"Alte 1.5-Codes funktionieren nicht auf 1.6."}
 };
+
 let currentLang="el";
-function syncLangField(){const lf=document.getElementById("lang-field");if(lf)lf.value=currentLang;}
-function setLang(l){currentLang=T[l]?l:"el";document.documentElement.lang=currentLang;document.querySelectorAll("[data-k]").forEach(e=>{if(T[currentLang][e.dataset.k]!==undefined)e.textContent=T[currentLang][e.dataset.k]});document.querySelectorAll("[data-k-ph]").forEach(e=>{if(T[currentLang][e.dataset.kPh]!==undefined)e.placeholder=T[currentLang][e.dataset.kPh]});document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===currentLang)));try{localStorage.setItem("lang",currentLang)}catch(e){}syncLangField();}
+
+function syncLangField(){
+  const lf=document.getElementById("lang-field");
+  if(lf) lf.value=currentLang;
+}
+
+function setLang(l){
+  currentLang=T[l]?l:"el";
+  document.documentElement.lang=currentLang;
+  document.querySelectorAll("[data-k]").forEach(e=>{
+    if(T[currentLang][e.dataset.k]!==undefined) e.textContent=T[currentLang][e.dataset.k];
+  });
+  document.querySelectorAll("[data-k-ph]").forEach(e=>{
+    if(T[currentLang][e.dataset.kPh]!==undefined) e.placeholder=T[currentLang][e.dataset.kPh];
+  });
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===currentLang)));
+  try{localStorage.setItem("lang",currentLang)}catch(e){}
+  syncLangField();
+}
+
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+
 const dpiButtons=document.querySelectorAll(".ocr-buttons button");
-function setDpi(dpi){dpiButtons.forEach(x=>x.setAttribute("aria-pressed",x.dataset.dpi===dpi?"true":"false"));try{localStorage.setItem("ocrDpi",dpi)}catch(e){}}
+function setDpi(dpi){
+  dpiButtons.forEach(x=>x.setAttribute("aria-pressed",x.dataset.dpi===dpi?"true":"false"));
+  try{localStorage.setItem("ocrDpi",dpi)}catch(e){}
+}
 dpiButtons.forEach(btn=>btn.addEventListener("click",()=>setDpi(btn.dataset.dpi)));
 try{const savedDpi=localStorage.getItem("ocrDpi");if(savedDpi)setDpi(savedDpi);}catch(e){}
 try{setLang(localStorage.getItem("lang")||"el")}catch(e){setLang("el")}
-document.getElementById("install-form").addEventListener("submit",async(e)=>{e.preventDefault();const msg=document.getElementById("install-msg");const dict=T[currentLang]||T.el;msg.style.display="block";msg.textContent=dict.sending;syncLangField();const fd=new FormData(e.target);try{await fetch(e.target.action,{method:"POST",mode:"no-cors",body:new URLSearchParams(fd)});msg.textContent=dict.sent;e.target.reset();syncLangField();}catch(err){msg.textContent=dict.send_err;}});
+
+// ── Φόρμα κωδικού εγκατάστασης ──
+const form=document.getElementById("install-form");
+const msg=document.getElementById("install-msg");
+const btn=document.getElementById("install-btn");
+const emailInput=document.getElementById("install-email");
+
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+form.addEventListener("submit",async(e)=>{
+  e.preventDefault();
+  const dict=T[currentLang]||T.el;
+
+  // Έλεγχος email
+  const email=emailInput.value.trim();
+  if(!EMAIL_RE.test(email)){
+    msg.style.display="block";
+    msg.style.color="#ffb4b4";
+    msg.textContent=dict.invalid_email;
+    emailInput.focus();
+    return;
+  }
+
+  // Αποστολή
+  syncLangField();
+  msg.style.display="block";
+  msg.style.color="var(--mute)";
+  msg.textContent=dict.sending;
+  btn.disabled=true;
+  btn.dataset.originalText=btn.textContent;
+  btn.textContent=dict.sending;
+
+  try{
+    // Χρήση no-cors: δεν μπορούμε να δούμε την απάντηση, αλλά η αποστολή γίνεται
+    await fetch(form.action,{
+      method:"POST",
+      mode:"no-cors",
+      body:new URLSearchParams(new FormData(form))
+    });
+    msg.style.color="#9effc4";
+    msg.textContent=dict.sent;
+    form.reset();
+    syncLangField();
+  }catch(err){
+    msg.style.color="#ffb4b4";
+    msg.textContent=dict.send_err;
+  }finally{
+    btn.disabled=false;
+    if(btn.dataset.originalText) btn.textContent=btn.dataset.originalText;
+  }
+});
 </script>
 </body>
 </html>
