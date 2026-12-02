@@ -25,6 +25,10 @@
 
 <img src="screenshot3.png" alt="PDF-Tsopy - Μετατροπή / OCR" width="800"/>
 
+<br><br>
+
+<img src="screenshot4.png" alt="PDF-Tsopy - Ενεργοποιημένο / OCR" width="800"/>
+
 </div>
 
 ---
