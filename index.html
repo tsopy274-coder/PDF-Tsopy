@@ -164,16 +164,34 @@ form.addEventListener("submit",async(e)=>{
   btn.textContent=dict.sending;
 
   try{
-    // Χρήση no-cors: δεν μπορούμε να δούμε την απάντηση, αλλά η αποστολή γίνεται
-    await fetch(form.action,{
+    // text/plain → δεν ενεργοποιεί CORS preflight
+    const body=new URLSearchParams(new FormData(form)).toString();
+    const res=await fetch(form.action,{
       method:"POST",
-      mode:"no-cors",
-      body:new URLSearchParams(new FormData(form))
+      headers:{"Content-Type":"text/plain;charset=UTF-8"},
+      body:body,
+      redirect:"follow"
     });
-    msg.style.color="#9effc4";
-    msg.textContent=dict.sent;
-    form.reset();
-    syncLangField();
+
+    // Διαβάζουμε την πραγματική απάντηση
+    const text=(await res.text()).trim();
+
+    if(text==="OK"){
+      msg.style.color="#9effc4";
+      msg.textContent=dict.sent;
+      form.reset();
+      syncLangField();
+    }else if(text==="NO_EMAIL"){
+      msg.style.color="#ffb4b4";
+      msg.textContent=dict.invalid_email;
+    }else if(text==="NO_PASSWORD_CONFIG"){
+      msg.style.color="#ffb4b4";
+      msg.textContent=dict.send_err;
+    }else{
+      // Άγνωστη απάντηση (πιθανώς ERROR)
+      msg.style.color="#ffb4b4";
+      msg.textContent=dict.send_err;
+    }
   }catch(err){
     msg.style.color="#ffb4b4";
     msg.textContent=dict.send_err;
