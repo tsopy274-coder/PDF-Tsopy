@@ -48,6 +48,8 @@ h1{font:800 clamp(44px,10vw,84px)/1.02 var(--display);margin:0 0 18px;background
 .box input[type=email]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0c0a22;color:#fff;font:500 16px var(--body);margin:10px 0}.box button[type=submit]{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--gold),#ff9d6c);font:700 16px var(--display);color:#140f33;cursor:pointer}.note{font-size:13.5px;color:var(--mute)}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:0 20px 36px}footer a{color:var(--cyan)}
 </style>
+<!-- PayPal SDK (1ο μέρος) -->
+<script src="https://www.paypal.com/sdk/js?client-id=BAAeSNvMPv-Tcjv-DByr0i_lwL_WbGHv9f24E6fMgfk7mDQxxK3HVCiddT080VJj0xQac68lkVMhdE3TLI&components=hosted-buttons&disable-funding=venmo&currency=EUR"></script>
 </head>
 <body>
 <div class="orb o1"></div><div class="orb o2"></div>
@@ -72,7 +74,6 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 20px 36px}fo
 <section class="box">
 <h2 data-k="install_title"></h2>
 <p data-k="install_text"></p>
-<!-- ΒΑΛΕ ΕΔΩ ΤΟ ΔΙΚΟ ΣΟΥ WEB APP URL ΑΠΟ ΤΟ DEPLOYMENT VERSION 5 -->
 <form id="install-form" action="https://script.google.com/macros/s/AKfycbwHxQYgpOybqQaEFeUpu70zJO6M5KqLDTa76ecePorLmL1xtgew1iWtL1MrjEqojFhe/exec" method="post">
 <input type="email" name="email" required placeholder="π.χ. name@example.com" data-k-ph="email_ph">
 <input type="hidden" name="type" value="install">
@@ -86,7 +87,14 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 20px 36px}fo
 <h2 data-k="donate_title"></h2>
 <p data-k="donate_text"></p>
 <ul><li data-k="donate1"></li><li data-k="donate2"></li></ul>
-<div class="cta" style="margin-top:18px"><a class="btn primary" href="https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest" rel="noopener" data-k="dl2"></a></div>
+<!-- PayPal Hosted Buttons (2ο μέρος) -->
+<div id="paypal-container-R37MGGTFJYWKA" style="margin-top:18px"></div>
+<script>
+paypal.HostedButtons({
+  hostedButtonId: "R37MGGTFJYWKA",
+}).render("#paypal-container-R37MGGTFJYWKA")
+</script>
+<p class="note" style="margin-top:18px">Μετά την πληρωμή, <a href="https://docs.google.com/forms/d/e/1FAIpQLScVdq8Q8_DxqVzvFBLjB8hHDDB1Nm2hIVuJUK-Ko3uhgTeVxw/viewform" target="_blank" rel="noopener">συμπλήρωσε τη φόρμα με το Transaction ID</a> για να λάβεις αυτόματα τους κωδικούς.</p>
 <p class="note" data-k="donate_note"></p>
 </section>
 </main>
