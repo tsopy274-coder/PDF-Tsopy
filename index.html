@@ -124,17 +124,17 @@ document.getElementById("install-form").addEventListener("submit", async (e) => 
   params.append("type", "install");
 
   try {
-    const r = await fetch(e.target.action, {
+    // Χρησιμοποιούμε mode: "no-cors" για να παρακάμψουμε το CORS του Google Apps Script
+    await fetch(e.target.action, {
       method: "POST",
+      mode: "no-cors", 
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: params
     });
-    const text = await r.text();
-    if (text.indexOf("OK_INSTALL_SENT") !== -1) {
-      msg.textContent = "✅ Στάλθηκε! Έλεγξε το email σου (και Spam).";
-    } else {
-      msg.textContent = "⚠️ Σφάλμα: " + text;
-    }
+    
+    // Επειδή με το no-cors δεν μπορούμε να διαβάσουμε την απάντηση, 
+    // εμφανίζουμε μήνυμα επιτυχίας αφού το αίτημα έφυγε χωρίς σφάλμα δικτύου.
+    msg.textContent = "✅ Το αίτημα στάλθηκε! Έλεγξε το email σου (και Spam).";
   } catch (err) {
     msg.textContent = "⚠️ Δεν στάλθηκε. Έλεγξε αν έβαλες σωστό Web app URL στο action της φόρμας.";
   }
