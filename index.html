@@ -122,12 +122,11 @@ document.getElementById("install-form").addEventListener("submit", async (e) => 
   params.append("email", email);
   params.append("type", "install");
 
-  try {
-    const r = await fetch(e.target.action, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: params
-    });
+const r = await fetch(e.target.action, {
+  method: "POST",
+  headers: { "Content-Type": "text/plain;charset=utf-8" },
+  body: JSON.stringify({ email: email, type: "install" })
+});
     const text = await r.text();
     if (text.indexOf("OK_INSTALL_SENT") !== -1) {
       msg.textContent = "✅ Στάλθηκε! Έλεγξε το email σου (και Spam).";
