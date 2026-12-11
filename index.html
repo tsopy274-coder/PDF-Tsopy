@@ -111,6 +111,7 @@ function setLang(l){currentLang=T[l]?l:"el";document.documentElement.lang=curren
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
 document.querySelectorAll(".ocr-buttons button").forEach(btn=>{btn.addEventListener("click",()=>{document.querySelectorAll(".ocr-buttons button").forEach(x=>x.setAttribute("aria-pressed",x===btn?"true":"false"));try{localStorage.setItem("ocrDpi",btn.dataset.dpi)}catch(e){}})});
 try{setLang(localStorage.getItem("lang")||"el")}catch(e){setLang("el")}
+
 document.getElementById("install-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const msg = document.getElementById("install-msg");
@@ -122,11 +123,12 @@ document.getElementById("install-form").addEventListener("submit", async (e) => 
   params.append("email", email);
   params.append("type", "install");
 
-const r = await fetch(e.target.action, {
-  method: "POST",
-  headers: { "Content-Type": "text/plain;charset=utf-8" },
-  body: JSON.stringify({ email: email, type: "install" })
-});
+  try {
+    const r = await fetch(e.target.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: params
+    });
     const text = await r.text();
     if (text.indexOf("OK_INSTALL_SENT") !== -1) {
       msg.textContent = "✅ Στάλθηκε! Έλεγξε το email σου (και Spam).";
