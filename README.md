@@ -42,7 +42,7 @@
 
 Χωρίς συνδρομές. Χωρίς υποχρεωτικό cloud. Τα αρχεία σου παραμένουν στον υπολογιστή σου.
 
-* **Δοκιμή:** Οι πρώτες 6 εκκινήσεις είναι δωρεάν, με όλες τις λειτουργίες.
+* **Δοκιμή:** Οι πρώτες 20 εκκινήσεις είναι δωρεάν, με όλες τις λειτουργίες.
 * **Μετά τη δοκιμή:** Δωρεά 15€ — για πάντα, για την έκδοση 1.6. Με κωδικό ενεργοποίησης ξεκλειδώνουν η **Επεξεργασία** και η **Μετατροπή**.
 
 ### ✨ Βασικές λειτουργίες
@@ -86,7 +86,7 @@ Built with **Python**, **PyQt6**, and **PyMuPDF**, it combines PDF editing, conv
 
 No cloud uploads. No subscription. Your documents stay on your computer.
 
-* **Trial:** First 6 launches are free, with all features.
+* **Trial:** First 20 launches are free, with all features.
 * **After trial:** 15€ donation — forever, for version 1.6. **Edit** and **Convert** unlock with an activation code.
 
 ### ✨ Key Features
