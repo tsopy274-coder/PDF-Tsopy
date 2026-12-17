@@ -2,49 +2,49 @@
 <img src="gear.png" alt="PDF-Tsopy logo" width="150"/>
 <h1>PDF-Tsopy</h1>
 <p><b>Τοπικός επεξεργαστής PDF για Windows — χωρίς cloud, χωρίς συνδρομή.</b></p>
-
+ 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Latest Release](https://img.shields.io/github/v/release/tsopy274-coder/PDF-Tsopy?label=Release)](https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-informational)](https://github.com/tsopy274-coder/PDF-Tsopy)
-
-🌐 <a href="https://tsopy274-coder.github.io/PDF-Tsopy/">Ιστοσελίδα</a> ·
+ 
+🌐 <a href="https://pdf-tsopy.gr/">Ιστοσελίδα</a> ·
 ⬇ <a href="https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest">Λήψη</a> ·
 📋 <a href="CHANGELOG.md">Changelog</a> ·
 🇬🇧 <a href="#english">English</a>
 </div>
-
+ 
 <div align="center">
-
+ 
 <img src="screenshot1.png" alt="PDF-Tsopy - Κύριο παράθυρο" width="800"/>
-
+ 
 <br><br>
-
+ 
 <img src="screenshot2.png" alt="PDF-Tsopy - Επεξεργασία" width="800"/>
-
+ 
 <br><br>
-
+ 
 <img src="screenshot3.png" alt="PDF-Tsopy - Μετατροπή / OCR" width="800"/>
-
+ 
 <br><br>
-
+ 
 <img src="screenshot4.png" alt="PDF-Tsopy - Ενεργοποιημένο / OCR" width="800"/>
-
+ 
 </div>
-
+ 
 ---
-
+ 
 ## 🇬🇷 Ελληνικά
-
+ 
 ### Τι είναι το PDF-Tsopy;
 Το **PDF-Tsopy** είναι ένα πρόγραμμα επεξεργασίας PDF για Windows, σχεδιασμένο για εύκολη, γρήγορη και ολοκληρωμένη διαχείριση εγγράφων PDF.
-
+ 
 Δημιουργήθηκε με **Python**, **PyQt6** και **PyMuPDF** και συγκεντρώνει εργαλεία επεξεργασίας, μετατροπής, OCR, σχολιασμού και προστασίας εγγράφων σε μία εφαρμογή.
-
+ 
 Χωρίς συνδρομές. Χωρίς υποχρεωτικό cloud. Τα αρχεία σου παραμένουν στον υπολογιστή σου.
-
+ 
 * **Δοκιμή:** Οι πρώτες 20 εκκινήσεις είναι δωρεάν, με όλες τις λειτουργίες.
-* **Μετά τη δοκιμή:** Δωρεά 15€ — για πάντα, για την έκδοση 1.6. Με κωδικό ενεργοποίησης ξεκλειδώνουν η **Επεξεργασία** και η **Μετατροπή**.
-
+* **Μετά τη δοκιμή:** Άδεια χρήσης 15€ — για πάντα, για την 1.6 και όλες τις επόμενες εκδόσεις. Με κωδικό ενεργοποίησης ξεκλειδώνουν η **Επεξεργασία** και η **Μετατροπή**. Η προβολή, η εκτύπωση, η αναζήτηση, τα σχόλια, η διαχείριση σελίδων και η προστασία με κωδικό μένουν δωρεάν.
+ 
 ### ✨ Βασικές λειτουργίες
 * Άνοιγμα, προβολή, περιστροφή και αναζήτηση PDF.
 * Επεξεργασία κειμένου και εικόνων.
@@ -58,39 +58,44 @@
 * Συμπίεση PDF.
 * Σάρωση μέσω WIA και Canon IJ Scan Utility.
 * Εκτύπωση με επιλογές διπλής όψης και χρώματος.
+* Αντικατάσταση, διαγραφή και εξαγωγή εικόνων μέσα στο PDF, με επιλογή προσαρμογής στην περιοχή.
+* Αρίθμηση σελίδων και σελιδοδείκτες στη συγχώνευση.
+* Ανάγνωση κειμένου με φωνή (ελληνικά, αγγλικά, γερμανικά, γαλλικά) — online με φωνές Microsoft Edge ή offline με φωνές των Windows.
+* Προστασία με κωδικό και δικαιώματα (εκτύπωση, αντιγραφή, επεξεργασία).
 * Ταυτόχρονη εργασία με πολλαπλά έγγραφα.
-
+ 
 ### 🌍 Διαθέσιμες γλώσσες
 Ελληνικά, Αγγλικά, Γαλλικά και Γερμανικά.
-
+ 
 ### 📥 Λήψη και Εγκατάσταση
 1. Επισκέψου τη σελίδα [Releases](https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest).
-2. Κατέβασε το `PDF-Tsopy-Setup-1.6.exe`.
-3. Ζήτησε τον κωδικό εγκατάστασης από τη [σελίδα του έργου](https://tsopy274-coder.github.io/PDF-Tsopy/) ή μέσω email στο `tsopy274@gmail.com`.
+2. Κατέβασε το `PDF-Tsopy-Setup-<έκδοση>.exe` (η τελευταία έκδοση).
+3. Ζήτησε τον κωδικό εγκατάστασης από τη [σελίδα του έργου](https://pdf-tsopy.gr/) ή μέσω email στο `tsopy274@gmail.com`.
 4. Εκτέλεσε την εγκατάσταση και πληκτρολόγησε τον κωδικό εγκατάστασης.
-5. Για πλήρη ενεργοποίηση (15€ — για πάντα, v1.6), κάνε δωρεά μέσω PayPal και θα λάβεις τον κωδικό ενεργοποίησης `TSOPY-2-XXXX-XXXX-XXXX` στο email σου.
-
+5. Για πλήρη ενεργοποίηση (άδεια χρήσης 15€ — για πάντα, για την 1.6 και όλες τις επόμενες εκδόσεις), πλήρωσε μέσω PayPal και θα λάβεις τον κωδικό ενεργοποίησης `TSOPY-3-XXXX-XXXX-XXXX` στο email σου. Η ενεργοποίηση γίνεται με μία σύνδεση στο internet και ο κωδικός ισχύει για 1 υπολογιστή.
+ 
 ### 🔒 Απόρρητο & Απαιτήσεις Συστήματος
 * Τα αρχεία PDF επεξεργάζονται τοπικά στον υπολογιστή σου, χωρίς υποχρεωτικό cloud.
+* Η ανάγνωση με online φωνές στέλνει το κείμενο της σελίδας σε υπηρεσία της Microsoft· για εμπιστευτικά έγγραφα διάλεξε τη λειτουργία Offline.
 * Απαιτεί **Windows 10 ή Windows 11 (64-bit)**.
 * Διανέμεται με άδεια **GNU GPL v3.0** (βλ. `LICENSE`).
-
+ 
 ---
-
+ 
 ## English
-
+ 
 ### What is PDF-Tsopy?
 **PDF-Tsopy** is a desktop PDF editor for Windows, designed to make working with PDF documents simple, powerful, and accessible.
-
+ 
 Built with **Python**, **PyQt6**, and **PyMuPDF**, it combines PDF editing, conversion, OCR, annotation, and document management tools in one application.
-
+ 
 No cloud uploads. No subscription. Your documents stay on your computer.
-
+ 
 * **Trial:** First 20 launches are free, with all features.
-* **After trial:** 15€ donation — forever, for version 1.6. **Edit** and **Convert** unlock with an activation code.
-
+* **After trial:** 15€ licence — forever, for 1.6 and all future versions. **Edit** and **Convert** unlock with an activation code. Viewing, printing, search, comments, page management and password protection stay free.
+ 
 ### ✨ Key Features
-
+ 
 | Category | Features |
 | :--- | :--- |
 | **PDF Viewer** | Open, zoom, rotate, search, and print |
@@ -100,31 +105,34 @@ No cloud uploads. No subscription. Your documents stay on your computer.
 | **Office Conversion** | OCR to Word and Excel |
 | **Annotations** | Highlight, underline, strikethrough, and notes |
 | **Page Management** | Merge, split, insert, reverse, crop, and resize |
-| **Security** | Password encryption and decryption |
+| **Security** | Password encryption and decryption, with permissions (print, copy, edit) |
 | **Compression** | Reduce PDF file size |
 | **Digital Workflow** | Add signatures |
 | **Scanning** | WIA and Canon IJ Scan Utility |
 | **Printing** | Duplex, color, and page-range options |
+| **Images** | Replace, delete and export images inside a PDF |
+| **Read aloud** | Greek, English, German and French voices, online (Microsoft Edge voices) or offline (Windows voices) |
 | **Multi-document** | Work with multiple PDF tabs |
 | **Languages** | Greek, English, French, and German |
-
+ 
 ### 📥 Download & Installation
 1. Visit the [Releases page](https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest).
-2. Download `PDF-Tsopy-Setup-1.6.exe`.
-3. Request your installation password from the [project page](https://tsopy274-coder.github.io/PDF-Tsopy/) or by emailing `tsopy274@gmail.com`.
+2. Download `PDF-Tsopy-Setup-<version>.exe` (the latest release).
+3. Request your installation password from the [project page](https://pdf-tsopy.gr/) or by emailing `tsopy274@gmail.com`.
 4. Run the installer and enter the installation password.
-5. For full activation (15€ — forever, v1.6), donate via PayPal and receive your activation code `TSOPY-2-XXXX-XXXX-XXXX` by email.
-
+5. For full activation (15€ licence — forever, for 1.6 and all future versions), pay via PayPal and receive your activation code `TSOPY-3-XXXX-XXXX-XXXX` by email. Activation needs a one-time internet connection and the code works on 1 computer.
+ 
 ### 🔒 Privacy First & System Requirements
 * Your PDF files are processed locally on your computer without requiring cloud upload.
+* Online read-aloud sends the page text to a Microsoft service; for confidential documents choose Offline mode.
 * Requires **Windows 10 or Windows 11 (64-bit)**.
 * Licensed under **GNU General Public License v3.0** (`LICENSE`).
-
+ 
 ### ⭐ Support the Project
 * Star this repository on GitHub.
 * Share it with friends and colleagues.
 * Report bugs or suggest improvements via GitHub Issues.
-
+ 
 <p align="center">
 <b>PDF-Tsopy</b>
 <br>
@@ -133,3 +141,4 @@ Developed by Haris Tsopelas
 <a href="https://github.com/tsopy274-coder">GitHub</a> ·
 <a href="https://tsopy274-coder.github.io/PDF-Tsopy/">Official Website</a>
 </p>
+ 
