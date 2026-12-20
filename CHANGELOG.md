@@ -5,24 +5,31 @@ All notable changes to PDF-Tsopy are documented here.
 
 ---
 
-## [1.6.5] — 2026-12-10
+## [1.7.0] — 2026-12-20
 
-### 🇬🇷 Ελληνικά
+### Ελληνικά
 
-**Έκδοση 1.6.5 — Τρέχουσα έκδοση**
+**Έκδοση 1.7.0 — Τρέχουσα έκδοση**
 
-* **Δοκιμή:** Οι πρώτες **20 εκκινήσεις** είναι δωρεάν, με όλες τις λειτουργίες.
-* **Ενεργοποίηση:** Δωρεά **15€ — για πάντα, μόνο για την 1.6.5**. Όχι συνδρομή.
-* Κωδικός ενεργοποίησης μορφής `TSOPY-2-XXXX-XXXX-XXXX` — έρχεται αυτόματα στο email μετά τη δωρεά: [https://paypal.me/tsopy](https://paypal.me/tsopy)
-* Κωδικοί προηγούμενων εκδόσεων **δεν** δουλεύουν στην 1.6.5.
-* Χωρίς δωρεά, το πρόγραμμα συνεχίζει να δουλεύει — μόνο **Επεξεργασία** και **Μετατροπή** κλειδώνουν μετά τις 20 εκκινήσεις.
+Άδεια χρήσης και δοκιμή:
+* Οι πρώτες **20 εκκινήσεις** είναι δωρεάν, με όλες τις λειτουργίες.
+* Άδεια **15 € (PayPal)** — εφάπαξ, χωρίς συνδρομή. Ισχύει για την τρέχουσα και τις επόμενες εκδόσεις.
+* Κωδικός ενεργοποίησης μορφής `TSOPY-3-XXXX-XXXX-XXXX`. Η ενεργοποίηση γίνεται online και ο κάθε κωδικός ισχύει για 1 υπολογιστή.
+* Οι παλιοί κωδικοί `TSOPY-2` συνεχίζουν να δουλεύουν.
+* Χωρίς άδεια το πρόγραμμα συνεχίζει να δουλεύει — μόνο οι καρτέλες **Επεξεργασία** και **Μετατροπή** κλειδώνουν μετά τις 20 εκκινήσεις.
+* Ο κωδικός εγκατάστασης στέλνεται δωρεάν με email από την ιστοσελίδα.
 
-**Λήψη:**
-* `PDF-Tsopy-Setup-1.6.5.exe`
-* SHA-256: `C7DCC992EE7EB1BEBDD9FFFA14723729C068780F3368BA75F5C481EACD7AEB42`
-* [Releases](https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest) · [Ιστοσελίδα](https://tsopy274-coder.github.io/PDF-Tsopy/)
+Νέα και διορθώσεις:
+* **OCR:** Διορθώθηκε σοβαρό σφάλμα στα ελληνικά. Στα σκαναρισμένα PDF που γίνονταν «αναζητήσιμα», τα ελληνικά γράμματα αντικαθίσταντο στο κρυφό κείμενο με «·». Πλέον η αναζήτηση, η αντιγραφή και η ανάγνωση φωνής δουλεύουν κανονικά. Τα PDF που είχαν γίνει αναζητήσιμα με παλαιότερη έκδοση πρέπει να περάσουν OCR ξανά από το αρχικό σκαναρισμένο αρχείο.
+* **Ανάγνωση φωνής:** σταθερότερη επιλογή φωνής ανά σελίδα, λιγότερες διακοπές, και σωστή εκφώνηση αριθμών, λιστών, ευρώ (€) και ποσοστών (%) στα ελληνικά.
+* **Εγχειρίδιο χρήσης** σε 4 γλώσσες (PDF) στην ιστοσελίδα pdf-tsopy.gr.
 
-**Λειτουργίες:**
+Λήψη και έλεγχος:
+* Επίσημη λήψη: https://pdf-tsopy.gr
+* Το SHA-256 του installer αναγράφεται στη σελίδα λήψης και στο GitHub Releases.
+* Απαιτεί Windows 10 / 11 (64-bit).
+
+Λειτουργίες:
 * Επεξεργασία κειμένου και εικόνων, υδατογράφημα, υπογραφή
 * OCR — αναγνώριση κειμένου από σαρωμένα έγγραφα, επιλογή DPI (300 / 400 / 500 / 600)
 * Μετατροπή PDF σε Word, Excel, εικόνες, κείμενο και Markdown
@@ -33,40 +40,46 @@ All notable changes to PDF-Tsopy are documented here.
 * Εκτύπωση με διπλή όψη και χρώμα, πολλαπλά έγγραφα / tabs
 * 4 γλώσσες: Ελληνικά, Αγγλικά, Γαλλικά, Γερμανικά
 * Τοπική επεξεργασία — χωρίς υποχρεωτικό cloud
-* Απαιτεί Windows 10 / 11 (64-bit)
 
 ### English
 
-**Version 1.6.5 — Current release**
+**Version 1.7.0 — Current release**
 
-* **Trial:** First **20 launches** are free, with all features.
-* **Activation:** **15€ donation — forever, for 1.6.5 only**. No subscription.
-* Activation code format `TSOPY-2-XXXX-XXXX-XXXX` — sent automatically by email after donation: [https://paypal.me/tsopy](https://paypal.me/tsopy)
-* Codes from previous versions do **not** work on 1.6.5.
-* Without donation, the app keeps working — only **Edit** and **Convert** lock after 20 launches.
+License and trial:
+* The first **20 launches** are free, with all features.
+* **15 € licence (PayPal)** — one-time, no subscription. Valid for the current and later versions.
+* Activation code format `TSOPY-3-XXXX-XXXX-XXXX`. Activation is online and each code is valid for 1 PC.
+* Old `TSOPY-2` codes keep working.
+* Without a licence the app keeps working — only the **Edit** and **Convert** tabs lock after 20 launches.
+* The installer password is sent free by email from the website.
 
-**Download:**
-* `PDF-Tsopy-Setup-1.6.5.exe`
-* SHA-256: `C7DCC992EE7EB1BEBDD9FFFA14723729C068780F3368BA75F5C481EACD7AEB42`
-* [Releases](https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest) · [Website](https://tsopy274-coder.github.io/PDF-Tsopy/)
+New and fixed:
+* **OCR:** fixed a serious bug with Greek. In scanned PDFs made searchable, Greek letters were replaced by "·" in the hidden text layer. Search, copy and read-aloud now work correctly. PDFs made searchable with an earlier version must be OCR'd again from the original scan.
+* **Read aloud:** more stable voice selection per page, fewer interruptions, and correct reading of numbers, lists, euro (€) and percentages (%) in Greek.
+* **User manual** in 4 languages (PDF) on the website pdf-tsopy.gr.
+
+Download and verification:
+* Official download: https://pdf-tsopy.gr
+* The installer SHA-256 is shown on the download page and on GitHub Releases.
+* Requires Windows 10 / 11 (64-bit).
 
 ---
 
+## [1.6.5] — 2026-12-10
+
+* Trial: 20 launches. Licence for 1.6.5 only, codes `TSOPY-2-XXXX-XXXX-XXXX`.
+* Δοκιμή 20 εκκινήσεων. Άδεια μόνο για την 1.6.5, κωδικοί `TSOPY-2-XXXX-XXXX-XXXX`.
+
 ## [1.6.0] — Προηγούμενη έκδοση / Previous release
 
-* Δοκιμή 6 εκκινήσεων.
-* Ενεργοποίηση 15€ για την 1.6.
-* Οι κωδικοί της 1.6 δεν δουλεύουν στην 1.6.5 — χρειάζεται νέος κωδικός `TSOPY-2-...` για την 1.6.5.
-* Trial: 6 launches.
-* Activation: 15€ for 1.6.
-* 1.6 codes do not work on 1.6.5 — a new `TSOPY-2-...` code is required for 1.6.5.
+* Δοκιμή 6 εκκινήσεων. / Trial: 6 launches.
 
 ---
 
 ## Links / Σύνδεσμοι
 
-* 🌐 Website / Ιστοσελίδα: https://tsopy274-coder.github.io/PDF-Tsopy/
-* ⬇ Download / Λήψη v1.6.5: https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest
-* 💛 Donate / Δωρεά 15€ — PayPal: https://paypal.me/tsopy
-* 📧 Email: tsopy274@gmail.com
-* 👤 Developer: Haris Tsopelas — https://github.com/tsopy274-coder
+* Website / Ιστοσελίδα: https://pdf-tsopy.gr
+* Download / Λήψη: https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest
+* Email: tsopy274@gmail.com
+* Developer: Haris Tsopelas — https://github.com/tsopy274-coder
+ 
