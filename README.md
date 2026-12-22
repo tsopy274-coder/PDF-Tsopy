@@ -46,22 +46,26 @@
 * **Μετά τη δοκιμή:** Άδεια χρήσης 15€ — για πάντα, για την 1.6 και όλες τις επόμενες εκδόσεις. Με κωδικό ενεργοποίησης ξεκλειδώνουν η **Επεξεργασία** και η **Μετατροπή**. Η προβολή, η εκτύπωση, η αναζήτηση, τα σχόλια, η διαχείριση σελίδων και η προστασία με κωδικό μένουν δωρεάν.
  
 ### ✨ Βασικές λειτουργίες
+**Πάνω από 35 εργαλεία PDF σε ένα παράθυρο.**
+ 
 * Άνοιγμα, προβολή, περιστροφή και αναζήτηση PDF.
 * Επεξεργασία κειμένου και εικόνων.
-* Προσθήκη υδατογραφήματος και υπογραφής.
-* OCR για αναγνώριση κειμένου από σαρωμένα έγγραφα.
-* Μετατροπή PDF σε Word, Excel, εικόνες, κείμενο και Markdown.
+* Προσθήκη υδατογραφήματος, υπογραφής και σφραγίδας.
+* Φόρμες PDF: συμπλήρωση και δημιουργία πεδίων.
+* Οριστική απαλοιφή ευαίσθητου περιεχομένου (π.χ. ΑΦΜ, τηλέφωνα).
+* Σύγκριση δύο εκδόσεων ενός εγγράφου.
+* OCR για αναγνώριση κειμένου από σαρωμένα έγγραφα, και στα ελληνικά.
+* Μετατροπή PDF σε Word, Excel, εικόνες (PNG, JPG, WEBP, TIFF, BMP, με επιλογή σελίδων και DPI), κείμενο και Markdown.
 * Συγχώνευση και διαχωρισμός PDF.
-* Εισαγωγή, περικοπή και αλλαγή μεγέθους σελίδων.
-* Σχολιασμός, επισήμανση και υπογράμμιση.
-* Κρυπτογράφηση και προστασία με κωδικό.
+* Εισαγωγή, αντιστροφή, περικοπή και αλλαγή μεγέθους σελίδων.
+* Σχολιασμός: επισήμανση, υπογράμμιση, διαγράμμιση, πεδία κειμένου, μολύβι και σχήματα.
 * Συμπίεση PDF.
 * Σάρωση μέσω WIA και Canon IJ Scan Utility.
 * Εκτύπωση με επιλογές διπλής όψης και χρώματος.
 * Αντικατάσταση, διαγραφή και εξαγωγή εικόνων μέσα στο PDF, με επιλογή προσαρμογής στην περιοχή.
 * Αρίθμηση σελίδων και σελιδοδείκτες στη συγχώνευση.
 * Ανάγνωση κειμένου με φωνή (ελληνικά, αγγλικά, γερμανικά, γαλλικά) — online με φωνές Microsoft Edge ή offline με φωνές των Windows.
-* Προστασία με κωδικό και δικαιώματα (εκτύπωση, αντιγραφή, επεξεργασία).
+* Κρυπτογράφηση με κωδικό και δικαιώματα (εκτύπωση, αντιγραφή, επεξεργασία).
 * Ταυτόχρονη εργασία με πολλαπλά έγγραφα.
  
 ### 🌍 Διαθέσιμες γλώσσες
@@ -89,25 +93,29 @@
  
 Built with **Python**, **PyQt6**, and **PyMuPDF**, it combines PDF editing, conversion, OCR, annotation, and document management tools in one application.
  
-No cloud uploads. No subscription. Your documents stay on your computer.
+No mandatory cloud. No subscription. Your documents stay on your computer.
  
 * **Trial:** First 20 launches are free, with all features.
 * **After trial:** 15€ licence — forever, for 1.6 and all future versions. **Edit** and **Convert** unlock with an activation code. Viewing, printing, search, comments, page management and password protection stay free.
  
 ### ✨ Key Features
+**More than 35 PDF tools in one window.**
  
 | Category | Features |
 | :--- | :--- |
 | **PDF Viewer** | Open, zoom, rotate, search, and print |
 | **PDF Editing** | Edit text, images, and watermarks |
-| **OCR** | Extract text from scanned documents |
-| **Conversion** | PDF to Office, images, text, and Markdown |
+| **OCR** | Extract text from scanned documents, including Greek |
+| **Conversion** | PDF to Word, Excel, images (PNG, JPG, WEBP, TIFF, BMP, with page and DPI selection), text, and Markdown |
 | **Office Conversion** | OCR to Word and Excel |
-| **Annotations** | Highlight, underline, strikethrough, and notes |
-| **Page Management** | Merge, split, insert, reverse, crop, and resize |
+| **Annotations** | Highlight, underline, strikethrough, notes, text fields, pencil, and shapes |
+| **Page Management** | Merge (with page numbering and bookmarks), split, insert, reverse, crop, and resize |
 | **Security** | Password encryption and decryption, with permissions (print, copy, edit) |
 | **Compression** | Reduce PDF file size |
-| **Digital Workflow** | Add signatures |
+| **Signatures** | Add signatures and stamps |
+| **Forms** | Fill in and create PDF form fields |
+| **Redaction** | Permanently remove sensitive content |
+| **Comparison** | Compare two versions of a document |
 | **Scanning** | WIA and Canon IJ Scan Utility |
 | **Printing** | Duplex, color, and page-range options |
 | **Images** | Replace, delete and export images inside a PDF |
@@ -139,6 +147,6 @@ No cloud uploads. No subscription. Your documents stay on your computer.
 Developed by Haris Tsopelas
 <br>
 <a href="https://github.com/tsopy274-coder">GitHub</a> ·
-<a href="https://tsopy274-coder.github.io/PDF-Tsopy/">Official Website</a>
+<a href="https://pdf-tsopy.gr/">Official Website</a>
 </p>
  
