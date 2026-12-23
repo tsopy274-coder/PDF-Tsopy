@@ -1,0 +1,56 @@
+PDF-Tsopy — Third-party software
+Copyright © 2026 By Tsopy
+
+PDF-Tsopy uses the following open-source components. Each component remains
+under its own license; the license texts are distributed with the respective
+packages. THIS LIST IS INDICATIVE: replace it with the exact output of
+    pip-licenses --from=mixed --format=plain --with-urls
+run in the build environment before publishing a release.
+
+Component                 License (to be verified against the installed version)
+-----------------------   ------------------------------------------------------
+PyMuPDF / MuPDF           GNU AGPL-3.0 (Artifex Software)
+PyQt6 / Qt 6              GNU GPL-3.0 (Riverbank Computing) / Qt: LGPL-3.0, GPL
+pdf2docx                  GPL-3.0
+pdfplumber, pdfminer.six  MIT
+python-docx, python-pptx  MIT
+openpyxl                  MIT
+RapidOCR, onnxruntime     Apache-2.0 / MIT
+OpenCV (opencv-python)    Apache-2.0 (bundled FFmpeg: LGPL)
+NumPy, lxml, shapely      BSD-3-Clause
+Pillow                    HPND
+PyYAML, pyclipper         MIT
+bandit                    Apache-2.0
+PyInstaller (bootloader)  GPL-2.0 with exception for bundled applications
+pypdfium2                 Apache-2.0 / BSD-3-Clause (PDFium)
+cryptography              Apache-2.0 / BSD-3-Clause
+pywin32                   PSF-2.0
+docx2pdf                  MIT
+edge-tts                  LGPL-3.0
+winsdk                    MIT
+aiohttp                   Apache-2.0
+certifi                   MPL-2.0
+DejaVu Sans (font)        Bitstream Vera / DejaVu license (free redistribution)
+
+All of the above are compatible with distribution under GPL-3.0-or-later.
+Because PyMuPDF/MuPDF is AGPL-3.0, the combined program is distributed under
+the GNU GPL v3 / AGPL v3 terms; the corresponding source code is offered at the
+GitHub address below.
+
+Not used / not distributed
+--------------------------
+The Python packages "pymupdf4llm" and "pymupdf-layout" may be installed in the
+build environment but are NOT imported by PDF-Tsopy and are NOT included in the
+distributed program. The PDF-to-Markdown conversion is implemented inside
+PDF-Tsopy itself (using PyMuPDF and pdfplumber).
+
+Based on PDF-Equilibrist
+------------------------
+PDF-Tsopy is a modified version of PDF-Equilibrist
+(https://github.com/Bit-Scripts/PDF-Equilibrist),
+Copyright (c) the PDF-Equilibrist authors (BitScripts), licensed under the
+GNU General Public License v3 or later. Modifications and new features:
+Copyright (c) 2026 Haris Tsopelas.
+
+PDF-Tsopy as a whole is distributed under the GNU General Public License v3
+(see LICENSE.txt). Source code: https://github.com/tsopy274-coder/PDF-Tsopy

@@ -1,0 +1,30 @@
+# Εξαρτήσεις εκτέλεσης του PDF-Tsopy (από τα imports του κώδικα και το Haris.spec).
+# Για ακριβή αναπαραγωγή του build: pip freeze > requirements.lock.txt (στο καθαρό venv).
+PyQt6
+pymupdf
+pdf2docx
+pdfplumber
+pdfminer.six
+pypdfium2
+python-docx
+python-pptx
+openpyxl
+lxml
+Pillow
+numpy
+opencv-python
+onnxruntime
+rapidocr
+shapely
+pyclipper
+PyYAML
+cryptography
+pywin32; sys_platform == "win32"
+winsdk; sys_platform == "win32"
+edge-tts
+aiohttp
+certifi
+docx2pdf; sys_platform != "linux"
+bandit
+# Μόνο για το build:
+pyinstaller

@@ -1,0 +1,249 @@
+PDF-Tsopy — Changelog
+Copyright © 2026 By Tsopy — GNU GPL v3
+
+(Οι αλλαγές καταγράφονται με τη μορφή Keep a Changelog / Semantic Versioning.)
+
+==============================================================================
+ΕΛΛΗΝΙΚΑ
+==============================================================================
+
+[1.7.2] — 2026-12-22
+Προστέθηκε
+ - Προσθήκη κειμένου: μπάρα μορφοποίησης πάνω από το πλαίσιο (γραμματοσειρά, μέγεθος, έντονα,
+   πλάγια, χρώμα)· το κείμενο μεγαλώνει ή μικραίνει μαζί με το πλαίσιο όταν το τραβάτε.
+ - Τα νέα στοιχεία (κείμενο, σφραγίδα, υπογραφή, εικόνα) ακολουθούν τον δείκτη του ποντικιού και
+   τοποθετούνται με αριστερό κλικ· το Esc ακυρώνει.
+ - Σύνδεσμοι: δυνατότητα για διεύθυνση web, email ή σελίδα του ίδιου εγγράφου, με έλεγχο
+   εγκυρότητας.
+ - Έλεγχος ευπαθειών: κουμπιά «Αγνόηση επιλεγμένου» και «Επαναφορά αγνοημένων» για ευρήματα βιβλιοθηκών που
+   έχετε αξιολογήσει (ισχύει για τη συγκεκριμένη έκδοση του πακέτου).
+Διορθώθηκε
+ - Ανάγνωση με online φωνή: αν η φωνή αποτύχει, δοκιμάζεται αυτόματα η άλλη φωνή της ίδιας γλώσσας πριν
+   χρησιμοποιηθεί η φωνή των Windows.
+ - Σφραγίδες: το κείμενο δεν ξεπερνά πλέον το πλαίσιο της σφραγίδας.
+ - Τα κουμπιά της μπάρας τοποθέτησης και τα πεδία μορφοποίησης είναι πάντα ορατά.
+
+[1.7.1] — 2026-12-21
+Αλλαγές
+ - Το πρόγραμμα ξαναγράφτηκε ως καθαρός δικός του κώδικας (clean-room): όλες οι ενότητες, τα
+   εικονίδια, οι εικόνες και η αγγλική μετάφραση. Οι προδιαγραφές είναι στο docs/specs.
+ - Αναφορά προέλευσης: «Βασίζεται στο PDF-Equilibrist (BitScripts, GPL v3)» παραμένει.
+Προστέθηκε
+ - Θέματα χρωμάτων (Βοήθεια › Θέμα χρωμάτων): 6 επιλογές· προεπιλογή «Μωβ νύχτα».
+ - Νέα φόρμα: το πλαίσιο τοποθέτησης για «Λίστα επιλογής» και «Αναπτυσσόμενη λίστα» έχει
+   μέγεθος που χωράει τις επιλογές, και δείχνει τις επιλογές πριν την τοποθέτηση.
+ - Αναπτυσσόμενη λίστα με δυνατότητα πληκτρολόγησης δικής σου τιμής (προαιρετικό).
+ - Πεδίο κειμένου πολλών γραμμών με αρχική τιμή πολλών γραμμών.
+Διορθώθηκε
+ - OCR: η θέση του αόρατου κειμένου χρησιμοποιεί την ανάλυση που ορίσατε (DPI)· η ακύρωση δεν
+   αλλάζει το έγγραφο.
+ - Νέες εικόνες εγκαταστάτη και ενημερωμένα εικονίδια.
+
+[1.6.9] — 2026-12-15
+Διορθώθηκε
+ - OCR — Αναζητήσιμο: το παράθυρο έβγαζε «Δεν βρέθηκε μηχανή OCR». Χρησιμοποιεί πλέον το
+   ενσωματωμένο OCR με ελληνικό μοντέλο, χωρίς internet και χωρίς Tesseract.
+ - Το αόρατο κείμενο του OCR μπαίνει στη σωστή θέση πάνω στη λέξη (σε κάθε DPI).
+ - Το παράθυρο του OCR δεν «παγώνει» πια όσο γίνεται η αναγνώριση.
+Βελτιώθηκε
+ - Πιο καθαρή εμφάνιση του «Όλες οι σελίδες» και των κλειδωμένων πεδίων «Από – Έως».
+
+[1.6] — 2026-12-05  (ενημερωμένο build)
+Προστέθηκε
+ - Προσθήκη κειμένου / εικόνας / πεδίου κειμένου με ΣΥΡΣΙΜΟ στη σελίδα που
+   βλέπεις, με ερώτηση «Ναι / Όχι» πριν οριστικοποιηθεί και δυνατότητα διαγραφής.
+ - Αλλαγή μεγέθους του πλαισίου προς όλες τις κατευθύνσεις (πλευρές και γωνίες),
+   με διατήρηση αναλογίας στις εικόνες (Shift = ελεύθερα).
+ - Αυτόματη αναδίπλωση μεγάλου κειμένου μέσα στο πλαίσιο και στα όρια της σελίδας.
+ - Καρτέλα Σχολιασμός: λειτουργικά εργαλεία «Μολύβι» (ελεύθερο χέρι) και «Σχήμα»
+   (γραμμή, βέλος, ορθογώνιο, έλλειψη) με επιλογή χρώματος και πάχους.
+ - «Υπογραφή / Σφραγίδα»: λειτουργική τοποθέτηση σφραγίδας ή εικόνας υπογραφής
+   με σύρσιμο.
+ - Σύνδεσμος (URL): επιλογή της περιοχής της σελίδας όπου τοποθετείται.
+ - Καρτέλα Σελίδα: παράθυρο «Μέγεθος» (A3, A4, A5, Letter, Legal ή προσαρμοσμένο)
+   με κλιμάκωση περιεχομένου ή αλλαγή μόνο του πλαισίου σελίδας.
+ - Φόρμες PDF: συμπλήρωση υπαρχόντων πεδίων (κείμενο, checkbox, radio, λίστες) και
+   δημιουργία νέων πεδίων (κείμενο, checkbox, αναπτυσσόμενη λίστα, λίστα επιλογής) στη
+   θέση που διαλέγεις, ακόμη και σε νέα κενή σελίδα· με Αναίρεση (Ctrl+Z).
+ - Απαλοιφή (redaction): αναζήτηση λέξεων/φράσεων ή επιλογή περιοχής, προεπισκόπηση και
+   οριστική διαγραφή του περιεχομένου, με μαύρο/λευκό πλαίσιο και προαιρετική ετικέτα.
+ - Σύγκριση δύο εκδόσεων PDF (καρτέλα Προβολή): λίστα σελίδων με προσθήκες, διαγραφές και
+   αλλαγές (κείμενο και οπτικά), προεπισκόπηση δίπλα-δίπλα, μετάβαση στη σελίδα και εξαγωγή
+   αναφοράς (HTML, TXT, CSV).
+ - Αρχείο καταγραφής σφαλμάτων (crash.log) στο %LOCALAPPDATA%\PDF-Tsopy.
+ - Μετατροπή PDF → Εικόνες: επιλογή μορφής (PNG, JPG, WEBP, TIFF, BMP), σελίδων
+   (όλες / τρέχουσα / εύρος), ανάλυσης DPI, ποιότητας, φακέλου εξόδου και προθέματος
+   ονομάτων, με πρόοδο και δυνατότητα ακύρωσης. Όλα γίνονται τοπικά στον υπολογιστή.
+ - Η δοκιμή αυξήθηκε σε 20 δωρεάν εκκινήσεις (με όλες τις λειτουργίες) πριν ζητηθεί κωδικός ενεργοποίησης.
+ - Ένδειξη «Copyright © 2026 By Tsopy» στο πρόγραμμα εγκατάστασης, στο About και στο κάτω μέρος
+   της εφαρμογής μετά την ενεργοποίηση.
+Διορθώθηκε
+ - Ελληνικό κείμενο εμφανιζόταν ως τελείες (χρήση γραμματοσειράς Unicode).
+ - Κλείσιμο της εφαρμογής κατά την προσθήκη υδατογραφήματος.
+ - Οι επιλογές BMP και TIFF στη μετατροπή PDF → εικόνα δεν λειτουργούσαν.
+ - Σφάλμα «AttributeError» στα Επισήμανση / Διαγραφή / Υπογράμμιση.
+ - Σφάλμα «arg must be seq of seq of float pairs» στο Μολύβι.
+ - Το μενού «Επεξεργασία», οι σφραγίδες και τα μηνύματα δεν μεταφράζονταν
+   στις άλλες γλώσσες.
+ - Το μήνυμα «Καμία ευπάθεια CVE» δεν είχε μετάφραση στα ελληνικά.
+Άδεια και τεκμηρίωση
+ - Ενιαία ένδειξη «Copyright © 2026 By Tsopy» και άδεια GNU GPL v3 (LICENSE.txt).
+ - Ενημερωμένα README.txt, CHANGELOG.txt και νέο THIRD_PARTY_NOTICES.txt.
+ - Ανάρτηση του απαιτούμενου πηγαίου κώδικα στο GitHub, σύμφωνα με την άδεια.
+
+[1.4] — 2026-11-16
+Προστέθηκε
+ - Νέος Launcher (PDF-Tsopy Launcher): μικρή εφαρμογή εκκίνησης που εμφανίζει
+   αμέσως το λογότυπο με το γρανάζι μέχρι να φορτώσει η κύρια εφαρμογή.
+ - Ανανεωμένο σύστημα ενημερώσεων: το κουμπί «Λήψη» ανοίγει απευθείας την
+   επίσημη ιστοσελίδα.
+ - Πολλαπλοί μηχανισμοί (fallbacks) για σωστό άνοιγμα του browser στα Windows.
+ - Ενημέρωση του installer (Inno Setup) ώστε να συμπεριλαμβάνει τον Launcher και
+   τα απαραίτητα αρχεία εικόνων (assets).
+Διορθώθηκε
+ - Πλήρης ελληνική μετάφραση: μενού «Επεξεργασία», «Σελίδα», «Προστασία» και
+   μηνύματα Splash Screen.
+ - Κρίσιμο σφάλμα όπου τα κουμπιά του παραθύρου ενημερώσεων δεν ανταποκρίνονταν
+   στα κλικ (ζήτημα QProgressBar).
+ - ModuleNotFoundError που εμπόδιζε το άνοιγμα του παραθύρου ενημερώσεων στο exe.
+ - Βελτιστοποίηση φόρτωσης μεταφράσεων (.qm) κατά την εκκίνηση.
+
+[1.3] — 2026-11-08
+Προστέθηκε
+ - Νέο Splash Screen με το λογότυπο PDF-Tsopy, κεντραρισμένο.
+Αφαιρέθηκε
+ - Η επιλογή «Συνδέσεις Internet» από το μενού Βοήθεια.
+Διορθώθηκε
+ - Ορθογραφικά λάθη και ασυνέπειες στα γλωσσικά αρχεία.
+ - Επιτυχής μεταγλώττιση και πακετάρισμα χωρίς σφάλματα.
+
+[1.2] — 2026-11-02
+Προστέθηκε
+ - Ελληνικό μοντέλο OCR (PP-OCRv5) για καλύτερη αναγνώριση ελληνικών κειμένων.
+ - Ρύθμιση ανάλυσης OCR (300 / 400 / 500 / 600 DPI).
+Βελτιώθηκε
+ - Αναγνώριση ελληνικών κειμένων σε τιμολόγια, σαρωμένα έγγραφα και πίνακες.
+ - Ενημέρωση PDF-Tsopy.spec και ρυθμίσεων.
+
+[1.1] και παλαιότερα
+ - Αρχικός πυρήνας προβολής και επεξεργασίας PDF, μετατροπή, σχολιασμός,
+   διαχείριση σελίδων, κρυπτογράφηση και πολυγλωσσική διεπαφή (EL / EN / FR / DE).
+
+==============================================================================
+ENGLISH
+==============================================================================
+
+[1.7.2] — 2026-12-22
+Added
+ - Add text: formatting bar above the frame (font, size, bold, italic, colour); the text grows or
+   shrinks with the frame when you drag it.
+ - New items (text, stamp, signature, image) follow the mouse pointer and are placed with a left
+   click; Esc cancels.
+ - Links: web address, email or a page of the same document, with validation.
+ - Vulnerability check: “Ignore selected” and “Restore ignored” buttons for library findings you have
+   reviewed (applies to that specific package version).
+Fixed
+ - Read aloud with an online voice: if the voice fails, the other voice of the same language is tried
+   automatically before falling back to the Windows voice.
+ - Stamps: the text no longer overflows the stamp frame.
+ - The buttons of the placement bar and the formatting fields are always visible.
+
+[1.7.1] — 2026-12-21
+Changed
+ - The program was rewritten as clean-room, original code: all modules, icons, images and the
+   English translation. Specifications are in docs/specs.
+ - Attribution: “Based on PDF-Equilibrist (BitScripts, GPL v3)” is kept.
+Added
+ - Colour themes (Help › Colour theme): 6 choices; default is “Purple night”.
+ - New form: the placement frame for “List box” and “Drop-down list” is sized to fit the
+   options, and shows the options before placement.
+ - Drop-down list with optional typing of your own value.
+ - Multi-line text field with a multi-line initial value.
+Fixed
+ - OCR: the invisible text is positioned using the DPI you set; cancelling leaves the document
+   untouched.
+ - New installer images and refreshed icons.
+
+[1.6.9] — 2026-12-15
+Fixed
+ - OCR — Searchable: the dialog showed "No OCR engine found". It now uses the built-in
+   OCR with a Greek model, offline and without Tesseract.
+ - The invisible OCR text is placed exactly over each word (at any DPI).
+ - The OCR dialog no longer freezes while recognition runs.
+Improved
+ - Clearer "All pages" checkbox and greyed-out "From – To" fields when locked.
+
+[1.6] — 2026-12-05  (updated build)
+Added
+ - Adding text / images / text fields by DRAGGING them onto the page you are
+   viewing, with a Yes / No confirmation before they are kept, and a delete option.
+ - Resizing the frame in all directions (sides and corners); images keep their
+   proportions on the corners (Shift = free).
+ - Automatic word wrap of long text inside the frame and the page limits.
+ - Annotate tab: working "Pencil" (freehand) and "Shape" (line, arrow, rectangle,
+   ellipse) tools with colour and thickness selection.
+ - "Signature / Stamp": working placement of a stamp or signature image by dragging.
+ - Link (URL): choose the area of the page where the link is placed.
+ - Page tab: "Size" dialog (A3, A4, A5, Letter, Legal or custom) with content
+   scaling or page-frame-only change.
+ - PDF forms: fill existing fields (text, checkbox, radio, lists) and create new fields
+   (text, checkbox, drop-down, list box) where you choose, even on a new blank page; with
+   Undo (Ctrl+Z).
+ - Redaction: search words/phrases or select an area, preview, and permanently remove the
+   content, with a black/white box and an optional label.
+ - Comparison of two PDF versions (View tab): list of pages with additions, deletions and
+   changes (text and visual), side-by-side preview, go to page, and report export
+   (HTML, TXT, CSV).
+ - Error log (crash.log) in %LOCALAPPDATA%\PDF-Tsopy.
+ - PDF → Images conversion: choose the format (PNG, JPG, WEBP, TIFF, BMP), pages
+   (all / current / range), DPI, quality, output folder and file name prefix, with
+   progress and cancel. Everything is processed locally on your computer.
+ - The trial is now 20 free launches (with all features) before an activation code is required.
+ - "Copyright © 2026 By Tsopy" shown in the installer, in About and in the footer of the
+   application after activation.
+Fixed
+ - Greek text appeared as dots (Unicode font is now used).
+ - Application closing when adding a watermark.
+ - The BMP and TIFF options of the PDF-to-image conversion did not work.
+ - "AttributeError" on Highlight / Strikeout / Underline.
+ - "arg must be seq of seq of float pairs" error in the Pencil tool.
+ - The "Edit" menu, stamps and messages were not translated into the other languages.
+ - The "No CVE vulnerabilities" message had no Greek translation.
+License and documentation
+ - Unified notice "Copyright © 2026 By Tsopy" and GNU GPL v3 license (LICENSE.txt).
+ - Updated README.txt, CHANGELOG.txt and new THIRD_PARTY_NOTICES.txt.
+ - Publication of the required source code on GitHub, as required by the license.
+
+[1.4] — 2026-11-16
+Added
+ - New Launcher (PDF-Tsopy Launcher): a small startup application that
+   immediately displays the logo with the gear until the main application loads.
+ - Revamped update system: the "Download" button opens the official website.
+ - Multiple fallbacks to ensure the browser opens correctly on Windows.
+ - Updated the installer (Inno Setup) to include the Launcher and image assets.
+Fixed
+ - Complete Greek translation: "Edit", "Page", "Protect" menus and Splash Screen messages.
+ - Critical issue where update dialog buttons were unresponsive (QProgressBar issue).
+ - ModuleNotFoundError that prevented the update dialog from opening in the exe.
+ - Optimized translation loading (.qm files) on startup.
+
+[1.3] — 2026-11-08
+Added
+ - New Splash Screen with the centered PDF-Tsopy logo.
+Removed
+ - The "Internet Connections" option from the Help menu.
+Fixed
+ - Spelling mistakes and inconsistencies in language files.
+ - Successful compilation and packaging without errors.
+
+[1.2] — 2026-11-02
+Added
+ - Greek OCR model (PP-OCRv5) for better recognition of Greek texts.
+ - OCR resolution settings (300 / 400 / 500 / 600 DPI).
+Improved
+ - Recognition of Greek texts in invoices, scanned documents and tables.
+ - Updated PDF-Tsopy.spec and configurations.
+
+[1.1] and earlier
+ - Initial PDF viewing and editing engine, conversion, annotation, page management,
+   encryption and multilingual interface (EL / EN / FR / DE).

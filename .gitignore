@@ -1,0 +1,32 @@
+﻿# secrets
+installer_secret.iss
+_secret.py*
+secrets_local.py
+codes.json
+codes.txt
+.dev.vars
+.env
+# build and temp
+build/
+dist/
+installer_output/
+venv*/
+__pycache__/
+node_modules/
+.wrangler/
+PDF-Tsopy-restore-kit*/
+*.pyc.orig
+*.pyc.bak
+*.zip
+*.exe
+found.txt
+*.rar
+# private / personal (added 1.7.0)
+Kafsima*
+*.bak
+*.bak2
+*.v168.bak
+apps_script/
+site_*/
+_to_delete/
+index_new.html
