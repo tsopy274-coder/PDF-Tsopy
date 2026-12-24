@@ -91,10 +91,8 @@ def run_scan() -> dict:
         out["blocked"] = True
     except Exception as exc:  # noqa: BLE001
         out["error"] = str(exc)
-    try:
-        out["code"] = cve_checker.scan_source_code()
-    except Exception as exc:  # noqa: BLE001
-        out["code"] = {"available": False, "reason": str(exc), "issues": []}
+    # Ο έλεγχος του πηγαίου κώδικα (bandit) δεν εμφανίζεται πλέον: αφορά τους προγραμματιστές,
+    # όχι τον χρήστη. Εμφανίζονται μόνο οι βιβλιοθήκες.
     return out
 
 
@@ -150,15 +148,13 @@ class CVEDialog(QDialog):
         self._status = QLabel("")
         self._status.setWordWrap(True)
         self._deps = QTableWidget(0, 3)
-        self._code = QTableWidget(0, 4)
-        for t in (self._deps, self._code):
+        for t in (self._deps,):
             t.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
             t.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
             t.verticalHeader().setVisible(False)
             t.horizontalHeader().setStretchLastSection(True)
         self._tabs = QTabWidget()
         self._tabs.addTab(self._deps, "")
-        self._tabs.addTab(self._code, "")
         self._btn_rescan = QPushButton()
         self._btn_close = QPushButton()
         self._btn_ignore = QPushButton()
@@ -188,9 +184,7 @@ class CVEDialog(QDialog):
     def _retranslate(self) -> None:
         self.setWindowTitle(_tx("title"))
         self._tabs.setTabText(0, _tx("tab_deps"))
-        self._tabs.setTabText(1, _tx("tab_code"))
         self._deps.setHorizontalHeaderLabels([_tx("pkg"), _tx("ver"), _tx("vulns")])
-        self._code.setHorizontalHeaderLabels([_tx("file"), _tx("line"), _tx("sev"), _tx("issue")])
         self._btn_rescan.setText(_tx("rescan"))
         self._btn_close.setText(_tx("close"))
         self._btn_ignore.setText(_tx("ignore"))
@@ -263,15 +257,6 @@ class CVEDialog(QDialog):
         self._deps.resizeColumnToContents(0)
         self._deps.resizeColumnToContents(1)
 
-        code = res.get("code") or {}
-        issues = code.get("issues") or []
-        self._code.setRowCount(len(issues))
-        for r, i in enumerate(issues):
-            cells = (i.get("file", ""), i.get("line", ""), i.get("severity", ""), i.get("issue_text", ""))
-            for c, text in enumerate(cells):
-                self._code.setItem(r, c, QTableWidgetItem(str(text)))
-        self._code.resizeColumnToContents(0)
-
         lang = get_language()
         if res.get("blocked"):
             msg = _tx("blocked")
@@ -283,8 +268,4 @@ class CVEDialog(QDialog):
             msg = cve_none_message(lang, len(deps))
         if n_ignored:
             msg += "\n" + _tx("ignored").format(n=n_ignored)
-        if not code.get("available", True):
-            msg += "\n" + _tx("code_na").format(r=code.get("reason", ""))
-        elif not issues:
-            msg += "\n" + _tx("code_none")
         self._status.setText(msg)

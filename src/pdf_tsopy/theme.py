@@ -5,7 +5,7 @@
 Η εφαρμογή ορίζει τα χρώματά της ως hex μέσα σε stylesheets. Εδώ κάθε θέμα είναι ένας
 πίνακας «βασικό χρώμα → χρώμα θέματος». Το `install()` τυλίγει τα `setStyleSheet` του Qt ώστε
 κάθε hex να αντικαθίσταται, χωρίς να αλλάξει ο κώδικας των παραθύρων.
-Η επιλογή αποθηκεύεται στα QSettings («PDF-Tsopy»/«theme») και εφαρμόζεται στην επόμενη εκκίνηση.
+Η επιλογή αποθηκεύεται στα QSettings («PDF-Tsopy»/«theme») και εφαρμόζεται αμέσως (χωρίς επανεκκίνηση).
 """
 from __future__ import annotations
 
@@ -90,24 +90,66 @@ def color(hex_color: str) -> str:
     return _map.get(str(hex_color).upper(), hex_color)
 
 
+_ORIG_ATTR = "_sp_orig_sheet"
+_app_orig_sheet: str | None = None
+
+
 def install(theme_id: str | None = None) -> str:
-    """Ενεργοποιεί το θέμα (καλείται μία φορά, πριν δημιουργηθούν τα παράθυρα). Επιστρέφει το id."""
+    """Ενεργοποιεί το θέμα (καλείται μία φορά, πριν δημιουργηθούν τα παράθυρα). Επιστρέφει το id.
+
+    Κάθε stylesheet που ορίζεται κρατά και το αρχικό (βασικά χρώματα) κείμενο, ώστε το θέμα να
+    μπορεί να αλλάξει αμέσως με το `apply_live()`."""
     global _installed, _map
     tid = theme_id if theme_id in THEMES else current()
     _map = dict(THEMES[tid])
-    if _installed or not _map:
+    if _installed:
         return tid
     from PyQt6.QtWidgets import QApplication, QWidget
 
     w_orig, a_orig = QWidget.setStyleSheet, QApplication.setStyleSheet
+    QWidget._sp_w_orig, QApplication._sp_a_orig = w_orig, a_orig
 
     def w_set(self, sheet):
+        if isinstance(sheet, str):
+            try:
+                setattr(self, _ORIG_ATTR, sheet)
+            except Exception:  # noqa: BLE001
+                pass
         return w_orig(self, remap(sheet))
 
     def a_set(self, sheet):
+        global _app_orig_sheet
+        if isinstance(sheet, str):
+            _app_orig_sheet = sheet
         return a_orig(self, remap(sheet))
 
     QWidget.setStyleSheet = w_set
     QApplication.setStyleSheet = a_set
     _installed = True
     return tid
+
+
+def apply_live(theme_id: str) -> bool:
+    """Αλλάζει το θέμα στα ήδη ανοιχτά παράθυρα, χωρίς επανεκκίνηση. Αποθηκεύει την επιλογή."""
+    global _map
+    if theme_id not in THEMES:
+        return False
+    set_current(theme_id)
+    from PyQt6.QtWidgets import QApplication, QWidget
+    app = QApplication.instance()
+    if not _installed:
+        install(theme_id)
+    _map = dict(THEMES[theme_id])
+    if app is None:
+        return True
+    w_orig = QWidget._sp_w_orig
+    if _app_orig_sheet is not None:
+        QApplication._sp_a_orig(app, remap(_app_orig_sheet))
+    widgets = app.allWidgets()
+    for w in widgets:
+        orig = getattr(w, _ORIG_ATTR, None)
+        if isinstance(orig, str):
+            w_orig(w, remap(orig))
+    for w in widgets:
+        w.update()
+    return True

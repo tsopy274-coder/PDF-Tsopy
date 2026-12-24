@@ -1,18 +1,18 @@
-﻿; installer.iss — Inno Setup script για PDF-Tsopy 1.7.2
+﻿; installer.iss — Inno Setup script για PDF-Tsopy 1.7.3
 
 #define MyAppName "PDF-Tsopy"
-#define MyAppVersion "1.7.2"
+#define MyAppVersion "1.7.3"
 #define MyAppPublisher "Tsopy"
 #define MyCopyright "Copyright © 2026 By Tsopy"
 #define MyAppURL "https://github.com/tsopy274-coder/PDF-Tsopy"
 #define MyAppExeName "PDF-Tsopy.exe"
 
-#define MySourceDir     "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.2\dist\PDF-Tsopy"
-#define MyIconFile      "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.2\assets\logo\PDF-by-tsopy.ico"
-#define MyLicenseFile   "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.2\LICENSE.txt"
-#define MyReadmeFile    "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.2\README.txt"
-#define MyChangelogFile "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.2\CHANGELOG.txt"
-#define MyThirdPartyFile "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.2\THIRD_PARTY_NOTICES.txt"
+#define MySourceDir     "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\dist\PDF-Tsopy"
+#define MyIconFile      "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\assets\logo\PDF-by-tsopy.ico"
+#define MyLicenseFile   "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\LICENSE.txt"
+#define MyReadmeFile    "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\README.txt"
+#define MyChangelogFile "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\CHANGELOG.txt"
+#define MyThirdPartyFile "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\THIRD_PARTY_NOTICES.txt"
 
 ; Ο κωδικός εγκατάστασης ΔΕΝ γράφεται εδώ (το installer.iss ανεβαίνει στο GitHub).
 ; Φτιάξε τοπικά το installer_secret.iss (δες installer_secret.iss.example).
@@ -25,7 +25,7 @@ AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppCopyright={#MyCopyright}
-VersionInfoVersion=1.7.2.0
+VersionInfoVersion=1.7.3.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoCopyright={#MyCopyright}
 VersionInfoProductName={#MyAppName}
@@ -48,8 +48,8 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ChangesAssociations=yes
 Password={#MyInstallPassword}
 
-WizardImageFile=E:\web\Qnap-PDF\PDF-Qnap-264-1.7.2\assets\installer\wizard_banner.bmp
-WizardSmallImageFile=E:\web\Qnap-PDF\PDF-Qnap-264-1.7.2\assets\installer\wizard_header.bmp
+WizardImageFile=E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\assets\installer\wizard_banner.bmp
+WizardSmallImageFile=E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\assets\installer\wizard_header.bmp
 
 LicenseFile={#MyLicenseFile}
 InfoBeforeFile={#MyReadmeFile}

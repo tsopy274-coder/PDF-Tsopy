@@ -59,14 +59,12 @@ def test_clean_result_shows_none_message():
     assert "Δεν εντοπίστηκαν ευπάθειες" in dlg._status.text() and dlg._deps.rowCount() == 1
 
 
-def test_vulnerabilities_and_code_issues_listed():
+def test_vulnerabilities_listed_and_no_code_tab():
     deps = [{"package": "x", "version": "2", "vulnerabilities": [{"id": "CVE-1", "summary": "bad"}]}]
-    code = {"available": True, "reason": "", "issues": [
-        {"file": "a.py", "line": 3, "severity": "HIGH", "issue_text": "eval"}]}
-    mod = _load(deps=deps, code=code)
+    mod = _load(deps=deps)
     dlg = mod.CVEDialog(); dlg._worker.wait(3000); app.processEvents()
-    assert "CVE-1: bad" in dlg._deps.item(0, 2).text()
-    assert dlg._code.rowCount() == 1 and "Βρέθηκαν" in dlg._status.text()
+    assert "CVE-1: bad" in dlg._deps.item(0, 2).text() and "Βρέθηκαν" in dlg._status.text()
+    assert dlg._tabs.count() == 1 and not hasattr(dlg, "_code")
 
 
 def test_ignore_selected_finding_and_restore():

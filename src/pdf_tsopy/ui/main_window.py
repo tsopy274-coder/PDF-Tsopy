@@ -191,6 +191,7 @@ class MainWindow(QWidget):
         self._splitter.addWidget(self.viewer)
         self._splitter.setStretchFactor(0, 0)
         self._splitter.setStretchFactor(1, 1)
+        self._ai_panel = None            # δημιουργείται μόνο όταν ο χρήστης πατήσει «AI»
         self._splitter.setHandleWidth(1)
         self._splitter.setStyleSheet("QSplitter::handle { background: #1F2733; }")
 
@@ -287,6 +288,7 @@ class MainWindow(QWidget):
         """Δημιουργεί και προσθέτει τις έξι καρτέλες του ribbon."""
         doc, viewer = self._current_doc, self.viewer
         self._tab_afficher = TabAfficher(doc, viewer)
+        self._tab_afficher.ai_requested.connect(self._toggle_ai_panel)
         self._tab_modifier = TabModifier(doc, viewer)
         restyle_legacy_buttons(self._tab_modifier)
         self._tab_convertir = TabConvertir(doc, viewer)
@@ -711,6 +713,8 @@ class MainWindow(QWidget):
         aide = mb.addMenu(self.tr("Aide"))
         add(aide, self.tr("Vérifier les mises à jour…"), self._check_for_updates)
         add(aide, self.tr("Vérifier les vulnérabilités CVE…"), self._check_for_cves)
+        from pdf_tsopy.ui.ai_panel import tx as _aitx
+        add(aide, _aitx("menu"), self._open_ai_settings)
         from pdf_tsopy import settings
         ocr_menu = aide.addMenu(_mt("ocr"))
         group = QActionGroup(mb)
@@ -740,7 +744,7 @@ class MainWindow(QWidget):
         return mb
 
     def _add_theme_menu(self, menu):
-        """Υπομενού «Θέμα χρωμάτων» (εφαρμόζεται στην επόμενη εκκίνηση)."""
+        """Υπομενού «Θέμα χρωμάτων» (εφαρμόζεται αμέσως)."""
         from PyQt6.QtGui import QAction, QActionGroup
         from PyQt6.QtWidgets import QMessageBox
         from pdf_tsopy import theme
@@ -758,9 +762,10 @@ class MainWindow(QWidget):
         def choose(tid):
             if tid == theme.current():
                 return
-            theme.set_current(tid)
-            QMessageBox.information(self, theme.TITLE.get(lang, theme.TITLE["el"]),
-                                    theme.RESTART.get(lang, theme.RESTART["el"]))
+            if not theme.apply_live(tid):
+                theme.set_current(tid)
+                QMessageBox.information(self, theme.TITLE.get(lang, theme.TITLE["el"]),
+                                        theme.RESTART.get(lang, theme.RESTART["el"]))
 
         for tid, names in theme.NAMES.items():
             a = QAction(names[idx], sub)
@@ -941,6 +946,39 @@ class MainWindow(QWidget):
             QMessageBox.warning(
                 self, self.tr("Vérification des mises à jour"),
                 self.tr("Impossible d'ouvrir le dialogue de mise à jour :\n{0}").format(exc))
+
+    def _toggle_ai_panel(self):
+        """Ανοίγει/κλείνει το πάνελ AI. Την πρώτη φορά ζητά ρύθμιση (τοπικά ή cloud)."""
+        try:
+            from pdf_tsopy.ui.ai_panel import AIPanel
+            if self._ai_panel is not None and self._ai_panel.isVisible():
+                self._ai_panel._close()
+                return
+            if self._ai_panel is None:
+                self._ai_panel = AIPanel(lambda: self._current_doc, self)
+                self._splitter.addWidget(self._ai_panel)
+                self._splitter.setStretchFactor(2, 0)
+                self._current_doc.changed.connect(self._ai_panel.reset_document)
+            if not self._ai_panel.ensure_configured():
+                self._ai_panel.hide()
+                return
+            self._ai_panel.refresh_header()
+            self._ai_panel.show()
+            sizes = self._splitter.sizes()
+            if len(sizes) == 3 and sizes[2] < 200:
+                sizes[1] = max(sizes[1] - 360, 300); sizes[2] = 360
+                self._splitter.setSizes(sizes)
+        except Exception as exc:
+            QMessageBox.warning(self, "AI", f"{exc}")
+
+    def _open_ai_settings(self):
+        try:
+            from pdf_tsopy.ui.ai_panel import AISetupDialog
+            AISetupDialog(self).exec()
+            if self._ai_panel is not None:
+                self._ai_panel.refresh_header()
+        except Exception as exc:
+            QMessageBox.warning(self, "AI", f"{exc}")
 
     def _check_for_cves(self):
         try:

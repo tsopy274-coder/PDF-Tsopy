@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import pymupdf
+from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import QComboBox, QFileDialog, QHBoxLayout, QWidget
 
 from pdf_tsopy.operations import compare
@@ -87,6 +88,8 @@ _LANGS = {"el": 0, "en": 1, "de": 2, "fr": 3}
 class TabAfficher(QWidget):
     """Ribbon tab with zoom, rotation, print, compare and read-aloud controls."""
 
+    ai_requested = pyqtSignal()
+
     def __init__(self, document: Any, viewer: Any) -> None:
         super().__init__()
         self.document = document
@@ -143,7 +146,15 @@ class TabAfficher(QWidget):
         self._btn_rstop.setEnabled(False)
         g.add(self._btn_read, self._btn_rpause, self._btn_rstop, self._btn_rvoice)
         layout.addWidget(g)
+
+        # AI (πειραματικό, προαιρετικό)
+        from pdf_tsopy.ui.ai_panel import tx as _aitx
+        g = RibbonGroup("AI")
+        self._btn_ai = RibbonButton("✨", _aitx("title").split(" (")[0])
+        g.add(self._btn_ai)
+        layout.addWidget(g)
         layout.addStretch()
+        self._btn_ai.clicked.connect(self.ai_requested.emit)
 
         self._btn_out.clicked.connect(self._zoom_out)
         self._btn_in.clicked.connect(self._zoom_in)
