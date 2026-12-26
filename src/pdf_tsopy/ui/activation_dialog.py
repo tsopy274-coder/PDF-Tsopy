@@ -17,8 +17,9 @@ DONATION_EUR = 15
 CONTACT_EMAIL = "tsopy274@gmail.com"
 
 
-def _paypal_url() -> str:
-    return "https://paypal.me/Tsopy/%dEUR" % DONATION_EUR
+def _buy_url(lang: str) -> str:
+    """Η ενότητα αγοράς στο site: εκεί είναι η πληρωμή και η φόρμα για τον κωδικό."""
+    return "https://pdf-tsopy.gr/" + ("" if lang == "el" else lang + "/") + "#buy"
 
 
 def _app_version() -> str:
@@ -47,16 +48,16 @@ TEXTS = {
     "el": {
         "title": "Ενεργοποίηση PDF-Tsopy v{v}",
         "msg": ("Η δοκιμαστική περίοδος των 20 ανοιγμάτων έληξε.\n\n"
-                "Μπορείτε να συνεχίσετε χωρίς δωρεά, αλλά οι λειτουργίες "
+                "Μπορείτε να συνεχίσετε δωρεάν, αλλά οι λειτουργίες "
                 "'Επεξεργασία' και 'Μετατροπή' θα είναι απενεργοποιημένες.\n\n"
-                "Για να τις ξεκλειδώσετε (για την έκδοση {v}), κάντε μια δωρεά {amount}€:\n"
-                "1. Πατήστε το κουμπί PayPal παρακάτω.\n"
-                "2. Στην αιτιολογία πληρωμής (note), γράψτε το email σας.\n"
+                "Για να τις ξεκλειδώσετε, σε αυτή και σε όλες τις επόμενες εκδόσεις ({amount}€, μία φορά):\n"
+                "1. Πατήστε το κουμπί παρακάτω και πληρώστε στη σελίδα μας, με PayPal ή κάρτα.\n"
+                "2. Συμπληρώστε τη φόρμα της σελίδας με το email σας και τον αριθμό συναλλαγής (Transaction ID).\n"
                 "3. Θα λάβετε τον κωδικό ενεργοποίησης στο email σας."),
-        "paypal": "Δωρεά {amount}€ μέσω PayPal",
+        "paypal": "Αγορά άδειας – {amount}€",
         "contact": "<b>Email επικοινωνίας:</b> {email}",
         "have_code": "Έχετε ήδη κωδικό; Εισάγετέ τον εδώ:",
-        "continue": "Συνέχεια χωρίς δωρεά",
+        "continue": "Συνέχεια δωρεάν",
         "activate": "Ενεργοποίηση",
         "err_title": "Σφάλμα",
         "err_empty": "Παρακαλώ εισάγετε έναν κωδικό.",
@@ -68,16 +69,16 @@ TEXTS = {
     "en": {
         "title": "Activate PDF-Tsopy v{v}",
         "msg": ("The 20-launch trial period has ended.\n\n"
-                "You can continue without a donation, but 'Edit' and 'Convert' "
+                "You can continue for free, but 'Edit' and 'Convert' "
                 "will be disabled.\n\n"
-                "To unlock them (for version {v}), make a {amount}€ donation:\n"
-                "1. Click the PayPal button below.\n"
-                "2. In the payment note, write your email.\n"
+                "To unlock them, in this and all future versions ({amount}€, one time):\n"
+                "1. Click the button below and pay on our page, by PayPal or card.\n"
+                "2. Fill in the form on the page with your email and the Transaction ID.\n"
                 "3. You will receive the activation code by email."),
-        "paypal": "Donate {amount}€ via PayPal",
+        "paypal": "Buy license – {amount}€",
         "contact": "<b>Contact email:</b> {email}",
         "have_code": "Already have a code? Enter it here:",
-        "continue": "Continue without donating",
+        "continue": "Continue for free",
         "activate": "Activate",
         "err_title": "Error",
         "err_empty": "Please enter a code.",
@@ -89,16 +90,16 @@ TEXTS = {
     "fr": {
         "title": "Activation de PDF-Tsopy v{v}",
         "msg": ("La période d'essai de 20 lancements est terminée.\n\n"
-                "Vous pouvez continuer sans don, mais les fonctions "
+                "Vous pouvez continuer gratuitement, mais les fonctions "
                 "« Édition » et « Conversion » seront désactivées.\n\n"
-                "Pour les débloquer (pour la version {v}), faites un don de {amount} € :\n"
-                "1. Cliquez sur le bouton PayPal ci-dessous.\n"
-                "2. Dans la note du paiement, écrivez votre email.\n"
+                "Pour les débloquer, dans cette version et toutes les suivantes ({amount} €, une seule fois) :\n"
+                "1. Cliquez sur le bouton ci-dessous et payez sur notre page, par PayPal ou carte.\n"
+                "2. Remplissez le formulaire de la page avec votre email et le Transaction ID.\n"
                 "3. Vous recevrez le code d'activation par email."),
-        "paypal": "Faire un don de {amount} € (PayPal)",
+        "paypal": "Acheter la licence – {amount} €",
         "contact": "<b>Email de contact :</b> {email}",
         "have_code": "Vous avez déjà un code ? Saisissez-le ici :",
-        "continue": "Continuer sans don",
+        "continue": "Continuer gratuitement",
         "activate": "Activer",
         "err_title": "Erreur",
         "err_empty": "Veuillez saisir un code.",
@@ -110,16 +111,16 @@ TEXTS = {
     "de": {
         "title": "PDF-Tsopy v{v} aktivieren",
         "msg": ("Die 20-Starts-Testphase ist abgelaufen.\n\n"
-                "Sie können ohne Spende weiterarbeiten, aber 'Bearbeiten' und "
+                "Sie können kostenlos weiterarbeiten, aber 'Bearbeiten' und "
                 "'Konvertieren' sind deaktiviert.\n\n"
-                "Zum Freischalten (für Version {v}) spenden Sie {amount} €:\n"
-                "1. Klicken Sie unten auf die PayPal-Schaltfläche.\n"
-                "2. Schreiben Sie in den Verwendungszweck (Note) Ihre E-Mail.\n"
+                "Zum Freischalten, für diese und alle zukünftigen Versionen ({amount} €, einmalig):\n"
+                "1. Klicken Sie unten auf die Schaltfläche und zahlen Sie auf unserer Seite, mit PayPal oder Karte.\n"
+                "2. Füllen Sie das Formular der Seite mit Ihrer E-Mail und der Transaction ID aus.\n"
                 "3. Sie erhalten den Aktivierungscode per E-Mail."),
-        "paypal": "{amount} € spenden (PayPal)",
+        "paypal": "Lizenz kaufen – {amount} €",
         "contact": "<b>Kontakt-E-Mail:</b> {email}",
         "have_code": "Sie haben schon einen Code? Hier eingeben:",
-        "continue": "Ohne Spende fortfahren",
+        "continue": "Kostenlos fortfahren",
         "activate": "Aktivieren",
         "err_title": "Fehler",
         "err_empty": "Bitte geben Sie einen Code ein.",
@@ -139,7 +140,7 @@ class ActivationDialog(QDialog):
         t = self._t
 
         self.setWindowTitle(t["title"])
-        self.setMinimumWidth(520)
+        self.setMinimumWidth(600)
         self.setModal(True)
 
         layout = QVBoxLayout(self)
@@ -157,6 +158,9 @@ class ActivationDialog(QDialog):
         msg = QLabel(t["msg"])
         msg.setWordWrap(True)
         msg.setStyleSheet("font-size: 13px;")
+        msg.setFixedWidth(576)
+        msg.ensurePolished()
+        msg.setMinimumHeight(msg.heightForWidth(576) + 4)   # να μην κόβεται το κείμενο
         layout.addWidget(msg)
 
         self._btn_paypal = QPushButton(t["paypal"])
@@ -201,7 +205,7 @@ class ActivationDialog(QDialog):
         layout.addLayout(btn_layout)
 
     def _open_paypal(self):
-        QDesktopServices.openUrl(QUrl(_paypal_url()))
+        QDesktopServices.openUrl(QUrl(_buy_url(_get_lang())))
 
     def _try_activate(self):
         t = self._t
