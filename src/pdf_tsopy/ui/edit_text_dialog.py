@@ -16,7 +16,7 @@ from pathlib import Path
 from PyQt6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QPushButton, QLabel,
     QWidget, QMessageBox, QListWidget, QListWidgetItem, QComboBox,
-    QSpinBox, QFileDialog, QTabWidget, QScrollArea, QGridLayout,
+    QSpinBox, QDoubleSpinBox, QFileDialog, QTabWidget, QScrollArea, QGridLayout,
     QLineEdit, QTextEdit, QCheckBox
 )
 from PyQt6.QtCore import Qt
@@ -66,7 +66,7 @@ TR = {
     "no_blocks": {"el":"Δεν βρέθηκαν κείμενα σε αυτή τη σελίδα (μπορεί να είναι σκαναρισμένη εικόνα — χρειάζεται OCR).","fr":"Aucun texte sur cette page (peut-être une image scannée — il faut l'OCR).","en":"No texts on this page (maybe a scanned image — needs OCR).","de":"Keine Texte auf dieser Seite (vielleicht ein gescanntes Bild — braucht OCR)."},
     "pick": {"el":"Διάλεξε πρώτα ένα κείμενο από τη λίστα.","fr":"Choisissez d'abord un texte dans la liste.","en":"Pick a text from the list first.","de":"Wählen Sie zuerst einen Text aus der Liste."},
     "done": {"el":"Διορθώθηκε. Κάνε Save για να μείνει μόνιμο.","fr":"Corrigé. Enregistrez pour que ce soit permanent.","en":"Fixed. Save to make it permanent.","de":"Korrigiert. Speichern Sie, um es dauerhaft zu machen."},
-    "tip": {"el":"Συμβουλή: αν το νέο κείμενο είναι πολύ μεγαλύτερο, μπορεί να ξεχειλίσει. Κράτα το περίπου στο ίδιο μήκος.","fr":"Conseil : si le nouveau texte est beaucoup plus long, il peut déborder. Gardez à peu près la même longueur.","en":"Tip: if the new text is much longer, it may overflow. Keep roughly the same length.","de":"Tipp: Wenn der neue Text viel länger ist, kann er überlaufen. Halten Sie ungefähr die gleiche Länge."},
+    "tip": {"el":"Συμβουλή: κάθε γραμμή εδώ είναι μια γραμμή του PDF. Αν δεν χωράει, οι λέξεις περνούν στην επόμενη.","fr":"Conseil : chaque ligne ici est une ligne du PDF. Si elle ne tient pas, les mots passent à la suivante.","en":"Tip: each line here is a line of the PDF. If it doesn't fit, words move to the next one.","de":"Tipp: Jede Zeile hier ist eine Zeile im PDF. Passt sie nicht, rutschen Wörter in die nächste."},
 }
 
 class EditTextDialog(QDialog):
@@ -97,16 +97,16 @@ class EditTextDialog(QDialog):
         self.list_blocks = QListWidget(); self.list_blocks.itemClicked.connect(self._on_pick)
         main.addWidget(self.list_blocks)
         main.addWidget(QLabel(self._t("old")))
-        self.txt_old = QTextEdit(); self.txt_old.setReadOnly(True); self.txt_old.setMaximumHeight(70)
+        self.txt_old = QTextEdit(); self.txt_old.setReadOnly(True); self.txt_old.setMaximumHeight(80); self.txt_old.setLineWrapMode(QTextEdit.LineWrapMode.NoWrap)
         main.addWidget(self.txt_old)
         main.addWidget(QLabel(self._t("new")))
-        self.txt_new = QTextEdit(); self.txt_new.setMaximumHeight(90)
+        self.txt_new = QTextEdit(); self.txt_new.setMaximumHeight(100); self.txt_new.setLineWrapMode(QTextEdit.LineWrapMode.NoWrap)
         main.addWidget(self.txt_new)
         frow = QHBoxLayout(); frow.addWidget(QLabel(self._t("fontsize")))
-        self.spin_font = QSpinBox(); self.spin_font.setRange(6, 48); self.spin_font.setValue(11)
+        self.spin_font = QDoubleSpinBox(); self.spin_font.setDecimals(1); self.spin_font.setSingleStep(0.5); self.spin_font.setRange(1, 300); self.spin_font.setValue(11)
         frow.addWidget(self.spin_font); frow.addStretch()
         main.addLayout(frow)
-        main.addWidget(QLabel(self._t("tip")))
+        tip = QLabel(self._t("tip")); tip.setWordWrap(True); main.addWidget(tip)
         brow = QHBoxLayout()
         self.btn_apply = QPushButton(self._t("apply")); self.btn_apply.clicked.connect(self._on_apply)
         self.btn_apply.setStyleSheet("background:#1F2733; color:white; font-weight:bold; padding:10px;")
@@ -128,7 +128,7 @@ class EditTextDialog(QDialog):
         if not self._blocks:
             QMessageBox.information(self, self._t("title"), self._t("no_blocks")); return
         for b in self._blocks:
-            preview = b["text"][:110]
+            preview = b["text"].replace("\n", " ")[:110]
             self.list_blocks.addItem(QListWidgetItem(f"[{b['index']}] {preview}"))
 
     def _on_pick(self, item):
@@ -138,13 +138,13 @@ class EditTextDialog(QDialog):
         self._selected = self._blocks[row]
         self.txt_old.setPlainText(self._selected["text"])
         self.txt_new.setPlainText(self._selected["text"])
-        self.spin_font.setValue(int(self._selected.get("fontsize", 11)))
+        self.spin_font.setValue(float(self._selected.get("fontsize", 11)))
 
     def _on_apply(self):
         if self._selected is None:
             QMessageBox.information(self, self._t("title"), self._t("pick")); return
-        new_text = self.txt_new.toPlainText().strip()
-        if not new_text:
+        new_text = self.txt_new.toPlainText()
+        if not new_text.strip():
             return
         pi = self.spin_page.value() - 1
         if self.doc is None:

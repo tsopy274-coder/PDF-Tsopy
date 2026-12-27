@@ -410,6 +410,8 @@ class SignaturePad(QWidget):
     def __init__(self):
         super().__init__()
         self.setMinimumSize(560, 200)
+        # Χωρίς αυτό το Qt δεν βάφει το λευκό φόντο και η μαύρη γραμμή χάνεται στο σκούρο θέμα
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setStyleSheet("background: white; border: 1px solid #3A3A3A; border-radius: 4px;")
         self._strokes = []
         self._current = []

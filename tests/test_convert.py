@@ -101,10 +101,12 @@ def test_excel(doc, tmp_path):
     import openpyxl
     wb = openpyxl.load_workbook(C.to_excel(doc, tmp_path / "r.xlsx"))
     assert wb.sheetnames == ["Page 1", "Page 2"]
-    assert [[c.value for c in r] for r in wb["Page 1"].iter_rows()] == [["Name", "Qty", "Price"], ["Apple", "3", "1.5"], ["Pear", "10", "2.25"]]
-    assert wb["Page 2"].max_row == 1 and wb["Page 2"]["A1"].value is None
-    wb = openpyxl.load_workbook(C.to_excel(doc, tmp_path / "o.xlsx", ocr_tables={1: [["x", "y"]]}))
-    assert [[c.value for c in r] for r in wb["Page 2"].iter_rows()] == [["x", "y"]]
+    rows = [[c.value for c in r] for r in wb["Page 1"].iter_rows()]
+    assert rows[-3:] == [["Name", "Qty", "Price"], ["Apple", 3, 1.5], ["Pear", 10, 2.25]]
+    assert rows[0][0] == "Main Title" and wb["Page 2"]["A1"].value == "Page two heading"
+    wb = openpyxl.load_workbook(C.to_excel(doc, tmp_path / "o.xlsx", ocr_tables={1: [["x", "y"], ["1.240,50 €", "=A1"]]}))
+    assert [[c.value for c in r] for r in wb["Page 2"].iter_rows()] == [["x", "y"], [1240.5, "=A1"]]
+    assert wb["Page 2"]["B2"].data_type == "s"
 
 
 def test_powerpoint(doc, tmp_path):

@@ -18,6 +18,15 @@ Copyright © 2026 By Tsopy — GNU GPL v3
  - Βοήθεια › «Θέμα χρωμάτων»: η αλλαγή θέματος εφαρμόζεται αμέσως, χωρίς επανεκκίνηση.
  - Έλεγχος ευπαθειών (CVE): εμφανίζονται μόνο οι βιβλιοθήκες· αφαιρέθηκε η καρτέλα «Κώδικας».
  - Βοήθεια › «Ρυθμίσεις AI…» για αλλαγή ή διαγραφή των ρυθμίσεων. Σέβεται το «Συνδέσεις Internet».
+Διορθώθηκε
+ - Διόρθωση κειμένου: οι γραμμές μένουν στη θέση τους, το κείμενο κρατά γραμματοσειρά, έντονα και χρώμα,
+   και δεν χάνεται όταν είναι μεγαλύτερο. Το φόντο, οι σύνδεσμοι και τα διπλανά κείμενα δεν αλλάζουν.
+ - Υπογραφή: ο πίνακας σχεδίασης φαίνεται σωστά.
+ - PDF → Excel: γράφεται όλο το κείμενο της σελίδας, σε στήλες, ακόμη και όταν ο πίνακας δεν έχει κάθετες
+   γραμμές. Τα ποσά γίνονται κανονικοί αριθμοί. Σε σκαναρισμένα PDF προτείνεται το «OCR → Excel».
+ - Αρχεία PDF με λευκό εικονίδιο και τύπο «PDF Equilibrist Document»: η παλιά εγγραφή
+   PDFEquilibrist.Document (μόνο όταν δείχνει στο PDF-Tsopy, και μόνο στον τρέχοντα χρήστη)
+   αφαιρείται αυτόματα κατά την εκκίνηση.
 
 [1.7.2] — 2026-12-22
 Προστέθηκε
@@ -144,6 +153,27 @@ Copyright © 2026 By Tsopy — GNU GPL v3
 ==============================================================================
 ENGLISH
 ==============================================================================
+
+[1.7.3] — 2026-12-24
+Added
+ - Experimental AI feature, OFF by default: "AI" button in the View tab and an "Ask the PDF" /
+   "Summary" panel next to the document.
+ - On first use the user chooses: locally on their own computer (Ollama, LM Studio — no internet) or
+   a cloud service with their own API key (OpenAI, Claude or another compatible one).
+ - Cloud use needs explicit consent: page text is sent to the provider only when "Ask" or "Summary"
+   is pressed. The key is stored locally only and is never written into the PDF.
+ - Help › "Colour theme": theme changes apply immediately, without a restart.
+ - Vulnerability check (CVE): only libraries are listed; the "Code" tab was removed.
+ - Help › "AI settings…" to change or delete the settings. Respects "Internet connections".
+Fixed
+ - Edit text: lines stay in place, the text keeps its font, bold and colour, and is no longer lost when it
+   is longer. Background, links and neighbouring text are left as they were.
+ - Signature: the drawing pad is displayed correctly.
+ - PDF → Excel: all text on the page is written, in columns, even when a table has no vertical lines.
+   Amounts become real numbers. For scanned PDFs, "OCR → Excel" is suggested.
+ - PDF files showing a blank icon and the type "PDF Equilibrist Document": the stale legacy
+   PDFEquilibrist.Document registration (only when it points at PDF-Tsopy, current user only) is
+   removed automatically at startup.
 
 [1.7.2] — 2026-12-22
 Added

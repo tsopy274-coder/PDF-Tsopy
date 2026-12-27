@@ -20,6 +20,8 @@ _OPEN_WITH_LIST = (
     "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.pdf\\OpenWithList"
 )
 _OPEN_WITH_PROGIDS = _CLASSES + "\\.pdf\\OpenWithProgids"
+# ProgID written by older builds (inherited from PDF-Equilibrist).
+_LEGACY_PROG_ID = "PDFEquilibrist.Document"
 
 
 def _get_exe_path() -> str | None:
@@ -119,6 +121,7 @@ def register(exe_path: str) -> bool:
 
         _clean_mru_duplicates()
         _clean_open_with_progids()
+        _remove_legacy_progid()
         _notify_shell()
         return True
     except Exception:
@@ -253,6 +256,60 @@ def _clean_open_with_progids() -> None:
         pass
 
 
+def _remove_legacy_progid() -> bool:
+    """Remove the stale ``PDFEquilibrist.Document`` ProgID left by older builds.
+
+    Only touches HKEY_CURRENT_USER, and only when the legacy ProgID's open
+    command points at PDF-Tsopy itself (so a separately installed
+    PDF-Equilibrist is never affected). Its DefaultIcon was written with
+    doubled quotes, which made PDF files show a blank icon and the type
+    "PDF Equilibrist Document". Returns True if something was removed.
+    """
+    removed = False
+    try:
+        import winreg
+
+        path = _CLASSES + "\\" + _LEGACY_PROG_ID
+        command = ""
+        try:
+            key = winreg.OpenKey(
+                winreg.HKEY_CURRENT_USER, path + "\\shell\\open\\command"
+            )
+            try:
+                command, _ = winreg.QueryValueEx(key, "")
+            finally:
+                try:
+                    winreg.CloseKey(key)
+                except Exception:
+                    pass
+        except OSError:
+            command = ""
+        if command and "pdf-tsopy" in str(command).lower():
+            _delete_tree(winreg.HKEY_CURRENT_USER, path)
+            removed = True
+            try:
+                key = winreg.OpenKey(
+                    winreg.HKEY_CURRENT_USER,
+                    _OPEN_WITH_PROGIDS,
+                    0,
+                    winreg.KEY_SET_VALUE,
+                )
+                try:
+                    winreg.DeleteValue(key, _LEGACY_PROG_ID)
+                except OSError:
+                    pass
+                finally:
+                    try:
+                        winreg.CloseKey(key)
+                    except Exception:
+                        pass
+            except OSError:
+                pass
+    except Exception:
+        return removed
+    return removed
+
+
 def _notify_shell() -> None:
     """Tell Explorer that file associations changed (SHCNE_ASSOCCHANGED)."""
     try:
@@ -274,6 +331,8 @@ def auto_register() -> bool:
         if _is_registered_for(exe):
             _clean_mru_duplicates()
             _clean_open_with_progids()
+            if _remove_legacy_progid():
+                _notify_shell()
             return True
         return register(exe)
     except Exception:

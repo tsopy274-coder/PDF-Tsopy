@@ -376,41 +376,68 @@ def _clean_rows(rows) -> list[list[str]]:
     return [["" if c is None else str(c) for c in row] for row in rows]
 
 
-def to_excel(doc: "pymupdf.Document", output_path: Path,
-             ocr_tables: dict[int, list[list[str]]] | None = None) -> Path:
-    """Write detected tables to a workbook, one "Page N" sheet per page."""
-    import pdfplumber
-    from openpyxl import Workbook
+class NoTextError(ValueError):
+    """Όλες οι σελίδες είναι εικόνες: δεν υπάρχει κείμενο για το Excel."""
+
+
+def _write_ocr_rows(ws, rows) -> int:
     from openpyxl.styles import Font
     from openpyxl.utils import get_column_letter
+
+    from pdf_tsopy.operations.excel_layout import clean, decimal_mark, to_number
+
+    rows = [[clean(c) for c in row] for row in _clean_rows(rows)]
+    mark = decimal_mark(c for row in rows for c in row)
+    widths: dict[int, int] = {}
+    filled = 0
+    for r, row in enumerate(rows, start=1):
+        for c, val in enumerate(row, start=1):
+            if not val:
+                continue
+            cell = ws.cell(row=r, column=c)
+            num = to_number(val, mark)
+            if num:
+                cell.value, cell.number_format = num
+            else:
+                cell.value = val
+                cell.data_type = "s"
+            filled += 1
+            if r == 1:
+                cell.font = Font(bold=True)
+            widths[c] = max(widths.get(c, 0), max(len(x) for x in val.split("\n")))
+    for c, w in widths.items():
+        ws.column_dimensions[get_column_letter(c)].width = min(w + 2, 60)
+    return filled
+
+
+def to_excel(doc: "pymupdf.Document", output_path: Path,
+             ocr_tables: dict[int, list[list[str]]] | None = None) -> Path:
+    """Όλο το κείμενο σε κελιά, ένα φύλλο «Page N» ανά σελίδα. Οι αριθμοί γράφονται ως αριθμοί."""
+    import pdfplumber
+    import pymupdf
+    from openpyxl import Workbook
+
+    from pdf_tsopy.operations.excel_layout import write_sheet
 
     ocr_tables = ocr_tables or {}
     wb = Workbook()
     default = wb.active
-    with pdfplumber.open(BytesIO(doc.tobytes())) as pdf:
-        for i in range(doc.page_count):
-            ws = wb.create_sheet(f"Page {i + 1}")
-            if i in ocr_tables:
-                blocks = [_clean_rows(ocr_tables[i])]
-            else:
-                blocks = [_clean_rows(t.extract()) for t in pdf.pages[i].find_tables()]
-            row_no = 1
-            widths: dict[int, int] = {}
-            for b, block in enumerate(blocks):
-                if b > 0:
-                    row_no += 1
-                for r, row in enumerate(block):
-                    for c, val in enumerate(row, start=1):
-                        cell = ws.cell(row=row_no, column=c, value=val)
-                        if r == 0:
-                            cell.font = Font(bold=True)
-                        longest = max((len(x) for x in val.split("\n")), default=0)
-                        widths[c] = max(widths.get(c, 0), longest)
-                    row_no += 1
-            for c, w in widths.items():
-                ws.column_dimensions[get_column_letter(c)].width = min(w + 2, 60)
-    if doc.page_count:
-        wb.remove(default)
+    filled = 0
+    with pymupdf.open("pdf", doc.tobytes(encryption=pymupdf.PDF_ENCRYPT_NONE)) as copy:
+        for p in copy:
+            if p.rotation:
+                p.remove_rotation()
+        with pdfplumber.open(BytesIO(copy.tobytes())) as pdf:
+            for i in range(copy.page_count):
+                ws = wb.create_sheet(f"Page {i + 1}")
+                if i in ocr_tables:
+                    filled += _write_ocr_rows(ws, ocr_tables[i])
+                else:
+                    filled += write_sheet(ws, copy[i], pdf.pages[i])
+    if not filled:
+        raise NoTextError("Οι σελίδες είναι εικόνες, χωρίς κείμενο. Χρησιμοποιήστε το «OCR → Excel».\n"
+                          "The pages are images, without text. Use “OCR → Excel”.")
+    wb.remove(default)
     output_path = Path(output_path)
     _ensure_parent(output_path)
     wb.save(str(output_path))
