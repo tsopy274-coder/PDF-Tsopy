@@ -20,6 +20,16 @@ _TIPS = {
     "en": dict(bold="Bold", italic="Italic", color="Colour", size="Size (pt)", font="Font"),
     "de": dict(bold="Fett", italic="Kursiv", color="Farbe", size="Größe (pt)", font="Schriftart"),
     "fr": dict(bold="Gras", italic="Italique", color="Couleur", size="Taille (pt)", font="Police"),
+    "it": dict(bold="Grassetto",
+         italic="Corsivo",
+         color="Colore",
+         size="Dimensione (pt)",
+         font="Carattere"),
+    "es": dict(bold="Negrita",
+         italic="Cursiva",
+         color="Color",
+         size="Tamaño (pt)",
+         font="Fuente"),
 }
 _font_ids: dict[str, list[str]] = {}
 

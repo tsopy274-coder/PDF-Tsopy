@@ -34,6 +34,8 @@ _LABELS = {
     "en": ("✔ Place", "🗑 Delete"),
     "de": ("✔ Platzieren", "🗑 Löschen"),
     "fr": ("✔ Placer", "🗑 Supprimer"),
+    "it": ("✔ Posiziona", "🗑 Elimina"),
+    "es": ("✔ Colocar", "🗑 Eliminar"),
 }
 
 

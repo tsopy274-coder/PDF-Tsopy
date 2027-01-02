@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Haris Tsopelas (By Tsopy)
 # -*- coding: utf-8 -*-
 """ui/reader.py — Ανάγνωση εγγράφου με φωνή: PageReader (ελεγκτής) και παράθυρο ρυθμίσεων φωνής.
-Δύο μηχανές: online (φωνές Microsoft Edge, EL/EN/DE/FR) και offline (φωνές των Windows)."""
+Δύο μηχανές: online (φωνές Microsoft Edge, EL/EN/DE/FR/IT/ES) και offline (φωνές των Windows)."""
 from PyQt6.QtCore import QObject, QTimer, QSettings, Qt, pyqtSignal
 from PyQt6.QtWidgets import (QApplication, QDialog, QVBoxLayout, QFormLayout, QComboBox, QSpinBox, QPushButton,
                              QDialogButtonBox, QMessageBox, QLabel)
@@ -10,39 +10,55 @@ from pdf_tsopy.i18n import tr_fb
 from pdf_tsopy.operations import speech as sp
 
 _FB = {
-    "Lecture": {"el": "Ανάγνωση", "en": "Reading", "de": "Vorlesen"},
-    "Ouvrez d'abord un PDF.": {"el": "Άνοιξε πρώτα ένα PDF.", "en": "Open a PDF first.", "de": "Öffnen Sie zuerst ein PDF."},
-    "Voix et vitesse": {"el": "Φωνή και ταχύτητα", "en": "Voice and speed", "de": "Stimme und Tempo"},
-    "Moteur :": {"el": "Μηχανή:", "en": "Engine:", "de": "Engine:"},
+    "Lecture": {"el": "Ανάγνωση", "en": "Reading", "de": "Vorlesen", "it": "Lettura", "es": "Lectura"},
+    "Ouvrez d'abord un PDF.": {"el": "Άνοιξε πρώτα ένα PDF.", "en": "Open a PDF first.", "de": "Öffnen Sie zuerst ein PDF.", "it": "Apri prima un PDF.", "es": "Abre primero un PDF."},
+    "Voix et vitesse": {"el": "Φωνή και ταχύτητα", "en": "Voice and speed", "de": "Stimme und Tempo", "it": "Voce e velocità", "es": "Voz y velocidad"},
+    "Moteur :": {"el": "Μηχανή:", "en": "Engine:", "de": "Engine:", "it": "Motore:", "es": "Motor:"},
     "Automatique (online, sinon Windows)": {"el": "Αυτόματη (online, αλλιώς Windows)",
                                             "en": "Automatic (online, else Windows)",
-                                            "de": "Automatisch (online, sonst Windows)"},
+                                            "de": "Automatisch (online, sonst Windows)",
+                                            "it": "Automatico (online, altrimenti Windows)",
+                                            "es": "Automático (en línea; si no, Windows)"},
     "En ligne (voix Microsoft Edge)": {"el": "Online (φωνές Microsoft Edge)",
-                                       "en": "Online (Microsoft Edge voices)", "de": "Online (Microsoft-Edge-Stimmen)"},
+                                       "en": "Online (Microsoft Edge voices)", "de": "Online (Microsoft-Edge-Stimmen)",
+                                       "it": "Online (voci Microsoft Edge)",
+                                       "es": "En línea (voces de Microsoft Edge)"},
     "Hors ligne (voix Windows)": {"el": "Offline (φωνές Windows)", "en": "Offline (Windows voices)",
-                                  "de": "Offline (Windows-Stimmen)"},
-    "Voix en ligne :": {"el": "Φωνή online:", "en": "Online voice:", "de": "Online-Stimme:"},
-    "Voix Windows :": {"el": "Φωνή Windows:", "en": "Windows voice:", "de": "Windows-Stimme:"},
+                                  "de": "Offline (Windows-Stimmen)",
+                                                                        "it": "Offline (voci di Windows)",
+                                                                        "es": "Sin conexión (voces de Windows)"},
+    "Voix en ligne :": {"el": "Φωνή online:", "en": "Online voice:", "de": "Online-Stimme:", "it": "Voce online:", "es": "Voz en línea:"},
+    "Voix Windows :": {"el": "Φωνή Windows:", "en": "Windows voice:", "de": "Windows-Stimme:", "it": "Voce di Windows:", "es": "Voz de Windows:"},
     "Automatique (selon la langue du texte)": {"el": "Αυτόματη (ανά γλώσσα κειμένου)",
                                                "en": "Automatic (by text language)",
-                                               "de": "Automatisch (nach Textsprache)"},
-    "Vitesse :": {"el": "Ταχύτητα:", "en": "Speed:", "de": "Tempo:"},
-    "Tester": {"el": "Δοκιμή", "en": "Test", "de": "Testen"},
+                                               "de": "Automatisch (nach Textsprache)",
+                                               "it": "Automatica (in base alla lingua del testo)",
+                                               "es": "Automática (según el idioma del texto)"},
+    "Vitesse :": {"el": "Ταχύτητα:", "en": "Speed:", "de": "Tempo:", "it": "Velocità:", "es": "Velocidad:"},
+    "Tester": {"el": "Δοκιμή", "en": "Test", "de": "Testen", "it": "Prova", "es": "Probar"},
     "Les voix en ligne utilisent internet. Hors ligne, il faut installer les voix dans les paramètres de Windows.": {
         "el": "Οι φωνές online χρειάζονται internet. Για offline πρέπει να εγκατασταθούν φωνές από τις Ρυθμίσεις των Windows.",
         "en": "Online voices need internet. For offline use, install voices in Windows Settings.",
-        "de": "Online-Stimmen benötigen Internet. Offline müssen Stimmen in den Windows-Einstellungen installiert werden."},
+        "de": "Online-Stimmen benötigen Internet. Offline müssen Stimmen in den Windows-Einstellungen installiert werden.",
+        "it": "Le voci online richiedono Internet. Per l’uso offline, installa le voci nelle Impostazioni di Windows.",
+        "es": "Las voces en línea necesitan Internet. Para usarlas sin conexión, instala voces en la Configuración de Windows."},
     "La synthèse vocale n'est pas disponible :\n{0}": {
         "el": "Η ανάγνωση με φωνή δεν είναι διαθέσιμη:\n{0}",
-        "en": "Speech is not available:\n{0}", "de": "Die Sprachausgabe ist nicht verfügbar:\n{0}"},
+        "en": "Speech is not available:\n{0}", "de": "Die Sprachausgabe ist nicht verfügbar:\n{0}",
+        "it": "La lettura vocale non è disponibile:\n{0}",
+        "es": "La lectura en voz alta no está disponible:\n{0}"},
     "Aucun texte à lire. Si le document est scanné, faites d'abord « OCR — Rendre cherchable ».": {
         "el": "Δεν υπάρχει κείμενο για ανάγνωση. Αν το έγγραφο είναι σκαναρισμένο, κάνε πρώτα «OCR — Αναζητήσιμο».",
         "en": "There is no text to read. If the document is scanned, run \"OCR — Searchable\" first.",
-        "de": "Kein Text zum Vorlesen. Bei gescannten Dokumenten zuerst „OCR — Durchsuchbar“ ausführen."},
+        "de": "Kein Text zum Vorlesen. Bei gescannten Dokumenten zuerst „OCR — Durchsuchbar“ ausführen.",
+        "it": "Non c’è testo da leggere. Se il documento è una scansione, esegui prima «OCR — Ricercabile».",
+        "es": "No hay texto para leer. Si el documento es un escaneo, ejecuta primero «OCR — Con búsqueda»."},
     "Pas de connexion : lecture avec la voix Windows.": {
         "el": "Δεν υπάρχει σύνδεση: συνεχίζω με τη φωνή των Windows.",
         "en": "No connection: continuing with the Windows voice.",
-        "de": "Keine Verbindung: weiter mit der Windows-Stimme."},
+        "de": "Keine Verbindung: weiter mit der Windows-Stimme.",
+        "it": "Nessuna connessione: si continua con la voce di Windows.",
+        "es": "Sin conexión: se continúa con la voz de Windows."},
     "Windows n'a pas de voix pour cette langue ({0}) : le texte sera mal prononcé. "
     "Ajoutez la voix dans les paramètres de Windows (Heure et langue → Voix), ou utilisez les voix en ligne.": {
         "el": "Τα Windows δεν έχουν φωνή για τη γλώσσα αυτή ({0}), οπότε θα διαβαστεί λάθος. "
@@ -50,7 +66,9 @@ _FB = {
         "en": "Windows has no voice for this language ({0}); the text will be mispronounced. "
               "Add a voice in Windows Settings (Time & language → Speech) or use the online voices.",
         "de": "Windows hat keine Stimme für diese Sprache ({0}); der Text wird falsch gesprochen. "
-              "Fügen Sie eine Stimme in den Windows-Einstellungen hinzu oder nutzen Sie die Online-Stimmen."},
+              "Fügen Sie eine Stimme in den Windows-Einstellungen hinzu oder nutzen Sie die Online-Stimmen.",
+        "it": "Windows non ha una voce per questa lingua ({0}); il testo verrà pronunciato male. Aggiungi una voce nelle Impostazioni di Windows (Data/ora e lingua → Voce) oppure usa le voci online.",
+        "es": "Windows no tiene una voz para este idioma ({0}); el texto se pronunciará mal. Añade una voz en la Configuración de Windows (Hora e idioma → Voz) o usa las voces en línea."},
 }
 
 _SAMPLES = {
@@ -58,6 +76,8 @@ _SAMPLES = {
     "en": "This is a test of the voice.",
     "de": "Dies ist ein Test der Stimme.",
     "fr": "Ceci est un test de la voix.",
+    "it": "Questa è una prova della voce.",
+    "es": "Esta es una prueba de la voz.",
 }
 
 
@@ -287,7 +307,7 @@ class PageReader(QObject):
         self._warn_once(code, _t(
             "Windows n'a pas de voix pour cette langue ({0}) : le texte sera mal prononcé. "
             "Ajoutez la voix dans les paramètres de Windows (Heure et langue → Voix), ou utilisez les voix en ligne.").format(
-                sp.LANG_NAMES[code]))
+                sp.lang_name(code)))
 
     def _speak_from(self, first):
         """Βρίσκει την πρώτη σελίδα με κείμενο από τη `first` και την ξεκινά. False αν δεν υπάρχει."""

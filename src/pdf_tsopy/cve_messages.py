@@ -23,6 +23,14 @@ CVE_NONE_MESSAGES: dict[str, dict[str, str]] = {
         "one":   "Keine CVE-Schwachstellen erkannt ({count} Paket analysiert).",
         "other": "Keine CVE-Schwachstellen erkannt ({count} Pakete analysiert).",
     },
+    "it": {
+        'one': "Nessuna vulnerabilità CVE rilevata ({count} pacchetto analizzato).",
+        'other': "Nessuna vulnerabilità CVE rilevata ({count} pacchetti analizzati).",
+    },
+    "es": {
+        'one': "No se ha detectado ninguna vulnerabilidad CVE ({count} paquete analizado).",
+        'other': "No se ha detectado ninguna vulnerabilidad CVE ({count} paquetes analizados).",
+    },
 }
 
 # Σύντομη εκδοχή για στενό πινακάκι / γραμμή κατάστασης (~30 χαρακτήρες).
@@ -35,6 +43,8 @@ CVE_NONE_SHORT: dict[str, dict[str, str]] = {
            "other": "Aucune CVE ({count} paquets)"},
     "de": {"one": "Keine CVEs ({count} Paket)",
            "other": "Keine CVEs ({count} Pakete)"},
+    "it": {'one': "Nessuna CVE ({count} pacchetto)", 'other': "Nessuna CVE ({count} pacchetti)"},
+    "es": {'one': "Sin CVE ({count} paquete)", 'other': "Sin CVE ({count} paquetes)"},
 }
 
 

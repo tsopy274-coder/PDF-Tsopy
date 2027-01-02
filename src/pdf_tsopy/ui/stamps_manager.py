@@ -3,6 +3,7 @@
 # stamps_manager.py
 import json
 from pathlib import Path
+from pdf_tsopy.messages import msg as _msg
 
 STAMPS_FILE = Path.home() / ".pdf_tsopy_stamps.json"
 
@@ -12,43 +13,43 @@ DEFAULT_STAMPS = [
         "id": "validated",
         "color": [0.0, 0.55, 0.15],
         "key": "",
-        "translations": {"el": "✓  Εγκρίθηκε", "en": "✓  Validated", "fr": "✓  Validé", "de": "✓  Validiert"},
-        "pdf_text": {"el": "✓  ΕΓΚΡΙΘΗΚΕ", "en": "✓  VALIDATED", "fr": "✓  VALIDÉ", "de": "✓  VALIDIERT"}
+        "translations": {"el": "✓  Εγκρίθηκε", "en": "✓  Validated", "fr": "✓  Validé", "de": "✓  Validiert", "it": "✓  Convalidato", "es": "✓  Validado"},
+        "pdf_text": {"el": "✓  ΕΓΚΡΙΘΗΚΕ", "en": "✓  VALIDATED", "fr": "✓  VALIDÉ", "de": "✓  VALIDIERT", "it": "✓  CONVALIDATO", "es": "✓  VALIDADO"}
     },
     {
         "id": "review",
         "color": [0.8, 0.5, 0.0],
         "key": "",
-        "translations": {"el": "⚠  Προς έλεγχο", "en": "⚠  To review", "fr": "⚠  À revoir", "de": "⚠  Zu prüfen"},
-        "pdf_text": {"el": "⚠  ΠΡΟΣ ΕΛΕΓΧΟ", "en": "⚠  TO REVIEW", "fr": "⚠  À REVOIR", "de": "⚠  ZU PRÜFEN"}
+        "translations": {"el": "⚠  Προς έλεγχο", "en": "⚠  To review", "fr": "⚠  À revoir", "de": "⚠  Zu prüfen", "it": "⚠  Da rivedere", "es": "⚠  Por revisar"},
+        "pdf_text": {"el": "⚠  ΠΡΟΣ ΕΛΕΓΧΟ", "en": "⚠  TO REVIEW", "fr": "⚠  À REVOIR", "de": "⚠  ZU PRÜFEN", "it": "⚠  DA RIVEDERE", "es": "⚠  POR REVISAR"}
     },
     {
         "id": "rejected",
         "color": [0.8, 0.0, 0.0],
         "key": "",
-        "translations": {"el": "✗  Απορρίφθηκε", "en": "✗  Rejected", "fr": "✗  Rejeté", "de": "✗  Abgelehnt"},
-        "pdf_text": {"el": "✗  ΑΠΟΡΡΙΦΘΗΚΕ", "en": "✗  REJECTED", "fr": "✗  REJETÉ", "de": "✗  ABGELEHNT"}
+        "translations": {"el": "✗  Απορρίφθηκε", "en": "✗  Rejected", "fr": "✗  Rejeté", "de": "✗  Abgelehnt", "it": "✗  Rifiutato", "es": "✗  Rechazado"},
+        "pdf_text": {"el": "✗  ΑΠΟΡΡΙΦΘΗΚΕ", "en": "✗  REJECTED", "fr": "✗  REJETÉ", "de": "✗  ABGELEHNT", "it": "✗  RIFIUTATO", "es": "✗  RECHAZADO"}
     },
     {
         "id": "confidential",
         "color": [0.4, 0.0, 0.6],
         "key": "",
-        "translations": {"el": "🔒  Εμπιστευτικό", "en": "🔒  Confidential", "fr": "🔒  Confidentiel", "de": "🔒  Vertraulich"},
-        "pdf_text": {"el": "ΕΜΠΙΣΤΕΥΤΙΚΟ", "en": "CONFIDENTIAL", "fr": "CONFIDENTIEL", "de": "VERTRAULICH"}
+        "translations": {"el": "🔒  Εμπιστευτικό", "en": "🔒  Confidential", "fr": "🔒  Confidentiel", "de": "🔒  Vertraulich", "it": "🔒  Riservato", "es": "🔒  Confidencial"},
+        "pdf_text": {"el": "ΕΜΠΙΣΤΕΥΤΙΚΟ", "en": "CONFIDENTIAL", "fr": "CONFIDENTIEL", "de": "VERTRAULICH", "it": "RISERVATO", "es": "CONFIDENCIAL"}
     },
     {
         "id": "approved",
         "color": [0.0, 0.4, 0.7],
         "key": "",
-        "translations": {"el": "✔  Εγκεκριμένο", "en": "✔  Approved", "fr": "✔  Approuvé", "de": "✔  Genehmigt"},
-        "pdf_text": {"el": "✔  ΕΓΚΕΚΡΙΜΕΝΟ", "en": "✔  APPROVED", "fr": "✔  APPROUVÉ", "de": "✔  GENEHMIGT"}
+        "translations": {"el": "✔  Εγκεκριμένο", "en": "✔  Approved", "fr": "✔  Approuvé", "de": "✔  Genehmigt", "it": "✔  Approvato", "es": "✔  Aprobado"},
+        "pdf_text": {"el": "✔  ΕΓΚΕΚΡΙΜΕΝΟ", "en": "✔  APPROVED", "fr": "✔  APPROUVÉ", "de": "✔  GENEHMIGT", "it": "✔  APPROVATO", "es": "✔  APROBADO"}
     },
     {
         "id": "draft",
         "color": [0.5, 0.5, 0.5],
         "key": "",
-        "translations": {"el": "📋  Πρόχειρο", "en": "📋  Draft", "fr": "📋  Brouillon", "de": "📋  Entwurf"},
-        "pdf_text": {"el": "ΠΡΟΧΕΙΡΟ", "en": "DRAFT", "fr": "BROUILLON", "de": "ENTWURF"}
+        "translations": {"el": "📋  Πρόχειρο", "en": "📋  Draft", "fr": "📋  Brouillon", "de": "📋  Entwurf", "it": "📋  Bozza", "es": "📋  Borrador"},
+        "pdf_text": {"el": "ΠΡΟΧΕΙΡΟ", "en": "DRAFT", "fr": "BROUILLON", "de": "ENTWURF", "it": "BOZZA", "es": "BORRADOR"}
     },
 ]
 
@@ -88,7 +89,7 @@ class StampsManager:
             with open(STAMPS_FILE, "w", encoding="utf-8") as f:
                 json.dump(self.stamps, f, indent=4, ensure_ascii=False)
         except Exception as e:
-            print(f"Σφάλμα κατά την αποθήκευση: {e}")
+            print(_msg("Σφάλμα κατά την αποθήκευση: {0}").format(e))
 
     def get_stamps(self):
         return self.stamps

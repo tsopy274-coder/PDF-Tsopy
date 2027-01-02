@@ -29,13 +29,13 @@ def _get_lang():
                 v = getattr(_i18n, fn)
                 try: v = v() if callable(v) else v
                 except Exception: continue
-                if isinstance(v, str) and v[:2].lower() in ("el", "fr", "en", "de"):
+                if isinstance(v, str) and v[:2].lower() in ("el", "fr", "en", "de", "it", "es"):
                     return v[:2].lower()
         # Αν το i18n έχει μεταβλητή LANG / LANGUAGE
         for var in ("LANG", "LANGUAGE", "CURRENT_LANG", "current_lang"):
             if hasattr(_i18n, var):
                 v = getattr(_i18n, var)
-                if isinstance(v, str) and v[:2].lower() in ("el", "fr", "en", "de"):
+                if isinstance(v, str) and v[:2].lower() in ("el", "fr", "en", "de", "it", "es"):
                     return v[:2].lower()
     except Exception:
         pass
@@ -44,100 +44,114 @@ def _get_lang():
         s = QSettings("PDF-Tsopy", "PDF-Tsopy")
         for k in ("language", "lang", "locale", "Language", "Lang"):
             v = s.value(k, "")
-            if isinstance(v, str) and v[:2].lower() in ("el", "fr", "en", "de", "gr"):
+            if isinstance(v, str) and v[:2].lower() in ("el", "fr", "en", "de", "it", "es", "gr"):
                 return "el" if v[:2].lower() == "gr" else v[:2].lower()
     except Exception:
         pass
     return "el"
 
 TR = {
-    "title": {"el": "Υπογραφή & Σφραγίδες — PDF-Tsopy", "fr": "Signature & Tampons — PDF-Tsopy", "en": "Signature & Stamps — PDF-Tsopy", "de": "Unterschrift & Stempel — PDF-Tsopy"},
-    "tab_sign": {"el": "Υπογραφή", "fr": "Signature", "en": "Signature", "de": "Unterschrift"},
-    "tab_stamps": {"el": "Σφραγίδες (43)", "fr": "Tampons (43)", "en": "Stamps (43)", "de": "Stempel (43)"},
-    "tab_mine": {"el": "Δική μου", "fr": "La mienne", "en": "My own", "de": "Eigene"},
-    "draw": {"el": "Σχεδίασε την υπογραφή σου με το ποντίκι", "fr": "Dessinez votre signature avec la souris", "en": "Draw your signature with the mouse", "de": "Zeichnen Sie Ihre Unterschrift mit der Maus"},
-    "clear": {"el": "Καθαρισμός", "fr": "Effacer", "en": "Clear", "de": "Löschen"},
-    "save_sign": {"el": "Αποθήκευση υπογραφής", "fr": "Enregistrer la signature", "en": "Save signature", "de": "Unterschrift speichern"},
-    "load_file": {"el": "Φόρτωση υπογραφής από αρχείο (PNG / JPG / BMP)", "fr": "Charger une signature depuis un fichier (PNG / JPG / BMP)", "en": "Load signature from file (PNG / JPG / BMP)", "de": "Unterschrift aus Datei laden (PNG / JPG / BMP)"},
-    "saved_signs": {"el": "Αποθηκευμένες υπογραφές:", "fr": "Signatures enregistrées :", "en": "Saved signatures:", "de": "Gespeicherte Unterschriften:"},
-    "stamps_title": {"el": "Προκαθορισμένες Σφραγίδες — πάτα μία για να την βάλεις:", "fr": "Tampons prédéfinis — cliquez sur un pour l'utiliser :", "en": "Preset stamps — click one to use it:", "de": "Vordefinierte Stempel — klicken Sie auf einen, um ihn zu verwenden:"},
-    "with_date": {"el": "Με ημερομηνία: ΝΑΙ (πάτα για αλλαγή)", "fr": "Avec date : OUI (cliquez pour changer)", "en": "With date: YES (click to change)", "de": "Mit Datum: JA (klicken zum Ändern)"},
-    "without_date": {"el": "Με ημερομηνία: ΟΧΙ (πάτα για αλλαγή)", "fr": "Avec date : NON (cliquez pour changer)", "en": "With date: NO (click to change)", "de": "Mit Datum: NEIN (klicken zum Ändern)"},
-    "mine_title": {"el": "Δική μου Σφραγίδα — φτιάξε μία φορά, μείνει αποθηκευμένη:", "fr": "Mon tampon — créez-le une fois, il reste enregistré :", "en": "My own stamp — create once, it stays saved:", "de": "Eigener Stempel — einmal erstellen, bleibt gespeichert:"},
-    "name_ph": {"el": "Όνομα π.χ. Χάρης Τσοπέλας", "fr": "Nom p. ex. Haris Tsopelas", "en": "Name e.g. Haris Tsopelas", "de": "Name z. B. Haris Tsopelas"},
-    "company_ph": {"el": "Εταιρεία π.χ. PDF-Tsopy", "fr": "Société p. ex. PDF-Tsopy", "en": "Company e.g. PDF-Tsopy", "de": "Firma z. B. PDF-Tsopy"},
-    "afm_ph": {"el": "ΑΦΜ", "fr": "SIRET", "en": "Tax ID", "de": "Steuernr."},
-    "phone_ph": {"el": "Τηλέφωνο", "fr": "Téléphone", "en": "Phone", "de": "Telefon"},
-    "addr_ph": {"el": "Διεύθυνση (προαιρετικό)", "fr": "Adresse (facultatif)", "en": "Address (optional)", "de": "Adresse (optional)"},
-    "color": {"el": "Χρώμα:", "fr": "Couleur :", "en": "Color:", "de": "Farbe:"},
-    "shape": {"el": "Σχήμα:", "fr": "Forme :", "en": "Shape:", "de": "Form:"},
-    "shape_rect": {"el": "Ορθογώνια", "fr": "Rectangulaire", "en": "Rectangular", "de": "Rechteckig"},
-    "shape_round": {"el": "Στρογγυλή", "fr": "Ronde", "en": "Round", "de": "Rund"},
-    "create_mine": {"el": "Δημιουργία & Αποθήκευση δικής μου σφραγίδας", "fr": "Créer & enregistrer mon tampon", "en": "Create & save my stamp", "de": "Eigenen Stempel erstellen & speichern"},
-    "my_stamps": {"el": "Οι δικές μου σφραγίδες (διπλό κλικ = επιλογή):", "fr": "Mes tampons (double-clic = choisir) :", "en": "My stamps (double-click = select):", "de": "Meine Stempel (Doppelklick = auswählen):"},
-    "use_selected": {"el": "Χρήση επιλεγμένης", "fr": "Utiliser la sélection", "en": "Use selected", "de": "Auswahl verwenden"},
-    "delete": {"el": "Διαγραφή", "fr": "Supprimer", "en": "Delete", "de": "Löschen"},
-    "page": {"el": "Σελίδα:", "fr": "Page :", "en": "Page:", "de": "Seite:"},
-    "position": {"el": "Θέση:", "fr": "Position :", "en": "Position:", "de": "Position:"},
-    "place": {"el": "Τοποθέτηση στο PDF", "fr": "Placer dans le PDF", "en": "Place in PDF", "de": "In PDF einsetzen"},
-    "close": {"el": "Κλείσιμο", "fr": "Fermer", "en": "Close", "de": "Schließen"},
-    "pos_br": {"el": "Κάτω δεξιά", "fr": "Bas droite", "en": "Bottom right", "de": "Unten rechts"},
-    "pos_bl": {"el": "Κάτω αριστερά", "fr": "Bas gauche", "en": "Bottom left", "de": "Unten links"},
-    "pos_tr": {"el": "Πάνω δεξιά", "fr": "Haut droite", "en": "Top right", "de": "Oben rechts"},
-    "pos_center": {"el": "Κέντρο", "fr": "Centre", "en": "Center", "de": "Mitte"},
+    "title": {"el": "Υπογραφή & Σφραγίδες — PDF-Tsopy", "fr": "Signature & Tampons — PDF-Tsopy", "en": "Signature & Stamps — PDF-Tsopy", "de": "Unterschrift & Stempel — PDF-Tsopy", "it": "Firma e timbri — PDF-Tsopy", "es": "Firma y sellos — PDF-Tsopy"},
+    "tab_sign": {"el": "Υπογραφή", "fr": "Signature", "en": "Signature", "de": "Unterschrift", "it": "Firma", "es": "Firma"},
+    "tab_stamps": {"el": "Σφραγίδες (43)", "fr": "Tampons (43)", "en": "Stamps (43)", "de": "Stempel (43)", "it": "Timbri (43)", "es": "Sellos (43)"},
+    "tab_mine": {"el": "Δική μου", "fr": "La mienne", "en": "My own", "de": "Eigene", "it": "I miei", "es": "Los míos"},
+    "draw": {"el": "Σχεδίασε την υπογραφή σου με το ποντίκι", "fr": "Dessinez votre signature avec la souris", "en": "Draw your signature with the mouse", "de": "Zeichnen Sie Ihre Unterschrift mit der Maus", "it": "Disegna la tua firma con il mouse", "es": "Dibuja tu firma con el ratón"},
+    "clear": {"el": "Καθαρισμός", "fr": "Effacer", "en": "Clear", "de": "Löschen", "it": "Svuota", "es": "Vaciar"},
+    "save_sign": {"el": "Αποθήκευση υπογραφής", "fr": "Enregistrer la signature", "en": "Save signature", "de": "Unterschrift speichern", "it": "Salva firma", "es": "Guardar firma"},
+    "load_file": {"el": "Φόρτωση υπογραφής από αρχείο (PNG / JPG / BMP)", "fr": "Charger une signature depuis un fichier (PNG / JPG / BMP)", "en": "Load signature from file (PNG / JPG / BMP)", "de": "Unterschrift aus Datei laden (PNG / JPG / BMP)", "it": "Carica firma da file (PNG / JPG / BMP)", "es": "Cargar firma desde archivo (PNG / JPG / BMP)"},
+    "saved_signs": {"el": "Αποθηκευμένες υπογραφές:", "fr": "Signatures enregistrées :", "en": "Saved signatures:", "de": "Gespeicherte Unterschriften:", "it": "Firme salvate:", "es": "Firmas guardadas:"},
+    "stamps_title": {"el": "Προκαθορισμένες Σφραγίδες — πάτα μία για να την βάλεις:", "fr": "Tampons prédéfinis — cliquez sur un pour l'utiliser :", "en": "Preset stamps — click one to use it:", "de": "Vordefinierte Stempel — klicken Sie auf einen, um ihn zu verwenden:", "it": "Timbri pronti — fai clic su uno per usarlo:", "es": "Sellos listos — haz clic en uno para usarlo:"},
+    "with_date": {"el": "Με ημερομηνία: ΝΑΙ (πάτα για αλλαγή)", "fr": "Avec date : OUI (cliquez pour changer)", "en": "With date: YES (click to change)", "de": "Mit Datum: JA (klicken zum Ändern)", "it": "Con data: SÌ (clic per cambiare)", "es": "Con fecha: SÍ (clic para cambiar)"},
+    "without_date": {"el": "Με ημερομηνία: ΟΧΙ (πάτα για αλλαγή)", "fr": "Avec date : NON (cliquez pour changer)", "en": "With date: NO (click to change)", "de": "Mit Datum: NEIN (klicken zum Ändern)", "it": "Con data: NO (clic per cambiare)", "es": "Con fecha: NO (clic para cambiar)"},
+    "mine_title": {"el": "Δική μου Σφραγίδα — φτιάξε μία φορά, μείνει αποθηκευμένη:", "fr": "Mon tampon — créez-le une fois, il reste enregistré :", "en": "My own stamp — create once, it stays saved:", "de": "Eigener Stempel — einmal erstellen, bleibt gespeichert:", "it": "Il mio timbro — crealo una volta, resta salvato:", "es": "Mi propio sello — créalo una vez y queda guardado:"},
+    "name_ph": {"el": "Όνομα π.χ. Χάρης Τσοπέλας", "fr": "Nom p. ex. Haris Tsopelas", "en": "Name e.g. Haris Tsopelas", "de": "Name z. B. Haris Tsopelas", "it": "Nome, ad es. Mario Rossi", "es": "Nombre, p. ej. Juan Pérez"},
+    "company_ph": {"el": "Εταιρεία π.χ. PDF-Tsopy", "fr": "Société p. ex. PDF-Tsopy", "en": "Company e.g. PDF-Tsopy", "de": "Firma z. B. PDF-Tsopy", "it": "Azienda, ad es. PDF-Tsopy", "es": "Empresa, p. ej. PDF-Tsopy"},
+    "afm_ph": {"el": "ΑΦΜ", "fr": "SIRET", "en": "Tax ID", "de": "Steuernr.", "it": "Partita IVA", "es": "NIF"},
+    "phone_ph": {"el": "Τηλέφωνο", "fr": "Téléphone", "en": "Phone", "de": "Telefon", "it": "Telefono", "es": "Teléfono"},
+    "addr_ph": {"el": "Διεύθυνση (προαιρετικό)", "fr": "Adresse (facultatif)", "en": "Address (optional)", "de": "Adresse (optional)", "it": "Indirizzo (facoltativo)", "es": "Dirección (opcional)"},
+    "color": {"el": "Χρώμα:", "fr": "Couleur :", "en": "Color:", "de": "Farbe:", "it": "Colore:", "es": "Color:"},
+    "shape": {"el": "Σχήμα:", "fr": "Forme :", "en": "Shape:", "de": "Form:", "it": "Forma:", "es": "Forma:"},
+    "shape_rect": {"el": "Ορθογώνια", "fr": "Rectangulaire", "en": "Rectangular", "de": "Rechteckig", "it": "Rettangolare", "es": "Rectangular"},
+    "shape_round": {"el": "Στρογγυλή", "fr": "Ronde", "en": "Round", "de": "Rund", "it": "Rotondo", "es": "Redondo"},
+    "create_mine": {"el": "Δημιουργία & Αποθήκευση δικής μου σφραγίδας", "fr": "Créer & enregistrer mon tampon", "en": "Create & save my stamp", "de": "Eigenen Stempel erstellen & speichern", "it": "Crea e salva il mio timbro", "es": "Crear y guardar mi sello"},
+    "my_stamps": {"el": "Οι δικές μου σφραγίδες (διπλό κλικ = επιλογή):", "fr": "Mes tampons (double-clic = choisir) :", "en": "My stamps (double-click = select):", "de": "Meine Stempel (Doppelklick = auswählen):", "it": "I miei timbri (doppio clic = scegli):", "es": "Mis sellos (doble clic = elegir):"},
+    "use_selected": {"el": "Χρήση επιλεγμένης", "fr": "Utiliser la sélection", "en": "Use selected", "de": "Auswahl verwenden", "it": "Usa selezionato", "es": "Usar seleccionado"},
+    "delete": {"el": "Διαγραφή", "fr": "Supprimer", "en": "Delete", "de": "Löschen", "it": "Elimina", "es": "Eliminar"},
+    "page": {"el": "Σελίδα:", "fr": "Page :", "en": "Page:", "de": "Seite:", "it": "Pagina:", "es": "Página:"},
+    "position": {"el": "Θέση:", "fr": "Position :", "en": "Position:", "de": "Position:", "it": "Posizione:", "es": "Posición:"},
+    "place": {"el": "Τοποθέτηση στο PDF", "fr": "Placer dans le PDF", "en": "Place in PDF", "de": "In PDF einsetzen", "it": "Inserisci nel PDF", "es": "Colocar en el PDF"},
+    "close": {"el": "Κλείσιμο", "fr": "Fermer", "en": "Close", "de": "Schließen", "it": "Chiudi", "es": "Cerrar"},
+    "pos_br": {"el": "Κάτω δεξιά", "fr": "Bas droite", "en": "Bottom right", "de": "Unten rechts", "it": "In basso a destra", "es": "Abajo a la derecha"},
+    "pos_bl": {"el": "Κάτω αριστερά", "fr": "Bas gauche", "en": "Bottom left", "de": "Unten links", "it": "In basso a sinistra", "es": "Abajo a la izquierda"},
+    "pos_tr": {"el": "Πάνω δεξιά", "fr": "Haut droite", "en": "Top right", "de": "Oben rechts", "it": "In alto a destra", "es": "Arriba a la derecha"},
+    "pos_center": {"el": "Κέντρο", "fr": "Centre", "en": "Center", "de": "Mitte", "it": "Centro", "es": "Centro"},
     "groups": {
         "el": {"Βασικές": "Βασικές", "Οικονομικά & Λογιστικά": "Οικονομικά & Λογιστικά", "Διοικητικά & Ροή Εργασίας": "Διοικητικά & Ροή Εργασίας", "Νομικά & Ασφαλείας": "Νομικά & Ασφαλείας", "Αποστολές & Αποθήκη": "Αποστολές & Αποθήκη"},
         "fr": {"Βασικές": "De base", "Οικονομικά & Λογιστικά": "Finance & Comptabilité", "Διοικητικά & Ροή Εργασίας": "Administration & Workflow", "Νομικά & Ασφαλείας": "Juridique & Sécurité", "Αποστολές & Αποθήκη": "Expéditions & Stock"},
         "en": {"Βασικές": "Basic", "Οικονομικά & Λογιστικά": "Finance & Accounting", "Διοικητικά & Ροή Εργασίας": "Admin & Workflow", "Νομικά & Ασφαλείας": "Legal & Security", "Αποστολές & Αποθήκη": "Shipping & Warehouse"},
         "de": {"Βασικές": "Basis", "Οικονομικά & Λογιστικά": "Finanzen & Buchhaltung", "Διοικητικά & Ροή Εργασίας": "Verwaltung & Workflow", "Νομικά & Ασφαλείας": "Recht & Sicherheit", "Αποστολές & Αποθήκη": "Versand & Lager"},
+        "it": {
+            'Βασικές': "Di base",
+            'Οικονομικά & Λογιστικά': "Finanza e contabilità",
+            'Διοικητικά & Ροή Εργασίας': "Amministrazione e flusso di lavoro",
+            'Νομικά & Ασφαλείας': "Legale e sicurezza",
+            'Αποστολές & Αποθήκη': "Spedizioni e magazzino",
+        },
+        "es": {
+            'Βασικές': "Básicos",
+            'Οικονομικά & Λογιστικά': "Finanzas y contabilidad",
+            'Διοικητικά & Ροή Εργασίας': "Administración y flujo de trabajo",
+            'Νομικά & Ασφαλείας': "Legal y seguridad",
+            'Αποστολές & Αποθήκη': "Envíos y almacén",
+        },
     },
 }
 
 # Μετάφραση κειμένου σφραγίδας: Ελληνικά -> fr/en/de
 STAMP_TR = {
-    "ΕΛΗΦΘΗ": {"fr": "REÇU", "en": "RECEIVED", "de": "ERHALTEN"},
-    "ΕΓΚΡΙΘΗΚΕ": {"fr": "APPROUVÉ", "en": "APPROVED", "de": "GENEHMIGT"},
-    "ΠΛΗΡΩΘΗΚΕ": {"fr": "PAYÉ", "en": "PAID", "de": "BEZAHLT"},
-    "ΑΝΤΙΓΡΑΦΟ": {"fr": "COPIE", "en": "COPY", "de": "KOPIE"},
-    "ΕΜΠΙΣΤΕΥΤΙΚΟ": {"fr": "CONFIDENTIEL", "en": "CONFIDENTIAL", "de": "VERTRAULICH"},
-    "ΑΚΥΡΟ": {"fr": "ANNULÉ", "en": "VOID", "de": "UNGÜLTIG"},
-    "ΔΙΕΚΠΕΡΑΙΩΘΗΚΕ": {"fr": "TRAITÉ", "en": "PROCESSED", "de": "ERLEDIGT"},
-    "ΠΡΩΤΟΤΥΠΟ": {"fr": "ORIGINAL", "en": "ORIGINAL", "de": "ORIGINAL"},
-    "ΕΛΕΓΧΘΗΚΕ": {"fr": "VÉRIFIÉ", "en": "CHECKED", "de": "GEPRÜFT"},
-    "ΠΑΡΕΛΗΦΘΗ": {"fr": "REÇU", "en": "RECEIVED", "de": "EMPFANGEN"},
-    "ΕΞΟΦΛΗΘΗΚΕ": {"fr": "SOLDÉ", "en": "SETTLED", "de": "AUSGEGLICHEN"},
-    "ΠΡΟΣ ΥΠΟΓΡΑΦΗ": {"fr": "À SIGNER", "en": "FOR SIGNATURE", "de": "ZUR UNTERSCHRIFT"},
-    "ΕΠΕΙΓΟΝ": {"fr": "URGENT", "en": "URGENT", "de": "DRINGEND"},
-    "ΕΚΔΟΘΗΚΕ ΤΙΜΟΛΟΓΙΟ": {"fr": "FACTURE ÉMISE", "en": "INVOICE ISSUED", "de": "RECHNUNG AUSGESTELLT"},
-    "ΤΙΜΟΛΟΓΗΘΗΚΕ": {"fr": "FACTURÉ", "en": "INVOICED", "de": "FAKTURIERT"},
-    "ΠΙΣΤΩΘΗΚΕ": {"fr": "CRÉDITÉ", "en": "CREDITED", "de": "GUTGESCHRIEBEN"},
-    "ΕΠΙΣΤΡΟΦΗ": {"fr": "RETOUR", "en": "RETURN", "de": "RÜCKGABE"},
-    "ΠΡΟΚΑΤΑΒΟΛΗ": {"fr": "ACOMPTE", "en": "DEPOSIT", "de": "ANZAHLUNG"},
-    "ΥΠΟΛΟΙΠΟ": {"fr": "SOLDE", "en": "BALANCE", "de": "RESTBETRAG"},
-    "ΚΑΤΑΧΩΡΗΘΗΚΕ": {"fr": "ENREGISTRÉ", "en": "REGISTERED", "de": "ERFASST"},
-    "ΜΕΤΡΗΤΟΙΣ": {"fr": "ESPÈCES", "en": "CASH", "de": "BAR"},
-    "ΜΕ ΚΑΡΤΑ": {"fr": "PAR CARTE", "en": "BY CARD", "de": "PER KARTE"},
-    "ΕΜΒΑΣΜΑ": {"fr": "VIREMENT", "en": "TRANSFER", "de": "ÜBERWEISUNG"},
-    "ΔΩΡΕΑΝ": {"fr": "GRATUIT", "en": "FREE", "de": "KOSTENLOS"},
-    "ΔΕΙΓΜΑ": {"fr": "ÉCHANTILLON", "en": "SAMPLE", "de": "MUSTER"},
-    "ΣΧΕΔΙΟ": {"fr": "BROUILLON", "en": "DRAFT", "de": "ENTWURF"},
-    "ΤΕΛΙΚΟ": {"fr": "FINAL", "en": "FINAL", "de": "ENDGÜLTIG"},
-    "ΠΡΟΣ ΕΓΚΡΙΣΗ": {"fr": "POUR APPROBATION", "en": "FOR APPROVAL", "de": "ZUR GENEHMIGUNG"},
-    "ΠΡΟΣ ΕΛΕΓΧΟ": {"fr": "POUR CONTRÔLE", "en": "FOR CHECK", "de": "ZUR PRÜFUNG"},
-    "ΑΠΟΡΡΙΦΘΗΚΕ": {"fr": "REJETÉ", "en": "REJECTED", "de": "ABGELEHNT"},
-    "ΕΚΚΡΕΜΕΙ": {"fr": "EN ATTENTE", "en": "PENDING", "de": "AUSSTEHEND"},
-    "ΣΕ ΑΝΑΜΟΝΗ": {"fr": "EN ATTENTE", "en": "ON HOLD", "de": "IN WARTEPOSITION"},
-    "ΑΡΧΕΙΟΘΕΤΗΘΗΚΕ": {"fr": "ARCHIVÉ", "en": "FILED", "de": "ARCHIVIERT"},
-    "ΕΠΙΣΤΡΕΠΤΕΟ": {"fr": "À RETOURNER", "en": "TO RETURN", "de": "RÜCKGABE"},
-    "ΑΚΡΙΒΕΣ ΑΝΤΙΓΡΑΦΟ": {"fr": "COPIE CONFORME", "en": "TRUE COPY", "de": "BEGLAUBIGTE KOPIE"},
-    "ΑΥΣΤΗΡΩΣ ΕΜΠΙΣΤΕΥΤΙΚΟ": {"fr": "STRICTEMENT CONFIDENTIEL", "en": "STRICTLY CONFIDENTIAL", "de": "STRENG VERTRAULICH"},
-    "ΠΡΟΣΩΠΙΚΟ": {"fr": "PERSONNEL", "en": "PERSONAL", "de": "PERSÖNLICH"},
-    "ΑΠΑΓΟΡΕΥΕΤΑΙ Η ΑΝΑΠΑΡΑΓΩΓΗ": {"fr": "REPRODUCTION INTERDITE", "en": "REPRODUCTION PROHIBITED", "de": "VERVIELFÄLTIGUNG VERBOTEN"},
-    "ΥΠΟΚΕΙΤΑΙ ΣΕ ΟΡΟΥΣ": {"fr": "SOUMIS À CONDITIONS", "en": "SUBJECT TO TERMS", "de": "UNTER VORBEHALT"},
-    "ΑΠΕΣΤΑΛΗ": {"fr": "ENVOYÉ", "en": "SENT", "de": "VERSANDT"},
-    "ΠΑΡΑΔΟΘΗΚΕ": {"fr": "LIVRÉ", "en": "DELIVERED", "de": "GELIEFERT"},
-    "ΕΥΘΡΑΥΣΤΟ": {"fr": "FRAGILE", "en": "FRAGILE", "de": "ZERBRECHLICH"},
-    "ΕΛΕΓΧΘΗΚΕ ΠΟΙΟΤΙΚΑ": {"fr": "CONTRÔLE QUALITÉ", "en": "QUALITY CHECKED", "de": "QUALITÄT GEPRÜFT"},
+    "ΕΛΗΦΘΗ": {"fr": "REÇU", "en": "RECEIVED", "de": "ERHALTEN", "it": "RICEVUTO", "es": "RECIBIDO"},
+    "ΕΓΚΡΙΘΗΚΕ": {"fr": "APPROUVÉ", "en": "APPROVED", "de": "GENEHMIGT", "it": "APPROVATO", "es": "APROBADO"},
+    "ΠΛΗΡΩΘΗΚΕ": {"fr": "PAYÉ", "en": "PAID", "de": "BEZAHLT", "it": "PAGATO", "es": "PAGADO"},
+    "ΑΝΤΙΓΡΑΦΟ": {"fr": "COPIE", "en": "COPY", "de": "KOPIE", "it": "COPIA", "es": "COPIA"},
+    "ΕΜΠΙΣΤΕΥΤΙΚΟ": {"fr": "CONFIDENTIEL", "en": "CONFIDENTIAL", "de": "VERTRAULICH", "it": "RISERVATO", "es": "CONFIDENCIAL"},
+    "ΑΚΥΡΟ": {"fr": "ANNULÉ", "en": "VOID", "de": "UNGÜLTIG", "it": "ANNULLATO", "es": "ANULADO"},
+    "ΔΙΕΚΠΕΡΑΙΩΘΗΚΕ": {"fr": "TRAITÉ", "en": "PROCESSED", "de": "ERLEDIGT", "it": "EVASO", "es": "TRAMITADO"},
+    "ΠΡΩΤΟΤΥΠΟ": {"fr": "ORIGINAL", "en": "ORIGINAL", "de": "ORIGINAL", "it": "ORIGINALE", "es": "ORIGINAL"},
+    "ΕΛΕΓΧΘΗΚΕ": {"fr": "VÉRIFIÉ", "en": "CHECKED", "de": "GEPRÜFT", "it": "CONTROLLATO", "es": "REVISADO"},
+    "ΠΑΡΕΛΗΦΘΗ": {"fr": "REÇU", "en": "RECEIVED", "de": "EMPFANGEN", "it": "RICEVUTO", "es": "RECIBIDO"},
+    "ΕΞΟΦΛΗΘΗΚΕ": {"fr": "SOLDÉ", "en": "SETTLED", "de": "AUSGEGLICHEN", "it": "SALDATO", "es": "LIQUIDADO"},
+    "ΠΡΟΣ ΥΠΟΓΡΑΦΗ": {"fr": "À SIGNER", "en": "FOR SIGNATURE", "de": "ZUR UNTERSCHRIFT", "it": "DA FIRMARE", "es": "PARA FIRMAR"},
+    "ΕΠΕΙΓΟΝ": {"fr": "URGENT", "en": "URGENT", "de": "DRINGEND", "it": "URGENTE", "es": "URGENTE"},
+    "ΕΚΔΟΘΗΚΕ ΤΙΜΟΛΟΓΙΟ": {"fr": "FACTURE ÉMISE", "en": "INVOICE ISSUED", "de": "RECHNUNG AUSGESTELLT", "it": "FATTURA EMESSA", "es": "FACTURA EMITIDA"},
+    "ΤΙΜΟΛΟΓΗΘΗΚΕ": {"fr": "FACTURÉ", "en": "INVOICED", "de": "FAKTURIERT", "it": "FATTURATO", "es": "FACTURADO"},
+    "ΠΙΣΤΩΘΗΚΕ": {"fr": "CRÉDITÉ", "en": "CREDITED", "de": "GUTGESCHRIEBEN", "it": "ACCREDITATO", "es": "ABONADO"},
+    "ΕΠΙΣΤΡΟΦΗ": {"fr": "RETOUR", "en": "RETURN", "de": "RÜCKGABE", "it": "RESO", "es": "DEVOLUCIÓN"},
+    "ΠΡΟΚΑΤΑΒΟΛΗ": {"fr": "ACOMPTE", "en": "DEPOSIT", "de": "ANZAHLUNG", "it": "ACCONTO", "es": "ANTICIPO"},
+    "ΥΠΟΛΟΙΠΟ": {"fr": "SOLDE", "en": "BALANCE", "de": "RESTBETRAG", "it": "SALDO", "es": "SALDO"},
+    "ΚΑΤΑΧΩΡΗΘΗΚΕ": {"fr": "ENREGISTRÉ", "en": "REGISTERED", "de": "ERFASST", "it": "REGISTRATO", "es": "REGISTRADO"},
+    "ΜΕΤΡΗΤΟΙΣ": {"fr": "ESPÈCES", "en": "CASH", "de": "BAR", "it": "CONTANTI", "es": "EFECTIVO"},
+    "ΜΕ ΚΑΡΤΑ": {"fr": "PAR CARTE", "en": "BY CARD", "de": "PER KARTE", "it": "CON CARTA", "es": "CON TARJETA"},
+    "ΕΜΒΑΣΜΑ": {"fr": "VIREMENT", "en": "TRANSFER", "de": "ÜBERWEISUNG", "it": "BONIFICO", "es": "TRANSFERENCIA"},
+    "ΔΩΡΕΑΝ": {"fr": "GRATUIT", "en": "FREE", "de": "KOSTENLOS", "it": "GRATUITO", "es": "GRATIS"},
+    "ΔΕΙΓΜΑ": {"fr": "ÉCHANTILLON", "en": "SAMPLE", "de": "MUSTER", "it": "CAMPIONE", "es": "MUESTRA"},
+    "ΣΧΕΔΙΟ": {"fr": "BROUILLON", "en": "DRAFT", "de": "ENTWURF", "it": "BOZZA", "es": "BORRADOR"},
+    "ΤΕΛΙΚΟ": {"fr": "FINAL", "en": "FINAL", "de": "ENDGÜLTIG", "it": "DEFINITIVO", "es": "DEFINITIVO"},
+    "ΠΡΟΣ ΕΓΚΡΙΣΗ": {"fr": "POUR APPROBATION", "en": "FOR APPROVAL", "de": "ZUR GENEHMIGUNG", "it": "DA APPROVARE", "es": "PARA APROBAR"},
+    "ΠΡΟΣ ΕΛΕΓΧΟ": {"fr": "POUR CONTRÔLE", "en": "FOR CHECK", "de": "ZUR PRÜFUNG", "it": "DA CONTROLLARE", "es": "PARA REVISAR"},
+    "ΑΠΟΡΡΙΦΘΗΚΕ": {"fr": "REJETÉ", "en": "REJECTED", "de": "ABGELEHNT", "it": "RIFIUTATO", "es": "RECHAZADO"},
+    "ΕΚΚΡΕΜΕΙ": {"fr": "EN ATTENTE", "en": "PENDING", "de": "AUSSTEHEND", "it": "IN SOSPESO", "es": "PENDIENTE"},
+    "ΣΕ ΑΝΑΜΟΝΗ": {"fr": "EN ATTENTE", "en": "ON HOLD", "de": "IN WARTEPOSITION", "it": "IN ATTESA", "es": "EN ESPERA"},
+    "ΑΡΧΕΙΟΘΕΤΗΘΗΚΕ": {"fr": "ARCHIVÉ", "en": "FILED", "de": "ARCHIVIERT", "it": "ARCHIVIATO", "es": "ARCHIVADO"},
+    "ΕΠΙΣΤΡΕΠΤΕΟ": {"fr": "À RETOURNER", "en": "TO RETURN", "de": "RÜCKGABE", "it": "DA RESTITUIRE", "es": "PARA DEVOLVER"},
+    "ΑΚΡΙΒΕΣ ΑΝΤΙΓΡΑΦΟ": {"fr": "COPIE CONFORME", "en": "TRUE COPY", "de": "BEGLAUBIGTE KOPIE", "it": "COPIA CONFORME", "es": "COPIA FIEL"},
+    "ΑΥΣΤΗΡΩΣ ΕΜΠΙΣΤΕΥΤΙΚΟ": {"fr": "STRICTEMENT CONFIDENTIEL", "en": "STRICTLY CONFIDENTIAL", "de": "STRENG VERTRAULICH", "it": "STRETTAMENTE RISERVATO", "es": "ESTRICTAMENTE CONFIDENCIAL"},
+    "ΠΡΟΣΩΠΙΚΟ": {"fr": "PERSONNEL", "en": "PERSONAL", "de": "PERSÖNLICH", "it": "PERSONALE", "es": "PERSONAL"},
+    "ΑΠΑΓΟΡΕΥΕΤΑΙ Η ΑΝΑΠΑΡΑΓΩΓΗ": {"fr": "REPRODUCTION INTERDITE", "en": "REPRODUCTION PROHIBITED", "de": "VERVIELFÄLTIGUNG VERBOTEN", "it": "RIPRODUZIONE VIETATA", "es": "PROHIBIDA LA REPRODUCCIÓN"},
+    "ΥΠΟΚΕΙΤΑΙ ΣΕ ΟΡΟΥΣ": {"fr": "SOUMIS À CONDITIONS", "en": "SUBJECT TO TERMS", "de": "UNTER VORBEHALT", "it": "SOGGETTO A CONDIZIONI", "es": "SUJETO A CONDICIONES"},
+    "ΑΠΕΣΤΑΛΗ": {"fr": "ENVOYÉ", "en": "SENT", "de": "VERSANDT", "it": "SPEDITO", "es": "ENVIADO"},
+    "ΠΑΡΑΔΟΘΗΚΕ": {"fr": "LIVRÉ", "en": "DELIVERED", "de": "GELIEFERT", "it": "CONSEGNATO", "es": "ENTREGADO"},
+    "ΕΥΘΡΑΥΣΤΟ": {"fr": "FRAGILE", "en": "FRAGILE", "de": "ZERBRECHLICH", "it": "FRAGILE", "es": "FRÁGIL"},
+    "ΕΛΕΓΧΘΗΚΕ ΠΟΙΟΤΙΚΑ": {"fr": "CONTRÔLE QUALITÉ", "en": "QUALITY CHECKED", "de": "QUALITÄT GEPRÜFT", "it": "QUALITÀ CONTROLLATA", "es": "CALIDAD COMPROBADA"},
 }
 def _stamp_text(greek_text, lang):
     if lang == "el": return greek_text
@@ -158,6 +172,7 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QPainter, QPen, QColor, QPixmap, QIcon
 
 from pdf_tsopy.operations import signature as sig_ops
+from pdf_tsopy.messages import msg as _msg
 
 
 
@@ -530,7 +545,7 @@ class SignatureDialog(QDialog):
         l3.addLayout(r)
         self.custom_address = QLineEdit(); self.custom_address.setPlaceholderText(self._t("addr_ph")); l3.addWidget(self.custom_address)
         r2 = QHBoxLayout(); r2.addWidget(QLabel(self._t("color")))
-        self.custom_color = QComboBox(); self.custom_color.addItems(["Μπλε #1A5CAA", "Πράσινο #1A7A2E", "Κόκκινο #B00020", "Μωβ #5B2E91", "Μαύρο #111111", "Χρυσαφί #8A6D00"]); r2.addWidget(self.custom_color)
+        self.custom_color = QComboBox(); self.custom_color.addItems([_msg("Μπλε") + " #1A5CAA", _msg("Πράσινο") + " #1A7A2E", _msg("Κόκκινο") + " #B00020", _msg("Μωβ") + " #5B2E91", _msg("Μαύρο") + " #111111", _msg("Χρυσαφί") + " #8A6D00"]); r2.addWidget(self.custom_color)
         r2.addWidget(QLabel(self._t("shape")))
         self.custom_shape = QComboBox(); self.custom_shape.addItems([self._t("shape_rect"), self._t("shape_round")]); r2.addWidget(self.custom_shape)
         l3.addLayout(r2)
@@ -572,7 +587,7 @@ class SignatureDialog(QDialog):
     def _refresh_custom_stamps(self):
         self.list_custom.clear()
         for item in load_custom_stamps():
-            w = QListWidgetItem(item.get("title", "Σφραγίδα")); w.setData(Qt.ItemDataRole.UserRole, item)
+            w = QListWidgetItem(item.get("title", _msg("Σφραγίδα"))); w.setData(Qt.ItemDataRole.UserRole, item)
             try:
                 pix = QPixmap(item.get("file", ""))
                 if not pix.isNull():
@@ -592,20 +607,20 @@ class SignatureDialog(QDialog):
                 if item.data(Qt.ItemDataRole.UserRole) == str(out):
                     self.list_saved.setCurrentItem(item); break
             self.pad.clear(); self._selected_stamp = out
-            QMessageBox.information(self, "Σφραγίδα", f"Διάλεξες: {text}\nΤώρα διάλεξε Σελίδα + Θέση από κάτω και πάτα 'Τοποθέτηση στο PDF'.")
-        except Exception as e: QMessageBox.critical(self, "Σφάλμα", str(e))
+            QMessageBox.information(self, _msg("Σφραγίδα"), _msg("Διάλεξες: {0}\nΤώρα διάλεξε Σελίδα + Θέση από κάτω και πάτα «Τοποθέτηση στο PDF».").format(display_text))
+        except Exception as e: QMessageBox.critical(self, _msg("Σφάλμα"), str(e))
     def _create_custom_stamp(self):
         name = self.custom_name.text().strip(); company = self.custom_company.text().strip()
         afm = self.custom_afm.text().strip(); phone = self.custom_phone.text().strip(); addr = self.custom_address.text().strip()
         if not name and not company:
-            QMessageBox.warning(self, "Σφραγίδα", "Γράψε τουλάχιστον Όνομα ή Εταιρεία."); return
+            QMessageBox.warning(self, _msg("Σφραγίδα"), _msg("Γράψε τουλάχιστον Όνομα ή Εταιρεία.")); return
         color = "#" + self.custom_color.currentText().split("#")[-1].strip()
         shape = "round" if self.custom_shape.currentIndex() == 1 else "rect"
         lines = []
         if name: lines.append(name)
         if company: lines.append(company)
-        if afm: lines.append(f"ΑΦΜ: {afm}")
-        if phone: lines.append(f"Τηλ: {phone}")
+        if afm: lines.append(_msg("ΑΦΜ: {0}").format(afm))
+        if phone: lines.append(_msg("Τηλ: {0}").format(phone))
         if addr: lines.append(addr)
         title = company or name
         try:
@@ -618,17 +633,17 @@ class SignatureDialog(QDialog):
             create_custom_stamp_png(lines, color, shape, out, include_date=False)
             items = load_custom_stamps(); items.append({"title": title, "file": str(out), "lines": lines, "color": color, "shape": shape}); save_custom_stamps(items)
             self._refresh_custom_stamps(); self._refresh_saved()
-            QMessageBox.information(self, "Σφραγίδα", f"Αποθηκεύτηκε: {title}\nΤώρα πάτα 'Χρήση' και μετά 'Τοποθέτηση στο PDF'.")
-        except Exception as e: QMessageBox.critical(self, "Σφάλμα", str(e))
+            QMessageBox.information(self, _msg("Σφραγίδα"), _msg("Αποθηκεύτηκε: {0}\nΤώρα πάτα «Χρήση επιλεγμένης» και μετά «Τοποθέτηση στο PDF».").format(title))
+        except Exception as e: QMessageBox.critical(self, _msg("Σφάλμα"), str(e))
     def _use_custom_stamp(self, item):
         if not item: return
         data = item.data(Qt.ItemDataRole.UserRole)
         if not data: return
         f = Path(data.get("file", ""))
         if not f.exists():
-            QMessageBox.warning(self, "Σφραγίδα", "Το αρχείο δεν βρέθηκε."); return
+            QMessageBox.warning(self, _msg("Σφραγίδα"), _msg("Το αρχείο δεν βρέθηκε.")); return
         self._selected_stamp = f; self.pad.clear()
-        QMessageBox.information(self, "Σφραγίδα", f"Διάλεξες: {data.get('title','')}\nΠάτα 'Τοποθέτηση στο PDF'.")
+        QMessageBox.information(self, _msg("Σφραγίδα"), _msg("Διάλεξες: {0}\nΠάτα «Τοποθέτηση στο PDF».").format(data.get("title", "")))
     def _delete_custom_stamp(self):
         item = self.list_custom.currentItem()
         if not item: return
@@ -638,7 +653,7 @@ class SignatureDialog(QDialog):
         except Exception: pass
         self._refresh_custom_stamps()
     def _load_from_file(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Διάλεξε εικόνα υπογραφής", "", "Εικόνες (*.png *.jpg *.jpeg *.bmp *.webp);;Όλα τα αρχεία (*.*)")
+        path, _ = QFileDialog.getOpenFileName(self, _msg("Διάλεξε εικόνα υπογραφής"), "", _msg("Εικόνες (*.png *.jpg *.jpeg *.bmp *.webp);;Όλα τα αρχεία (*.*)"))
         if not path: return
         try:
             import shutil
@@ -653,8 +668,8 @@ class SignatureDialog(QDialog):
                 item = self.list_saved.item(row)
                 if item.data(Qt.ItemDataRole.UserRole) == str(dest):
                     self.list_saved.setCurrentItem(item); break
-            QMessageBox.information(self, "Υπογραφή", f"Φορτώθηκε: {dest.name}")
-        except Exception as e: QMessageBox.critical(self, "Σφάλμα", str(e))
+            QMessageBox.information(self, _msg("Υπογραφή"), _msg("Φορτώθηκε: {0}").format(dest.name))
+        except Exception as e: QMessageBox.critical(self, _msg("Σφάλμα"), str(e))
     def _get_selected_signature(self):
         if getattr(self, '_selected_stamp', None) and self.pad.is_empty:
             p = self._selected_stamp
@@ -669,10 +684,10 @@ class SignatureDialog(QDialog):
         return None
     def _save_signature(self):
         if self.pad.is_empty:
-            QMessageBox.warning(self, "Υπογραφή", "Σχεδίασε πρώτα την υπογραφή σου."); return
+            QMessageBox.warning(self, _msg("Υπογραφή"), _msg("Σχεδίασε πρώτα την υπογραφή σου.")); return
         out = sig_ops.default_signature_path("my_signature")
         sig_ops.create_signature_png(self.pad.strokes, out); self.pad.clear(); self._refresh_saved()
-        QMessageBox.information(self, "Υπογραφή", f"Αποθηκεύτηκε:\n{out}")
+        QMessageBox.information(self, _msg("Υπογραφή"), _msg("Αποθηκεύτηκε:\n{0}").format(out))
     def _calc_rect(self, pw, ph):
         w, h = 180, 66; pos = getattr(self, "_pos_map", {}).get(self.combo_pos.currentText(), self.combo_pos.currentText())
         # Μετατροπή μεταφρασμένης θέσης σε κωδικό: BR/BL/TR/C, αλλιώς ελληνικά fallback
@@ -695,7 +710,7 @@ class SignatureDialog(QDialog):
     def _place_signature(self):
         sig_path = self._get_selected_signature()
         if not sig_path or not sig_path.exists():
-            QMessageBox.warning(self, "Υπογραφή", "Σχεδίασε ή διάλεξε πρώτα μια υπογραφή / σφραγίδα."); return
+            QMessageBox.warning(self, _msg("Υπογραφή"), _msg("Σχεδίασε ή διάλεξε πρώτα μια υπογραφή / σφραγίδα.")); return
         page_idx = self.spin_page.value()-1
         if self._fitz_doc is not None:
             try:
@@ -704,11 +719,11 @@ class SignatureDialog(QDialog):
                 rect = self._calc_rect(page.rect.width, page.rect.height)
                 self._result = SignatureResult(sig_path, page_idx, self.combo_pos.currentText(), rect)
                 self.accept()
-            except Exception as e: QMessageBox.critical(self, "Σφάλμα", str(e))
+            except Exception as e: QMessageBox.critical(self, _msg("Σφάλμα"), str(e))
             return
         if not self._current_pdf or not self._current_pdf.exists():
-            QMessageBox.warning(self, "Υπογραφή", "Άνοιξε πρώτα ένα PDF."); return
-        out, _ = QFileDialog.getSaveFileName(self, "Αποθήκευση υπογεγραμμένου PDF", str(self._current_pdf.with_name(self._current_pdf.stem + "_signed.pdf")), "PDF (*.pdf)")
+            QMessageBox.warning(self, _msg("Υπογραφή"), _msg("Άνοιξε πρώτα ένα PDF.")); return
+        out, _ = QFileDialog.getSaveFileName(self, _msg("Αποθήκευση υπογεγραμμένου PDF"), str(self._current_pdf.with_name(self._current_pdf.stem + "_signed.pdf")), "PDF (*.pdf)")
         if not out: return
         try:
             import fitz
@@ -716,9 +731,9 @@ class SignatureDialog(QDialog):
             try: page = doc[page_idx]; rect = self._calc_rect(page.rect.width, page.rect.height)
             finally: doc.close()
             sig_ops.add_signature_to_pdf(self._current_pdf, out, sig_path, page_idx, rect)
-            QMessageBox.information(self, "Υπογραφή", f"Το PDF αποθηκεύτηκε με υπογραφή:\n{out}")
+            QMessageBox.information(self, _msg("Υπογραφή"), _msg("Το PDF αποθηκεύτηκε με υπογραφή:\n{0}").format(out))
             self.accept()
-        except Exception as e: QMessageBox.critical(self, "Σφάλμα", str(e))
+        except Exception as e: QMessageBox.critical(self, _msg("Σφάλμα"), str(e))
 
 def open_signature_dialog(*args, **kwargs):
     dlg = SignatureDialog(*args, **kwargs)

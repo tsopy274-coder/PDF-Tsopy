@@ -105,6 +105,42 @@ _T = {
                       "Ziehen Sie es in die Nachricht und klicken Sie auf Senden."),
         "invalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
     },
+    "it": {
+        'title': "Invia per la firma",
+        'to': "Email del destinatario",
+        'subject': "Oggetto",
+        'subject_def': "Documento da firmare: {0}",
+        'body': "Messaggio",
+        'body_def': "Buongiorno,\n\nLe invio in allegato il documento da firmare.\nLa prego di firmarlo e di rinviarmelo.\n\nGrazie",
+        'add_sig': "Aggiungi un campo firma nell’ultima pagina",
+        'has_sig': "Il documento ha già un campo firma.",
+        'sig_label': "Firma:",
+        'go': "Prepara e apri l’email",
+        'cancel': "Annulla",
+        'file': "File da inviare: {0}",
+        'err': "Errore",
+        'ok_outlook': "Si è aperto un nuovo messaggio in Outlook con il PDF allegato.\nControllalo e premi Invia.",
+        'ok_mailto': "Il programma di posta si è aperto con il messaggio pronto.\nIl PDF non può essere allegato automaticamente — è selezionato in Esplora file:\n{0}\nTrascinalo nel messaggio e premi Invia.",
+        'invalid': "Inserisci un indirizzo email valido.",
+    },
+    "es": {
+        'title': "Enviar para firmar",
+        'to': "Correo del destinatario",
+        'subject': "Asunto",
+        'subject_def': "Documento para firmar: {0}",
+        'body': "Mensaje",
+        'body_def': "Hola:\n\nTe envío adjunto el documento para firmar.\nPor favor, fírmalo y devuélvemelo.\n\nGracias",
+        'add_sig': "Añadir un campo de firma en la última página",
+        'has_sig': "El documento ya tiene un campo de firma.",
+        'sig_label': "Firma:",
+        'go': "Preparar y abrir el correo",
+        'cancel': "Cancelar",
+        'file': "Archivo que se enviará: {0}",
+        'err': "Error",
+        'ok_outlook': "Se ha abierto un mensaje nuevo en Outlook con el PDF adjunto.\nRevísalo y pulsa Enviar.",
+        'ok_mailto': "Tu programa de correo se ha abierto con el mensaje preparado.\nEl PDF no se puede adjuntar automáticamente — está seleccionado en el Explorador:\n{0}\nArrástralo al mensaje y pulsa Enviar.",
+        'invalid': "Escribe una dirección de correo válida.",
+    },
 }
 
 
@@ -156,7 +192,7 @@ class SendForSignatureDialog(QDialog):
         lay.addLayout(row)
 
     def _out_name(self) -> str:
-        suffix = {"el": "προς_υπογραφή", "en": "to_sign", "fr": "a_signer", "de": "zur_unterschrift"}[forms_lang()]
+        suffix = {"el": "προς_υπογραφή", "en": "to_sign", "fr": "a_signer", "de": "zur_unterschrift", "it": "da_firmare", "es": "para_firmar"}[forms_lang()]
         return f"{self._stem}_{suffix}.pdf"
 
     def _out_dir(self) -> Path:

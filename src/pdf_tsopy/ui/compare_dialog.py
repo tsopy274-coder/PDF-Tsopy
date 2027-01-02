@@ -19,6 +19,7 @@ from PyQt6.QtWidgets import (
     QLineEdit, QTextEdit, QCheckBox, QGroupBox
 )
 from PyQt6.QtCore import Qt
+from pdf_tsopy.messages import msg as _msg
 
 try:
     from pdf_tsopy.operations.compare import compare_pdfs, create_diff_pdf, diff_to_text
@@ -37,7 +38,7 @@ def _get_lang():
                 v = getattr(_i18n, fn)
                 try: v = v() if callable(v) else v
                 except Exception: continue
-                if isinstance(v, str) and v[:2].lower() in ("el","fr","en","de"):
+                if isinstance(v, str) and v[:2].lower() in ("el","fr","en","de","it","es"):
                     return v[:2].lower()
     except Exception:
         pass
@@ -46,32 +47,32 @@ def _get_lang():
         s = QSettings("PDF-Tsopy", "PDF-Tsopy")
         for k in ("language","lang","locale","Language","Lang"):
             v = s.value(k, "")
-            if isinstance(v, str) and v[:2].lower() in ("el","fr","en","de","gr"):
+            if isinstance(v, str) and v[:2].lower() in ("el","fr","en","de","it","es","gr"):
                 return "el" if v[:2].lower()=="gr" else v[:2].lower()
     except Exception:
         pass
     return "el"
 
 TR = {
-    "title": {"el":"Compare PDF — Σύγκριση 2 PDF","fr":"Comparer PDF — Comparaison de 2 PDF","en":"Compare PDF — Compare 2 PDFs","de":"PDF vergleichen — 2 PDFs vergleichen"},
-    "file1": {"el":"PDF 1 (παλιό):","fr":"PDF 1 (ancien) :","en":"PDF 1 (old):","de":"PDF 1 (alt):"},
-    "file2": {"el":"PDF 2 (νέο):","fr":"PDF 2 (nouveau) :","en":"PDF 2 (new):","de":"PDF 2 (neu):"},
-    "browse": {"el":"Αναζήτηση…","fr":"Parcourir…","en":"Browse…","de":"Durchsuchen…"},
-    "compare": {"el":"Σύγκριση","fr":"Comparer","en":"Compare","de":"Vergleichen"},
-    "summary": {"el":"Σύνοψη","fr":"Résumé","en":"Summary","de":"Zusammenfassung"},
-    "details": {"el":"Λεπτομέρειες (σελίδα-σελίδα)","fr":"Détails (page par page)","en":"Details (page by page)","de":"Details (Seite für Seite)"},
-    "export_txt": {"el":"Εξαγωγή αναφοράς .txt","fr":"Exporter le rapport .txt","en":"Export .txt report","de":"Bericht als .txt exportieren"},
-    "make_diff": {"el":"Δημιουργία Diff PDF (με highlights)","fr":"Créer le PDF Diff (avec surlignages)","en":"Create Diff PDF (with highlights)","de":"Diff-PDF erstellen (mit Markierungen)"},
-    "close": {"el":"Κλείσιμο","fr":"Fermer","en":"Close","de":"Schließen"},
-    "no_files": {"el":"Διάλεξε και τα 2 PDF.","fr":"Choisissez les 2 PDF.","en":"Choose both PDFs.","de":"Wählen Sie beide PDFs."},
-    "same": {"el":"Τα 2 PDF είναι ΙΔΙΑ (κανένα κείμενο δεν άλλαξε).","fr":"Les 2 PDF sont IDENTIQUES.","en":"The 2 PDFs are IDENTICAL.","de":"Die 2 PDFs sind IDENTISCH."},
-    "found": {"el":"Βρέθηκαν αλλαγές σε {c} σελίδες. Προστέθηκαν {a} γραμμές, διαγράφηκαν {r} γραμμές.","fr":"Modifications sur {c} pages. {a} lignes ajoutées, {r} lignes supprimées.","en":"Changes on {c} pages. {a} lines added, {r} lines removed.","de":"Änderungen auf {c} Seiten. {a} Zeilen hinzugefügt, {r} Zeilen entfernt."},
-    "page_line": {"el":"Σελίδα {p} — +{a} / -{r}","fr":"Page {p} — +{a} / -{r}","en":"Page {p} — +{a} / -{r}","de":"Seite {p} — +{a} / -{r}"},
-    "pick_pdf": {"el":"Διάλεξε PDF","fr":"Choisissez un PDF","en":"Choose PDF","de":"PDF wählen"},
-    "save_diff": {"el":"Αποθήκευση Diff PDF","fr":"Enregistrer le PDF Diff","en":"Save Diff PDF","de":"Diff-PDF speichern"},
-    "saved": {"el":"Αποθηκεύτηκε: {f}","fr":"Enregistré : {f}","en":"Saved: {f}","de":"Gespeichert: {f}"},
-    "save_txt": {"el":"Αποθήκευση αναφοράς","fr":"Enregistrer le rapport","en":"Save report","de":"Bericht speichern"},
-    "legend": {"el":"Κόκκινο = διαγράφηκε  |  Πράσινο / + = προστέθηκε","fr":"Rouge = supprimé  |  Vert / + = ajouté","en":"Red = removed  |  Green / + = added","de":"Rot = entfernt  |  Grün / + = hinzugefügt"},
+    "title": {"el":"Compare PDF — Σύγκριση 2 PDF","fr":"Comparer PDF — Comparaison de 2 PDF","en":"Compare PDF — Compare 2 PDFs","de":"PDF vergleichen — 2 PDFs vergleichen", "it": "Confronta PDF — Confronto tra 2 PDF", "es": "Comparar PDF — Comparación de 2 PDF"},
+    "file1": {"el":"PDF 1 (παλιό):","fr":"PDF 1 (ancien) :","en":"PDF 1 (old):","de":"PDF 1 (alt):", "it": "PDF 1 (vecchio):", "es": "PDF 1 (antiguo):"},
+    "file2": {"el":"PDF 2 (νέο):","fr":"PDF 2 (nouveau) :","en":"PDF 2 (new):","de":"PDF 2 (neu):", "it": "PDF 2 (nuovo):", "es": "PDF 2 (nuevo):"},
+    "browse": {"el":"Αναζήτηση…","fr":"Parcourir…","en":"Browse…","de":"Durchsuchen…", "it": "Sfoglia…", "es": "Examinar…"},
+    "compare": {"el":"Σύγκριση","fr":"Comparer","en":"Compare","de":"Vergleichen", "it": "Confronta", "es": "Comparar"},
+    "summary": {"el":"Σύνοψη","fr":"Résumé","en":"Summary","de":"Zusammenfassung", "it": "Riassunto", "es": "Resumen"},
+    "details": {"el":"Λεπτομέρειες (σελίδα-σελίδα)","fr":"Détails (page par page)","en":"Details (page by page)","de":"Details (Seite für Seite)", "it": "Dettagli (pagina per pagina)", "es": "Detalles (página por página)"},
+    "export_txt": {"el":"Εξαγωγή αναφοράς .txt","fr":"Exporter le rapport .txt","en":"Export .txt report","de":"Bericht als .txt exportieren", "it": "Esporta rapporto .txt", "es": "Exportar informe .txt"},
+    "make_diff": {"el":"Δημιουργία Diff PDF (με highlights)","fr":"Créer le PDF Diff (avec surlignages)","en":"Create Diff PDF (with highlights)","de":"Diff-PDF erstellen (mit Markierungen)", "it": "Crea PDF delle differenze (evidenziate)", "es": "Crear PDF de diferencias (resaltadas)"},
+    "close": {"el":"Κλείσιμο","fr":"Fermer","en":"Close","de":"Schließen", "it": "Chiudi", "es": "Cerrar"},
+    "no_files": {"el":"Διάλεξε και τα 2 PDF.","fr":"Choisissez les 2 PDF.","en":"Choose both PDFs.","de":"Wählen Sie beide PDFs.", "it": "Scegli entrambi i PDF.", "es": "Elige los dos PDF."},
+    "same": {"el":"Τα 2 PDF είναι ΙΔΙΑ (κανένα κείμενο δεν άλλαξε).","fr":"Les 2 PDF sont IDENTIQUES.","en":"The 2 PDFs are IDENTICAL.","de":"Die 2 PDFs sind IDENTISCH.", "it": "I 2 PDF sono IDENTICI.", "es": "Los 2 PDF son IDÉNTICOS."},
+    "found": {"el":"Βρέθηκαν αλλαγές σε {c} σελίδες. Προστέθηκαν {a} γραμμές, διαγράφηκαν {r} γραμμές.","fr":"Modifications sur {c} pages. {a} lignes ajoutées, {r} lignes supprimées.","en":"Changes on {c} pages. {a} lines added, {r} lines removed.","de":"Änderungen auf {c} Seiten. {a} Zeilen hinzugefügt, {r} Zeilen entfernt.", "it": "Modifiche in {c} pagine. {a} righe aggiunte, {r} righe rimosse.", "es": "Cambios en {c} páginas. {a} líneas añadidas, {r} líneas eliminadas."},
+    "page_line": {"el":"Σελίδα {p} — +{a} / -{r}","fr":"Page {p} — +{a} / -{r}","en":"Page {p} — +{a} / -{r}","de":"Seite {p} — +{a} / -{r}", "it": "Pagina {p} — +{a} / -{r}", "es": "Página {p} — +{a} / -{r}"},
+    "pick_pdf": {"el":"Διάλεξε PDF","fr":"Choisissez un PDF","en":"Choose PDF","de":"PDF wählen", "it": "Scegli un PDF", "es": "Elegir PDF"},
+    "save_diff": {"el":"Αποθήκευση Diff PDF","fr":"Enregistrer le PDF Diff","en":"Save Diff PDF","de":"Diff-PDF speichern", "it": "Salva il PDF delle differenze", "es": "Guardar PDF de diferencias"},
+    "saved": {"el":"Αποθηκεύτηκε: {f}","fr":"Enregistré : {f}","en":"Saved: {f}","de":"Gespeichert: {f}", "it": "Salvato: {f}", "es": "Guardado: {f}"},
+    "save_txt": {"el":"Αποθήκευση αναφοράς","fr":"Enregistrer le rapport","en":"Save report","de":"Bericht speichern", "it": "Salva rapporto", "es": "Guardar informe"},
+    "legend": {"el":"Κόκκινο = διαγράφηκε  |  Πράσινο / + = προστέθηκε","fr":"Rouge = supprimé  |  Vert / + = ajouté","en":"Red = removed  |  Green / + = added","de":"Rot = entfernt  |  Grün / + = hinzugefügt", "it": "Rosso = rimosso  |  Verde / + = aggiunto", "es": "Rojo = eliminado  |  Verde / + = añadido"},
 }
 
 class CompareDialog(QDialog):
@@ -151,7 +152,7 @@ class CompareDialog(QDialog):
     def _on_page_clicked(self, item):
         p = item.data(Qt.ItemDataRole.UserRole)
         if not p: return
-        lines = [f"--- Σελίδα {p['page']} ---"]
+        lines = [_msg("--- Σελίδα {0}").format(p["page"]) + " ---"]
         for r in p["removed"]:
             lines.append(f"- {r}")
         for a in p["added"]:

@@ -17,9 +17,9 @@ def test_remap_and_unknown_kept():
 def test_all_themes_have_names_and_same_keys():
     keys = set(T.THEMES["midnight"])
     for tid, m in T.THEMES.items():
-        assert tid in T.NAMES and len(T.NAMES[tid]) == 4
+        assert tid in T.NAMES and len(T.NAMES[tid]) == 6
         assert tid == "classic" or set(m) == keys
-    assert set(T.TITLE) == set(T.RESTART) == {"el", "en", "de", "fr"}
+    assert set(T.TITLE) == set(T.RESTART) == {"el", "en", "de", "fr", "it", "es"}
 
 
 def test_default_is_purple():

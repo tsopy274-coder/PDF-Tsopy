@@ -19,6 +19,7 @@ import os
 from PyQt6.QtCore import QSettings
 
 from pdf_tsopy.licensing import LICENSE_LINE, TRIAL_LAUNCHES, verify_code
+from pdf_tsopy.messages import msg as _msg
 
 FREE_LAUNCHES = TRIAL_LAUNCHES   # ανοίγματα χωρίς πρόσκληση (μία πηγή αλήθειας: licensing.py)
 REMIND_EVERY = 10      # μετά από «Συνέχεια χωρίς δωρεά», ξανά ύστερα από τόσα ανοίγματα
@@ -72,6 +73,15 @@ def _warn(status: str) -> None:
         pass
 
 
+def _network_blocked_setting() -> bool:
+    """Η ενεργοποίηση μπορεί να ανοίξει πριν εφαρμοστεί η ρύθμιση δικτύου στην εκκίνηση."""
+    try:
+        from pdf_tsopy import settings
+        return settings.network_blocked()
+    except Exception:
+        return False
+
+
 def activate(code: str) -> bool:
     """Ελέγχει τον κωδικό και, αν είναι έγκυρος, τον αποθηκεύει.
     TSOPY-2…: offline όπως πριν.  TSOPY-3…: ενεργοποίηση μία φορά μέσω server."""
@@ -84,6 +94,12 @@ def activate(code: str) -> bool:
     except Exception:
         return False
     if not oa.is_online_code(code):
+        return False
+    from pdf_tsopy import network
+    if network.is_blocked() or _network_blocked_setting():
+        from PyQt6.QtWidgets import QMessageBox
+        from pdf_tsopy.messages import msg
+        QMessageBox.warning(None, "PDF-Tsopy", msg("Οι συνδέσεις στο Internet είναι μπλοκαρισμένες (Βοήθεια › Συνδέσεις Internet)."))
         return False
     status, sig, dev = oa.activate_online(code)
     if status == "ok":
@@ -149,8 +165,8 @@ def require_activation(parent=None) -> bool:
     box = QMessageBox(parent)
     box.setIcon(QMessageBox.Icon.Information)
     box.setWindowTitle("PDF-Tsopy")
-    box.setText("Η λειτουργία αυτή είναι απενεργοποιημένη χωρίς δωρεά.")
-    box.setInformativeText("Θέλετε να εισάγετε κωδικό ενεργοποίησης;")
+    box.setText(_msg("Η λειτουργία αυτή είναι απενεργοποιημένη χωρίς κωδικό ενεργοποίησης."))
+    box.setInformativeText(_msg("Θέλετε να εισάγετε κωδικό ενεργοποίησης;"))
     box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
     if box.exec() == QMessageBox.StandardButton.Yes:
         ActivationDialog(parent).exec()

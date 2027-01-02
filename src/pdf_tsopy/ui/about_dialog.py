@@ -44,6 +44,20 @@ TEXTS = {
         "copyright": "Copyright © 2026 By Tsopy — Lizenz: GNU GPL v3\nBasiert auf PDF-Equilibrist (BitScripts, GPL v3).\nÄnderungen und neue Funktionen: Haris Tsopelas.",
         "close": "Schließen",
     },
+    "it": {
+        'title': "PDF-Tsopy — Versione {v}",
+        'author': "Sviluppo / Creato da: Haris Tsopelas",
+        'desc': "Uno strumento leggero e potente per modificare\ne organizzare i tuoi documenti PDF.",
+        'copyright': "Copyright © 2026 By Tsopy — Licenza: GNU GPL v3\nBasato su PDF-Equilibrist (BitScripts, GPL v3).\nModifiche e nuove funzioni: Haris Tsopelas.",
+        'close': "Chiudi",
+    },
+    "es": {
+        'title': "PDF-Tsopy — Versión {v}",
+        'author': "Desarrollo / Creado por: Haris Tsopelas",
+        'desc': "Una herramienta ligera y potente para editar\ny organizar tus documentos PDF.",
+        'copyright': "Copyright © 2026 By Tsopy — Licencia: GNU GPL v3\nBasado en PDF-Equilibrist (BitScripts, GPL v3).\nModificaciones y nuevas funciones: Haris Tsopelas.",
+        'close': "Cerrar",
+    },
 }
 
 

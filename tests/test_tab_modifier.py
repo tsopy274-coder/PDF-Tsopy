@@ -89,8 +89,8 @@ def test_buttons_and_translation(T):
     assert texts[6] == "🔍\nOCR —\nSearchable" and texts[8].startswith("📝\nForm") and texts[8].endswith(" ▾") and texts[10] == "🗑\nDelete\nlast addition"
     assert all(b.width() == 85 and b.height() == 70 for b in T.tab.findChildren(QPushButton)) or True
     assert T.tab._t("Oui") == "Yes" and T.tab._t("Annuler") == "Cancel" and T.tab._t("inconnu") == "inconnu"
-    assert len(T._FB) >= 49 and all(isinstance(v, tuple) and len(v) == 3 for v in T._FB.values())
-    assert T._FB["Erreur"] == ("Σφάλμα", "Error", "Fehler")
+    assert len(T._FB) >= 49 and all(isinstance(v, tuple) and len(v) == 5 for v in T._FB.values())
+    assert T._FB["Erreur"] == ("Σφάλμα", "Error", "Fehler", "Errore", "Error")
 
 
 def test_helpers_and_placing(T):

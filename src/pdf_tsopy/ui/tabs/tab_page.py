@@ -40,80 +40,100 @@ from pdf_tsopy.ui.page_number_dialog import PageNumberDialog
 from pdf_tsopy.ui.page_size_dialog import PageSizeDialog
 from pdf_tsopy.ui.widgets import RibbonButton, RibbonGroup
 
-# Keys are French source strings; values are (el, en, de); French is the key itself.
-_S: dict[str, tuple[str, str, str]] = {
-    "Organisation": ("Οργάνωση", "Organise", "Organisieren"),
-    "Mise en page": ("Διάταξη σελίδας", "Page layout", "Seitenlayout"),
-    "Pages": ("Σελίδες", "Pages", "Seiten"),
-    "Historique": ("Ιστορικό", "History", "Verlauf"),
-    "Insérer": ("Εισαγωγή", "Insert", "Einfügen"),
-    "Diviser": ("Διαίρεση", "Split", "Teilen"),
-    "Fusion": ("Συγ-\nχώνευση", "Merge", "Zusammen-\nführen"),
-    "Inverser": ("Αντιστροφή", "Reverse", "Umkehren"),
-    "Rogner": ("Περικοπή", "Crop", "Zuschneiden"),
-    "Taille": ("Μέγεθος", "Size", "Größe"),
-    "Supprimer\nla page": ("Διαγραφή\nσελίδας", "Delete\npage", "Seite\nlöschen"),
-    "Déplacer\nla page": ("Μετακίνηση\nσελίδας", "Move\npage", "Seite\nverschieben"),
-    "Numéroter\nles pages": ("Αρίθμηση\nσελίδων", "Number\npages", "Seiten\nnummerieren"),
-    "Images\nde la page": ("Εικόνες\nσελίδας", "Page\nimages", "Seiten-\nbilder"),
-    "Annuler": ("Αναίρεση", "Undo", "Rückgängig"),
+# Keys are French source strings; values are (el, en, de, it, es); French is the key itself.
+_S: dict[str, tuple[str, ...]] = {
+    "Organisation": ("Οργάνωση", "Organise", "Organisieren", "Organizza", "Organizar"),
+    "Mise en page": ("Διάταξη σελίδας", "Page layout", "Seitenlayout", "Layout pagina", "Diseño de página"),
+    "Pages": ("Σελίδες", "Pages", "Seiten", "Pagine", "Páginas"),
+    "Historique": ("Ιστορικό", "History", "Verlauf", "Cronologia", "Historial"),
+    "Insérer": ("Εισαγωγή", "Insert", "Einfügen", "Inserisci", "Insertar"),
+    "Diviser": ("Διαίρεση", "Split", "Teilen", "Dividi", "Dividir"),
+    "Fusion": ("Συγ-\nχώνευση", "Merge", "Zusammen-\nführen", "Unisci", "Unir"),
+    "Inverser": ("Αντιστροφή", "Reverse", "Umkehren", "Inverti", "Invertir"),
+    "Rogner": ("Περικοπή", "Crop", "Zuschneiden", "Ritaglia", "Recortar"),
+    "Taille": ("Μέγεθος", "Size", "Größe", "Formato", "Tamaño"),
+    "Supprimer\nla page": ("Διαγραφή\nσελίδας", "Delete\npage", "Seite\nlöschen", "Elimina\npagina", "Eliminar\npágina"),
+    "Déplacer\nla page": ("Μετακίνηση\nσελίδας", "Move\npage", "Seite\nverschieben", "Sposta\npagina", "Mover\npágina"),
+    "Numéroter\nles pages": ("Αρίθμηση\nσελίδων", "Number\npages", "Seiten\nnummerieren", "Numera\npagine", "Numerar\npáginas"),
+    "Images\nde la page": ("Εικόνες\nσελίδας", "Page\nimages", "Seiten-\nbilder", "Immagini\npagina", "Imágenes\npágina"),
+    "Annuler": ("Αναίρεση", "Undo", "Rückgängig", "Annulla", "Deshacer"),
     "Insérer après la page (1–{n}) :": (
         "Εισαγωγή μετά τη σελίδα (1–{n}):",
         "Insert after page (1–{n}):",
         "Einfügen nach Seite (1–{n}):",
+        "Inserisci dopo la pagina (1–{n}):",
+        "Insertar después de la página (1–{n}):",
     ),
     "PDF source (vide = page blanche)": (
         "PDF πηγής (κενό = λευκή σελίδα)",
         "Source PDF (empty = blank page)",
         "Quell-PDF (leer = leere Seite)",
+        "PDF di origine (vuoto = pagina bianca)",
+        "PDF de origen (vacío = página en blanco)",
     ),
-    "Dossier de sortie": ("Φάκελος εξόδου", "Output folder", "Ausgabeordner"),
-    "Erreur": ("Σφάλμα", "Error", "Fehler"),
+    "Dossier de sortie": ("Φάκελος εξόδου", "Output folder", "Ausgabeordner", "Cartella di destinazione", "Carpeta de destino"),
+    "Erreur": ("Σφάλμα", "Error", "Fehler", "Errore", "Error"),
     "{n} fichier(s) dans :\n{out}": (
         "{n} αρχείο(α) στο:\n{out}",
         "{n} file(s) in:\n{out}",
         "{n} Datei(en) in:\n{out}",
+        "{n} file in:\n{out}",
+        "{n} archivo(s) en:\n{out}",
     ),
-    "PDF à fusionner": ("PDF προς συγχώνευση", "PDFs to merge", "Zu verbindende PDFs"),
-    "PDF fusionné": ("Συγχωνευμένο PDF", "Merged PDF", "Zusammengeführtes PDF"),
-    "Fusionner": ("Συγχώνευση", "Merge", "Zusammenführen"),
+    "PDF à fusionner": ("PDF προς συγχώνευση", "PDFs to merge", "Zu verbindende PDFs", "PDF da unire", "PDF para unir"),
+    "PDF fusionné": ("Συγχωνευμένο PDF", "Merged PDF", "Zusammengeführtes PDF", "PDF unito", "PDF unido"),
+    "Fusionner": ("Συγχώνευση", "Merge", "Zusammenführen", "Unisci", "Unir"),
     "PDF fusionné :\n{out}": (
         "Συγχωνευμένο PDF:\n{out}",
         "Merged PDF:\n{out}",
         "Zusammengeführtes PDF:\n{out}",
+        "PDF unito:\n{out}",
+        "PDF unido:\n{out}",
     ),
     "Impossible de changer la taille des pages :\n{e}": (
         "Δεν άλλαξε το μέγεθος των σελίδων:\n{e}",
         "Could not change the page size:\n{e}",
         "Die Seitengröße konnte nicht geändert werden:\n{e}",
+        "Impossibile cambiare il formato della pagina:\n{e}",
+        "No se ha podido cambiar el tamaño de la página:\n{e}",
     ),
     "Le document doit avoir au moins une page.": (
         "Το έγγραφο πρέπει να έχει τουλάχιστον μία σελίδα.",
         "The document must have at least one page.",
         "Das Dokument muss mindestens eine Seite haben.",
+        "Il documento deve avere almeno una pagina.",
+        "El documento debe tener al menos una página.",
     ),
     "Supprimer la page {p} ?": (
         "Να διαγραφεί η σελίδα {p};",
         "Delete page {p}?",
         "Seite {p} löschen?",
+        "Eliminare la pagina {p}?",
+        "¿Eliminar la página {p}?",
     ),
     "Déplacer la page {p} à la position (1–{n}) :": (
         "Μετακίνηση της σελίδας {p} στη θέση (1–{n}):",
         "Move page {p} to position (1–{n}):",
         "Seite {p} an Position (1–{n}) verschieben:",
+        "Sposta la pagina {p} alla posizione (1–{n}):",
+        "Mover la página {p} a la posición (1–{n}):",
     ),
     "Modification des pages impossible :\n{e}": (
         "Δεν έγινε η αλλαγή στις σελίδες:\n{e}",
         "The page change could not be made:\n{e}",
         "Die Seitenänderung konnte nicht durchgeführt werden:\n{e}",
+        "Impossibile modificare le pagine:\n{e}",
+        "No se han podido cambiar las páginas:\n{e}",
     ),
     "Numérotation impossible :\n{e}": (
         "Δεν έγινε η αρίθμηση των σελίδων:\n{e}",
         "Page numbering failed:\n{e}",
         "Die Seitennummerierung ist fehlgeschlagen:\n{e}",
+        "Numerazione delle pagine non riuscita:\n{e}",
+        "No se han podido numerar las páginas:\n{e}",
     ),
 }
-_LANGS = {"el": 0, "en": 1, "de": 2}
+_LANGS = {"el": 0, "en": 1, "de": 2, "it": 3, "es": 4}
 
 
 class TabPage(QWidget):

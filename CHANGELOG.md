@@ -5,11 +5,43 @@ All notable changes to PDF-Tsopy are documented here.
 
 ---
 
+## [1.7.4] — 2027-01-01
+
+### Ελληνικά
+
+**Προστέθηκε**
+
+* Ιταλικά και ισπανικά σε όλο το πρόγραμμα: μενού, καρτέλες, παράθυρα, σφραγίδες, οθόνη εκκίνησης και ανάγνωση με φωνή (Elsa, Diego, Elvira, Álvaro). Αλλαγή από το κουμπί 🌐 πάνω δεξιά.
+* Πρώτη εκκίνηση σε καινούριο υπολογιστή: το πρόγραμμα ανοίγει στη γλώσσα των Windows. Σε υπολογιστή με ώρα Ελλάδας ή Κύπρου ανοίγει στα ελληνικά. Όποιος έχει ήδη το πρόγραμμα δεν βλέπει αλλαγή.
+* Βοήθεια › «Συνδέσεις Internet»: με ένα κλικ κλείνουν όλες οι συνδέσεις του προγράμματος (ενημερώσεις, έλεγχος CVE, online φωνές, AI cloud, ενεργοποίηση). Η τοπική AI στον ίδιο υπολογιστή συνεχίζει να δουλεύει.
+
+**Διορθώθηκε**
+
+* Αγγλικά, γαλλικά, γερμανικά: το παράθυρο κωδικού για κλειδωμένα PDF, μέρος της σάρωσης, μηνύματα της υπογραφής και μηνύματα σφάλματος έβγαιναν στα ελληνικά. Τώρα βγαίνουν στη γλώσσα του προγράμματος.
+* Ρυθμίσεις AI: τα κουμπιά δεν κόβονται πλέον.
+* Η εγκατάσταση γίνεται χωρίς κωδικό.
+
+### English
+
+**Added**
+
+* Italian and Spanish throughout the program: menus, tabs, windows, stamps, start screen and read aloud (Elsa, Diego, Elvira, Álvaro). Change it with the 🌐 button at the top right.
+* First start on a new computer: the program opens in the language of Windows. On computers set to the time of Greece or Cyprus it opens in Greek. Nothing changes for existing users.
+* Help › “Internet connections”: one click closes every connection of the program (updates, CVE check, online voices, cloud AI, activation). Local AI on the same computer keeps working.
+
+**Fixed**
+
+* English, French, German: the password window for locked PDFs, part of the scan window, signature messages and error messages were shown in Greek. They now follow the language of the program.
+* AI settings: the buttons are no longer cut off.
+* The installer no longer asks for a password.
+
+---
+
 ## [1.7.0] — 2026-12-20
 
 ### Ελληνικά
 
-**Έκδοση 1.7.0 — Τρέχουσα έκδοση**
+**Έκδοση 1.7.0**
 
 Άδεια χρήσης και δοκιμή:
 * Οι πρώτες **20 εκκινήσεις** είναι δωρεάν, με όλες τις λειτουργίες.

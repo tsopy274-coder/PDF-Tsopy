@@ -134,7 +134,7 @@ def activate_online(code: str) -> tuple[str, str, str]:
     return "offline", "", ""
 
 
-_WHO = {"el": "τον προγραμματιστή", "en": "the developer", "fr": "le développeur", "de": "den Entwickler"}
+_WHO = {"el": "τον προγραμματιστή", "en": "the developer", "fr": "le développeur", "de": "den Entwickler", "it": "lo sviluppatore", "es": "el desarrollador"}
 
 MESSAGES = {
     "used": {
@@ -142,30 +142,40 @@ MESSAGES = {
         "en": "This code has already been activated on another computer.\nIf you changed computers, contact {who} ({email}) and we will release it.",
         "fr": "Ce code est déjà activé sur un autre ordinateur.\nSi vous avez changé d'ordinateur, contactez {who} ({email}).",
         "de": "Dieser Code wurde bereits auf einem anderen Computer aktiviert.\nBei Computerwechsel kontaktieren Sie {who} ({email}).",
+        "it": "Questo codice è già stato attivato su un altro computer.\nSe hai cambiato computer, contatta {who} ({email}) e lo sbloccheremo.",
+        "es": "Este código ya se ha activado en otro ordenador.\nSi has cambiado de ordenador, contacta con {who} ({email}) y lo liberaremos.",
     },
     "offline": {
         "el": "Δεν ήταν δυνατή η σύνδεση με τον server ενεργοποίησης.\nΈλεγξε το internet και δοκίμασε ξανά (χρειάζεται μόνο μία φορά).",
         "en": "Could not reach the activation server.\nCheck your internet connection and try again (needed only once).",
         "fr": "Impossible de joindre le serveur d'activation.\nVérifiez votre connexion et réessayez (nécessaire une seule fois).",
         "de": "Aktivierungsserver nicht erreichbar.\nPrüfen Sie Ihre Internetverbindung und versuchen Sie es erneut (nur einmal nötig).",
+        "it": "Impossibile raggiungere il server di attivazione.\nControlla la connessione a Internet e riprova (serve una sola volta).",
+        "es": "No se ha podido conectar con el servidor de activación.\nComprueba tu conexión a Internet e inténtalo de nuevo (solo hace falta una vez).",
     },
     "tls": {
         "el": "Δεν ήταν δυνατή η ασφαλής σύνδεση με τον server (πιστοποιητικό).\nΈλεγξε ότι η ώρα και η ημερομηνία των Windows είναι σωστές και ότι το antivirus δεν σαρώνει τις HTTPS συνδέσεις, και δοκίμασε ξανά.",
         "en": "A secure connection to the server could not be established (certificate).\nCheck that the Windows date and time are correct and that your antivirus is not scanning HTTPS connections, then try again.",
         "fr": "Impossible d'établir une connexion sécurisée avec le serveur (certificat).\nVérifiez la date et l'heure de Windows et que l'antivirus n'analyse pas les connexions HTTPS, puis réessayez.",
         "de": "Eine sichere Verbindung zum Server konnte nicht hergestellt werden (Zertifikat).\nPrüfen Sie Datum und Uhrzeit von Windows und ob Ihr Antivirus HTTPS-Verbindungen scannt, und versuchen Sie es erneut.",
+        "it": "Non è stato possibile stabilire una connessione sicura con il server (certificato).\nControlla che la data e l’ora di Windows siano corrette e che l’antivirus non analizzi le connessioni HTTPS, poi riprova.",
+        "es": "No se ha podido establecer una conexión segura con el servidor (certificado).\nComprueba que la fecha y la hora de Windows son correctas y que el antivirus no analiza las conexiones HTTPS, y vuelve a intentarlo.",
     },
     "blocked": {
         "el": "Η δικτυακή πρόσβαση της εφαρμογής είναι αποκλεισμένη στις ρυθμίσεις.\nΆρε τον αποκλεισμό για να ενεργοποιήσεις (μόνο μία φορά).",
         "en": "Network access is blocked in the app settings.\nUnblock it to activate (only once).",
         "fr": "L'accès réseau est bloqué dans les paramètres.\nDébloquez-le pour activer (une seule fois).",
         "de": "Der Netzwerkzugriff ist in den Einstellungen blockiert.\nHeben Sie die Sperre auf, um zu aktivieren (nur einmal).",
+        "it": "L’accesso alla rete è bloccato nelle impostazioni dell’applicazione.\nSbloccalo per attivare (solo una volta).",
+        "es": "El acceso a la red está bloqueado en los ajustes de la aplicación.\nDesbloquéalo para activar (solo una vez).",
     },
     "unconfigured": {
         "el": "Η ενεργοποίηση με server δεν έχει ρυθμιστεί σε αυτή την έκδοση.",
         "en": "Server activation is not configured in this version.",
         "fr": "L'activation par serveur n'est pas configurée dans cette version.",
         "de": "Die Server-Aktivierung ist in dieser Version nicht konfiguriert.",
+        "it": "L’attivazione dal server non è configurata in questa versione.",
+        "es": "La activación por servidor no está configurada en esta versión.",
     },
 }
 

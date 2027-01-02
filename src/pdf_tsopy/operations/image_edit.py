@@ -4,6 +4,7 @@
 """operations/image_edit.py — Αλλαγή, διαγραφή και εξαγωγή εικόνων που υπάρχουν στο PDF."""
 from pathlib import Path
 import pymupdf
+from pdf_tsopy.messages import msg as _msg
 
 
 def list_page_images(doc, page_index):
@@ -92,7 +93,7 @@ def place_image_in_rect(doc, page_index, view_rect, path, fit="fit", scale=100, 
     page = doc[page_index]
     r = pymupdf.Rect(view_rect).normalize() & page.rect
     if r.is_empty or r.width < 2 or r.height < 2:
-        raise RuntimeError("Η περιοχή είναι κενή.")
+        raise RuntimeError(_msg("Η περιοχή είναι κενή."))
     if erase_first:
         erase_region(doc, page_index, r)
     pix = _fitted_pixmap(path, r.width / r.height, fit, scale)
@@ -109,7 +110,7 @@ def export_image(doc, xref, path):
     """Γράφει την εικόνα σε αρχείο. Επιστρέφει την τελική διαδρομή (με σωστή κατάληξη)."""
     img = doc.extract_image(xref)
     if not img:
-        raise RuntimeError("Η εικόνα δεν μπορεί να εξαχθεί.")
+        raise RuntimeError(_msg("Η εικόνα δεν μπορεί να εξαχθεί."))
     p = Path(path)
     ext = "." + img.get("ext", "png")
     if p.suffix.lower() != ext:
@@ -135,7 +136,7 @@ def export_region(doc, page_index, view_rect, path, dpi=None):
     page = doc[page_index]
     r = pymupdf.Rect(view_rect).normalize() & page.rect
     if r.is_empty:
-        raise RuntimeError("Η περιοχή είναι κενή.")
+        raise RuntimeError(_msg("Η περιοχή είναι κενή."))
     pix = page.get_pixmap(dpi=dpi or native_dpi(doc, page_index), clip=r, alpha=False)
     p = Path(path)
     if p.suffix.lower() != ".png":
@@ -149,7 +150,7 @@ def erase_region(doc, page_index, view_rect):
     page = doc[page_index]
     r = (pymupdf.Rect(view_rect).normalize() & page.rect)
     if r.is_empty:
-        raise RuntimeError("Η περιοχή είναι κενή.")
+        raise RuntimeError(_msg("Η περιοχή είναι κενή."))
     r = (r * page.derotation_matrix).normalize()      # οι σημειώσεις θέλουν συντεταγμένες χωρίς περιστροφή
     page.add_redact_annot(r, fill=(1, 1, 1))
     page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_PIXELS)

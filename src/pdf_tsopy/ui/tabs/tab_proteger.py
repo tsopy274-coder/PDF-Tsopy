@@ -17,46 +17,58 @@ from pdf_tsopy.ui.encrypt_dialog import ask_encrypt_options
 from pdf_tsopy.ui.widgets import RibbonButton, RibbonGroup
 
 _T: dict[str, dict[str, str]] = {
-    "group": {"el": "Προστασία", "en": "Protection", "de": "Schutz", "fr": "Protection"},
-    "encrypt": {"el": "Κρυπτογράφηση", "en": "Encrypt", "de": "Verschlüsseln", "fr": "Chiffrer"},
-    "decrypt": {"el": "Αποκρυπτογράφηση", "en": "Decrypt", "de": "Entschlüsseln", "fr": "Déchiffrer"},
-    "suffix": {"el": "_κρυπτογραφημένο", "en": "_encrypted", "de": "_verschlüsselt", "fr": "_chiffré"},
+    "group": {"el": "Προστασία", "en": "Protection", "de": "Schutz", "fr": "Protection", "it": "Protezione", "es": "Protección"},
+    "encrypt": {"el": "Κρυπτογράφηση", "en": "Encrypt", "de": "Verschlüsseln", "fr": "Chiffrer", "it": "Crittografa", "es": "Cifrar"},
+    "decrypt": {"el": "Αποκρυπτογράφηση", "en": "Decrypt", "de": "Entschlüsseln", "fr": "Déchiffrer", "it": "Decritta", "es": "Descifrar"},
+    "suffix": {"el": "_κρυπτογραφημένο", "en": "_encrypted", "de": "_verschlüsselt", "fr": "_chiffré", "it": "_crittografato", "es": "_cifrado"},
     "save_title": {
         "el": "Αποθήκευση κρυπτογραφημένου PDF",
         "en": "Save encrypted PDF",
         "de": "Verschlüsseltes PDF speichern",
         "fr": "Enregistrer le PDF chiffré",
+        "it": "Salva il PDF crittografato",
+        "es": "Guardar el PDF cifrado",
     },
     "saved": {
         "el": "Το κρυπτογραφημένο αρχείο αποθηκεύτηκε:\n{path}",
         "en": "The encrypted file was saved:\n{path}",
         "de": "Die verschlüsselte Datei wurde gespeichert:\n{path}",
         "fr": "Le fichier chiffré a été enregistré :\n{path}",
+        "it": "Il file crittografato è stato salvato:\n{path}",
+        "es": "Se ha guardado el archivo cifrado:\n{path}",
     },
-    "error": {"el": "Σφάλμα", "en": "Error", "de": "Fehler", "fr": "Erreur"},
+    "error": {"el": "Σφάλμα", "en": "Error", "de": "Fehler", "fr": "Erreur", "it": "Errore", "es": "Error"},
     "not_encrypted": {
         "el": "Το έγγραφο δεν είναι κρυπτογραφημένο.",
         "en": "This document is not encrypted.",
         "de": "Dieses Dokument ist nicht verschlüsselt.",
         "fr": "Ce document n'est pas chiffré.",
+        "it": "Questo documento non è crittografato.",
+        "es": "Este documento no está cifrado.",
     },
     "pw_title": {
         "el": "Αποκρυπτογράφηση",
         "en": "Decrypt",
         "de": "Entschlüsseln",
         "fr": "Déchiffrer",
+        "it": "Decritta",
+        "es": "Descifrar",
     },
     "decrypted": {
         "el": "Η κρυπτογράφηση αφαιρέθηκε.",
         "en": "Encryption was removed.",
         "de": "Die Verschlüsselung wurde entfernt.",
         "fr": "Le chiffrement a été supprimé.",
+        "it": "La crittografia è stata rimossa.",
+        "es": "Se ha quitado el cifrado.",
     },
     "wrong_pw": {
         "el": "Λάθος κωδικός.",
         "en": "Wrong password.",
         "de": "Falsches Passwort.",
         "fr": "Mot de passe incorrect.",
+        "it": "Password errata.",
+        "es": "Contraseña incorrecta.",
     },
 }
 

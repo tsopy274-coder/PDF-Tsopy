@@ -99,6 +99,24 @@ class _PageLabel(QLabel):
             "erase": "Text löschen",
             "blackout": "Text schwärzen",
         },
+        "it": {
+            'copy': "Copia",
+            'all': "Seleziona tutto il testo di questa pagina",
+            'highlight': "Evidenzia",
+            'underline': "Sottolinea",
+            'strikeout': "Barra",
+            'erase': "Cancella testo",
+            'blackout': "Copri il testo di nero",
+        },
+        "es": {
+            'copy': "Copiar",
+            'all': "Seleccionar todo el texto de esta página",
+            'highlight': "Resaltar",
+            'underline': "Subrayar",
+            'strikeout': "Tachar",
+            'erase': "Borrar texto",
+            'blackout': "Tapar el texto en negro",
+        },
     }
 
     def __init__(self, fitz_page, zoom, pixmap, doc_path=None, page_index=0):

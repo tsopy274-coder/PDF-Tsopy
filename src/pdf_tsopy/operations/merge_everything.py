@@ -11,6 +11,7 @@ from pathlib import Path
 import pymupdf
 
 from pdf_tsopy.operations.merge_toc import merge_with_bookmarks
+from pdf_tsopy.messages import msg as _msg
 
 PDF_EXTS = {".pdf"}
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
@@ -19,7 +20,7 @@ OFFICE_EXTS = {".docx", ".doc", ".xlsx", ".xls", ".pptx", ".ppt", ".odt", ".ods"
 
 def merge_everything(file_paths, output_path):
     if not file_paths:
-        raise ValueError("Δεν δόθηκαν αρχεία.")
+        raise ValueError(_msg("Δεν δόθηκαν αρχεία."))
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         sources = []
@@ -41,7 +42,7 @@ def merge_everything(file_paths, output_path):
                 pdf = tmp / f"{i}_{p.stem}.pdf"
                 office_to_pdf(p, pdf)
             else:
-                raise ValueError("Μη υποστηριζόμενος τύπος: " + ext)
+                raise ValueError(_msg("Μη υποστηριζόμενος τύπος: ") + ext)
             sources.append((p.stem, pdf))
         merged = merge_with_bookmarks(sources)
         try:

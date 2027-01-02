@@ -44,7 +44,9 @@ def _install_crash_log():
             box = QMessageBox()
             box.setIcon(QMessageBox.Icon.Critical)
             box.setWindowTitle("PDF-Tsopy")
-            box.setText(f"Σφάλμα (καταγράφηκε στο {log})")
+            from pdf_tsopy.messages import msg
+
+            box.setText(msg("Σφάλμα (καταγράφηκε στο {0})").format(log))
             box.setDetailedText(text)
             box.exec()
         except Exception:
@@ -75,6 +77,10 @@ def main():
         ocr_fix.install()
     except Exception:
         pass
+
+    from pdf_tsopy.i18n import set_first_language
+
+    set_first_language()
 
     from pdf_tsopy import donation
 

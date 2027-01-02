@@ -130,6 +130,60 @@ _T = {
         "need_opts": "Geben Sie die Listenoptionen ein, getrennt durch ;",
         "page_label": "Seite {0} — {1} Felder auf dieser Seite",
     },
+    "it": {
+        'title': "Crea modulo",
+        'type': "Tipo di campo",
+        'name': "Nome del campo",
+        'label': "Etichetta (facoltativa, scritta sopra il campo)",
+        'options': "Opzioni dell’elenco (separate da ;)",
+        'required': "Campo obbligatorio",
+        'fontsize': "Dimensione carattere",
+        'hint': "Trascina sulla pagina per disegnare il campo. Un semplice clic usa una dimensione predefinita.",
+        'page': "Pagina",
+        'of': "di",
+        'fields': "Campi aggiunti",
+        'delete': "Elimina selezionato",
+        'save': "Crea modulo (Salva con nome…)",
+        'close': "Chiudi",
+        'k_text': "Campo di testo",
+        'k_multiline': "Campo di testo (più righe)",
+        'k_checkbox': "Casella di controllo",
+        'k_dropdown': "Elenco a discesa",
+        'k_signature': "Campo firma",
+        'none': "Nessun campo aggiunto.",
+        'save_title': "Salva modulo",
+        'done': "Modulo creato:\n{0}",
+        'err': "Errore",
+        'need_opts': "Scrivi le opzioni dell’elenco, separate da ;",
+        'page_label': "Pagina {0} — {1} campi in questa pagina",
+    },
+    "es": {
+        'title': "Crear formulario",
+        'type': "Tipo de campo",
+        'name': "Nombre del campo",
+        'label': "Etiqueta (opcional, aparece encima del campo)",
+        'options': "Opciones de la lista (separadas por ;)",
+        'required': "Campo obligatorio",
+        'fontsize': "Tamaño de letra",
+        'hint': "Arrastra sobre la página para dibujar el campo. Un simple clic usa un tamaño predeterminado.",
+        'page': "Página",
+        'of': "de",
+        'fields': "Campos añadidos",
+        'delete': "Eliminar seleccionado",
+        'save': "Crear formulario (Guardar como…)",
+        'close': "Cerrar",
+        'k_text': "Campo de texto",
+        'k_multiline': "Campo de texto (varias líneas)",
+        'k_checkbox': "Casilla de verificación",
+        'k_dropdown': "Lista desplegable",
+        'k_signature': "Campo de firma",
+        'none': "Aún no hay campos.",
+        'save_title': "Guardar formulario",
+        'done': "Formulario creado:\n{0}",
+        'err': "Error",
+        'need_opts': "Escribe las opciones de la lista, separadas por ;",
+        'page_label': "Página {0} — {1} campos en esta página",
+    },
 }
 
 
@@ -408,8 +462,12 @@ class FormsBuilderDialog(QDialog):
             path += ".pdf"
         try:
             if self._src and Path(path).resolve() == self._src.resolve():
-                raise ValueError("Διάλεξε διαφορετικό όνομα από το αρχικό αρχείο." if forms_lang() == "el"
-                                 else "Choose a different name than the original file.")
+                raise ValueError({"el": "Διάλεξε διαφορετικό όνομα από το αρχικό αρχείο.",
+                                  "fr": "Choisissez un nom différent du fichier d'origine.",
+                                  "de": "Wählen Sie einen anderen Namen als die Originaldatei.",
+                                  "it": "Scegli un nome diverso dal file originale.",
+                                  "es": "Elige un nombre distinto del archivo original."}.get(
+                                      forms_lang(), "Choose a different name than the original file."))
             data = F.apply_fields(self._bytes, self._specs)
             Path(path).write_bytes(data)
         except Exception as e:

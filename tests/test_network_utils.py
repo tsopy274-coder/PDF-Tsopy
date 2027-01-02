@@ -21,8 +21,10 @@ def test_network_blocking(monkeypatch):
     assert n.is_blocked() is False and n.urlopen(req, 5) == "RESP" and calls[0][1] == 5
     n.set_blocked(1); assert n.is_blocked() is True
     with pytest.raises(n.NetworkBlockedError) as e: n.urlopen(req, 5)
-    assert e.value.host == "api.github.com" and "api.github.com" in str(e.value) and isinstance(e.value, RuntimeError)
+    assert e.value.host == "api.github.com" and str(e.value) and isinstance(e.value, RuntimeError)
     assert len(calls) == 1                                     # δεν έγινε αίτημα
+    local = urllib.request.Request("http://localhost:11434/v1")
+    assert n.urlopen(local, 5) == "RESP" and len(calls) == 2   # ο ίδιος ο υπολογιστής δεν είναι Internet
     n.set_blocked(False); assert n.is_blocked() is False
     assert (n.GITHUB_HOST, n.OSV_HOST) == ("api.github.com", "api.osv.dev")
 

@@ -40,7 +40,8 @@ def env(monkeypatch, tmp_path):
     mod("pdf_tsopy"); mod("pdf_tsopy.ui"); mod("pdf_tsopy.operations")
     mod("pdf_tsopy.ocr_fix", install=lambda: rec["ev"].append("ocrfix"))
     mod("pdf_tsopy.donation", run_startup_prompt=lambda: rec["ev"].append("donation"))
-    mod("pdf_tsopy.i18n", install_translator=lambda a: rec["ev"].append("translator"))
+    mod("pdf_tsopy.i18n", install_translator=lambda a: rec["ev"].append("translator"), set_first_language=lambda: None)
+    mod("pdf_tsopy.messages", msg=lambda t: t)
     mod("pdf_tsopy.settings", apply_network_policy=lambda: rec["ev"].append("netpol"))
     class Splash:
         def show(self): rec["ev"].append("splash")

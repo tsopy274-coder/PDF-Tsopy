@@ -17,12 +17,13 @@ from urllib.parse import urlparse
 from pdf_tsopy import network
 from pdf_tsopy.ai_settings import (PROVIDER_CLOUD, PROVIDER_LOCAL, STYLE_ANTHROPIC,
                                    AIConfig)
+from pdf_tsopy.messages import msg as _msg
 
 CONTEXT_CHARS = 24000      # ανώτατο κείμενο εγγράφου ανά αίτημα
 MAX_CHUNKS = 12            # ανώτατος αριθμός τμημάτων στην περίληψη μεγάλων εγγράφων
 TIMEOUT = 180
 ANTHROPIC_VERSION = "2023-06-01"
-LANG_NAMES = {"el": "Greek", "en": "English", "fr": "French", "de": "German"}
+LANG_NAMES = {"el": "Greek", "en": "English", "fr": "French", "de": "German", "it": "Italian", "es": "Spanish"}
 
 
 class AIError(RuntimeError):
@@ -37,13 +38,13 @@ def is_local_url(url: str) -> bool:
 def validate_config(cfg: AIConfig) -> None:
     u = urlparse(cfg.base_url or "")
     if u.scheme not in ("http", "https") or not u.hostname:
-        raise AIError("Η διεύθυνση πρέπει να ξεκινά με http:// ή https://")
+        raise AIError(_msg("Η διεύθυνση πρέπει να ξεκινά με http:// ή https://"))
     if cfg.provider == PROVIDER_CLOUD and not is_local_url(cfg.base_url) and u.scheme != "https":
-        raise AIError("Για cloud υπηρεσία απαιτείται https://")
+        raise AIError(_msg("Για cloud υπηρεσία απαιτείται https://"))
     if not cfg.model.strip():
-        raise AIError("Δεν έχει οριστεί μοντέλο.")
+        raise AIError(_msg("Δεν έχει οριστεί μοντέλο."))
     if cfg.provider == PROVIDER_CLOUD and not cfg.api_key.strip():
-        raise AIError("Λείπει το κλειδί API.")
+        raise AIError(_msg("Λείπει το κλειδί API."))
 
 
 # ── κείμενο εγγράφου ───────────────────────────────────────────────────────
@@ -126,20 +127,20 @@ def _request(cfg: AIConfig, url: str, body: dict | None, timeout: int = TIMEOUT)
         with network.urlopen(req, timeout) as resp:
             return json.loads(resp.read().decode("utf-8", "replace"))
     except network.NetworkBlockedError as exc:
-        raise AIError("Οι συνδέσεις στο Internet είναι μπλοκαρισμένες "
-                      "(Βοήθεια › Συνδέσεις Internet).") from exc
+        raise AIError(_msg("Οι συνδέσεις στο Internet είναι μπλοκαρισμένες "
+                      "(Βοήθεια › Συνδέσεις Internet).")) from exc
     except urllib.error.HTTPError as exc:
         raise AIError(_http_message(exc.code, _body_snippet(exc), cfg)) from exc
     except urllib.error.URLError as exc:
         reason = getattr(exc, "reason", exc)
         if cfg.provider == PROVIDER_LOCAL:
-            raise AIError("Δεν βρέθηκε τοπικός διακομιστής AI στη διεύθυνση "
-                          f"{cfg.base_url}. Ξεκίνησε το Ollama ή το LM Studio. ({reason})") from exc
-        raise AIError(f"Αδύνατη η σύνδεση με την υπηρεσία: {reason}") from exc
+            raise AIError(_msg("Δεν βρέθηκε τοπικός διακομιστής AI στη διεύθυνση {0}. "
+                               "Ξεκίνησε το Ollama ή το LM Studio. ({1})").format(cfg.base_url, reason)) from exc
+        raise AIError(_msg("Αδύνατη η σύνδεση με την υπηρεσία: {0}").format(reason)) from exc
     except (TimeoutError, OSError) as exc:
-        raise AIError(f"Λήξη χρόνου ή σφάλμα δικτύου: {exc}") from exc
+        raise AIError(_msg("Λήξη χρόνου ή σφάλμα δικτύου: {0}").format(exc)) from exc
     except ValueError as exc:
-        raise AIError("Μη έγκυρη απάντηση από τον διακομιστή.") from exc
+        raise AIError(_msg("Μη έγκυρη απάντηση από τον διακομιστή.")) from exc
 
 
 def _body_snippet(exc: urllib.error.HTTPError) -> str:
@@ -160,9 +161,9 @@ def _http_message(code: int, detail: str, cfg: AIConfig) -> str:
     key = cfg.api_key.strip()
     if key:
         detail = detail.replace(key, "***")
-    hint = {401: "Το κλειδί API δεν είναι σωστό.", 403: "Δεν επιτρέπεται η πρόσβαση (έλεγξε κλειδί/δικαιώματα).",
-            404: "Δεν βρέθηκε το μοντέλο ή η διεύθυνση.", 429: "Έχει ξεπεραστεί το όριο χρήσης ή το υπόλοιπο."}.get(code, "")
-    return f"Σφάλμα {code}. {hint} {detail}".strip()
+    hint = {401: _msg("Το κλειδί API δεν είναι σωστό."), 403: _msg("Δεν επιτρέπεται η πρόσβαση (έλεγξε κλειδί/δικαιώματα)."),
+            404: _msg("Δεν βρέθηκε το μοντέλο ή η διεύθυνση."), 429: _msg("Έχει ξεπεραστεί το όριο χρήσης ή το υπόλοιπο.")}.get(code, "")
+    return (_msg("Σφάλμα {0}").format(code) + f". {hint} {detail}").strip()
 
 
 def chat(cfg: AIConfig, system: str, user: str, max_tokens: int = 1200) -> str:
@@ -181,12 +182,12 @@ def chat(cfg: AIConfig, system: str, user: str, max_tokens: int = 1200) -> str:
         try:
             text = j["choices"][0]["message"]["content"] or ""
         except (KeyError, IndexError, TypeError) as exc:
-            raise AIError("Η απάντηση του διακομιστή δεν έχει το αναμενόμενο σχήμα.") from exc
+            raise AIError(_msg("Η απάντηση του διακομιστή δεν έχει το αναμενόμενο σχήμα.")) from exc
         if isinstance(text, list):
             text = "".join(p.get("text", "") for p in text if isinstance(p, dict))
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
     if not text:
-        raise AIError("Η AI δεν επέστρεψε απάντηση.")
+        raise AIError(_msg("Η AI δεν επέστρεψε απάντηση."))
     return text
 
 
@@ -196,7 +197,7 @@ def list_models(cfg: AIConfig, raise_errors: bool = False) -> list:
     Με raise_errors=False επιστρέφει κενή λίστα αν αποτύχει· αλλιώς σηκώνει AIError."""
     try:
         if cfg.provider == PROVIDER_CLOUD and not cfg.api_key.strip():
-            raise AIError("Λείπει το κλειδί API.")
+            raise AIError(_msg("Λείπει το κλειδί API."))
         url = _endpoint(cfg, "/models", "/v1/models")
         j = _request(cfg, url, None, timeout=15)
         names = [str(m.get("id") or m.get("name")) for m in (j.get("data") or j.get("models") or [])
@@ -230,7 +231,7 @@ def _system(lang: str, task: str) -> str:
 
 def ask(cfg: AIConfig, pages: list, question: str, lang: str = "el", history: list | None = None) -> str:
     if not pages:
-        raise AIError("Το έγγραφο δεν έχει κείμενο. Αν είναι σάρωση, κάνε πρώτα OCR (Κάντε το αναζητήσιμο).")
+        raise AIError(_msg("Το έγγραφο δεν έχει κείμενο. Αν είναι σάρωση, κάνε πρώτα OCR (Κάντε το αναζητήσιμο)."))
     ctx, truncated = build_context(pages, question)
     prior = ""
     for q, a in (history or [])[-3:]:
@@ -244,7 +245,7 @@ def ask(cfg: AIConfig, pages: list, question: str, lang: str = "el", history: li
 def summarize(cfg: AIConfig, pages: list, lang: str = "el", progress=None) -> str:
     """Περίληψη. Για μεγάλα έγγραφα: περίληψη ανά τμήμα και μετά ενοποίηση."""
     if not pages:
-        raise AIError("Το έγγραφο δεν έχει κείμενο. Αν είναι σάρωση, κάνε πρώτα OCR (Κάντε το αναζητήσιμο).")
+        raise AIError(_msg("Το έγγραφο δεν έχει κείμενο. Αν είναι σάρωση, κάνε πρώτα OCR (Κάντε το αναζητήσιμο)."))
     total = sum(len(t) for _, t in pages)
     task = "Summarize the document: main purpose, key points, important names, dates and amounts."
     if total <= CONTEXT_CHARS:

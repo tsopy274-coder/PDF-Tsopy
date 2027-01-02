@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from pdf_tsopy.messages import msg as _msg
 
 _FONT_NAME = "tsopyocr"
 _engine = None  # φορτώνεται μία φορά ανά εκκίνηση της εφαρμογής
@@ -121,7 +122,7 @@ def _try_run_ocr(self, opts):
     from PyQt6.QtWidgets import QApplication, QPushButton
 
     if getattr(self, "_tsopy_ocr_busy", False):
-        raise RuntimeError("Το OCR τρέχει ήδη.")
+        raise RuntimeError(_msg("Το OCR τρέχει ήδη."))
     self._tsopy_ocr_busy = True
     buttons = self.findChildren(QPushButton)
     for b in buttons:

@@ -8,20 +8,22 @@ from pdf_tsopy.i18n import tr_fb
 from pdf_tsopy.operations.page_numbers import POSITIONS, FORMATS
 
 _FB = {
-    "Numéroter les pages": {"el": "Αρίθμηση σελίδων", "en": "Number pages", "de": "Seiten nummerieren"},
-    "Position :": {"el": "Θέση:", "en": "Position:", "de": "Position:"},
-    "Format :": {"el": "Μορφή:", "en": "Format:", "de": "Format:"},
-    "Premier numéro :": {"el": "Αρχικός αριθμός:", "en": "First number:", "de": "Erste Nummer:"},
-    "Taille :": {"el": "Μέγεθος:", "en": "Size:", "de": "Größe:"},
+    "Numéroter les pages": {"el": "Αρίθμηση σελίδων", "en": "Number pages", "de": "Seiten nummerieren", "it": "Numera pagine", "es": "Numerar páginas"},
+    "Position :": {"el": "Θέση:", "en": "Position:", "de": "Position:", "it": "Posizione:", "es": "Posición:"},
+    "Format :": {"el": "Μορφή:", "en": "Format:", "de": "Format:", "it": "Formato:", "es": "Formato:"},
+    "Premier numéro :": {"el": "Αρχικός αριθμός:", "en": "First number:", "de": "Erste Nummer:", "it": "Primo numero:", "es": "Primer número:"},
+    "Taille :": {"el": "Μέγεθος:", "en": "Size:", "de": "Größe:", "it": "Dimensione:", "es": "Tamaño:"},
     "Ne pas numéroter la première page": {
         "el": "Χωρίς αριθμό στην πρώτη σελίδα", "en": "Skip the first page",
-        "de": "Erste Seite nicht nummerieren"},
-    "bottom_center": {"el": "Κάτω στη μέση", "en": "Bottom center", "de": "Unten Mitte"},
-    "bottom_right": {"el": "Κάτω δεξιά", "en": "Bottom right", "de": "Unten rechts"},
-    "bottom_left": {"el": "Κάτω αριστερά", "en": "Bottom left", "de": "Unten links"},
-    "top_center": {"el": "Πάνω στη μέση", "en": "Top center", "de": "Oben Mitte"},
-    "top_right": {"el": "Πάνω δεξιά", "en": "Top right", "de": "Oben rechts"},
-    "top_left": {"el": "Πάνω αριστερά", "en": "Top left", "de": "Oben links"},
+        "de": "Erste Seite nicht nummerieren",
+                                                                          "it": "Salta la prima pagina",
+                                                                          "es": "Omitir la primera página"},
+    "bottom_center": {"el": "Κάτω στη μέση", "en": "Bottom center", "de": "Unten Mitte", "it": "In basso al centro", "es": "Abajo en el centro"},
+    "bottom_right": {"el": "Κάτω δεξιά", "en": "Bottom right", "de": "Unten rechts", "it": "In basso a destra", "es": "Abajo a la derecha"},
+    "bottom_left": {"el": "Κάτω αριστερά", "en": "Bottom left", "de": "Unten links", "it": "In basso a sinistra", "es": "Abajo a la izquierda"},
+    "top_center": {"el": "Πάνω στη μέση", "en": "Top center", "de": "Oben Mitte", "it": "In alto al centro", "es": "Arriba en el centro"},
+    "top_right": {"el": "Πάνω δεξιά", "en": "Top right", "de": "Oben rechts", "it": "In alto a destra", "es": "Arriba a la derecha"},
+    "top_left": {"el": "Πάνω αριστερά", "en": "Top left", "de": "Oben links", "it": "In alto a sinistra", "es": "Arriba a la izquierda"},
 }
 
 

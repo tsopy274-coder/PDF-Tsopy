@@ -24,6 +24,7 @@ def P(monkeypatch, tmp_path):
         sp = importlib.util.spec_from_file_location(f"pdf_tsopy.{name}", ROOT / path)
         m = importlib.util.module_from_spec(sp); sys.modules[f"pdf_tsopy.{name}"] = m
         sp.loader.exec_module(m); return m
+    load("messages", "messages.py")
     st = load("ai_settings", "ai_settings.py"); pkg.ai_settings = st
     # Ποτέ τα πραγματικά QSettings του χρήστη: μόνο αρχείο ini μέσα στον προσωρινό φάκελο.
     st._s = lambda: QSettings(str(tmp_path / "ai_test.ini"), QSettings.Format.IniFormat)
@@ -34,7 +35,7 @@ def P(monkeypatch, tmp_path):
 
 def test_texts_all_langs(P):
     keys = set(P.ui._T["el"])
-    for lg in ("en", "fr", "de"):
+    for lg in ("en", "fr", "de", "it", "es"):
         assert set(P.ui._T[lg]) == keys
     P.i18.lang = "de"; assert P.ui.tx("save") == "Speichern"
 

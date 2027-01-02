@@ -7,16 +7,18 @@ from pdf_tsopy.i18n import tr_fb
 from pdf_tsopy.ui.dialogs import DIALOG_STYLE
 
 _FB = {   # κλειδί (γαλλικά) → (el, en, de)
-    "Remplir le formulaire": ("Συμπλήρωση φόρμας", "Fill in the form", "Formular ausfüllen"),
-    "Page {0}": ("Σελίδα {0}", "Page {0}", "Seite {0}"),
-    "Appliquer": ("Εφαρμογή", "Apply", "Anwenden"),
-    "Annuler": ("Ακύρωση", "Cancel", "Abbrechen"),
-    "(lecture seule)": ("(μόνο για ανάγνωση)", "(read only)", "(schreibgeschützt)"),
-    "Aucune sélection": ("Καμία επιλογή", "No selection", "Keine Auswahl"),
+    "Remplir le formulaire": ("Συμπλήρωση φόρμας", "Fill in the form", "Formular ausfüllen", "Compila il modulo", "Rellenar el formulario"),
+    "Page {0}": ("Σελίδα {0}", "Page {0}", "Seite {0}", "Pagina {0}", "Página {0}"),
+    "Appliquer": ("Εφαρμογή", "Apply", "Anwenden", "Applica", "Aplicar"),
+    "Annuler": ("Ακύρωση", "Cancel", "Abbrechen", "Annulla", "Cancelar"),
+    "(lecture seule)": ("(μόνο για ανάγνωση)", "(read only)", "(schreibgeschützt)", "(sola lettura)", "(solo lectura)"),
+    "Aucune sélection": ("Καμία επιλογή", "No selection", "Keine Auswahl", "Nessuna selezione", "Sin selección"),
     "{0} champ(s) dans ce document. Seules vos modifications sont appliquées.": (
         "{0} πεδίο(α) σε αυτό το έγγραφο. Εφαρμόζονται μόνο οι αλλαγές σου.",
         "{0} field(s) in this document. Only your changes are applied.",
-        "{0} Feld(er) in diesem Dokument. Nur Ihre Änderungen werden übernommen."),
+        "{0} Feld(er) in diesem Dokument. Nur Ihre Änderungen werden übernommen.",
+        "{0} campo/i in questo documento. Vengono applicate solo le tue modifiche.",
+        "{0} campo(s) en este documento. Solo se aplican tus cambios."),
 }
 
 

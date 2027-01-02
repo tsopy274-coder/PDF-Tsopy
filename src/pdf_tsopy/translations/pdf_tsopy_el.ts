@@ -87,7 +87,7 @@
     </message>
     <message>
         <source>── Terminé : {0} réussi(s), {1} erreur(s) ──</source>
-        <translation type="vanished">── Ολοκληρώθηκε: {0} επιτυχίες, {1} σφάλματα ──</translation>
+        <translation>── Ολοκληρώθηκε: {0} επιτυχίες, {1} σφάλματα ──</translation>
     </message>
 </context>
 <context>
@@ -125,7 +125,7 @@
     </message>
     <message>
         <source>Δεν εντοπίστηκαν ευπάθειες CVE (αναλύθηκαν {0} πακέτα).</source>
-        <translation type="vanished">Δεν εντοπίστηκαν ευπάθειες CVE (αναλύθηκαν {0} πακέτα).</translation>
+        <translation>Δεν εντοπίστηκαν ευπάθειες CVE (αναλύθηκαν {0} πακέτα).</translation>
     </message>
     <message>
         <location filename="../ui/cve_dialog.py" line="92" />
@@ -362,19 +362,19 @@
     </message>
     <message>
         <source>Connexions Internet</source>
-        <translation type="vanished">Συνδέσεις Internet</translation>
+        <translation>Συνδέσεις Internet</translation>
     </message>
     <message>
         <source>Bloquer toutes les connexions Internet</source>
-        <translation type="vanished">Αποκλεισμός όλων των συνδέσεων Internet</translation>
+        <translation>Αποκλεισμός όλων των συνδέσεων Internet</translation>
     </message>
     <message>
         <source>Vérifier les mises à jour au démarrage (api.github.com)</source>
-        <translation type="vanished">Έλεγχος ενημερώσεων στην εκκίνηση (api.github.com)</translation>
+        <translation>Έλεγχος ενημερώσεων στην εκκίνηση (api.github.com)</translation>
     </message>
     <message>
         <source>À propos de PDF-Tsopy…</source>
-        <translation type="vanished">Σχετικά με το PDF-Tsopy…</translation>
+        <translation>Σχετικά με το PDF-Tsopy…</translation>
     </message>
     <message>
         <location filename="../ui/main_window.py" line="433" />

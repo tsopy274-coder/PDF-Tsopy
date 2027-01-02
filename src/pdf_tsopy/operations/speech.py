@@ -7,18 +7,33 @@ import re
 _GREEK = re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF]")
 
 
-_LCID = {"el": "08", "en": "09", "de": "07", "fr": "0c"}   # χαμηλό byte του LCID (408, 409/809, 407, 40c)
-LANG_NAMES = {"el": "ελληνική", "en": "αγγλική", "de": "γερμανική", "fr": "γαλλική"}
+_LCID = {"el": "08", "en": "09", "de": "07", "fr": "0c", "it": "10", "es": "0a"}   # χαμηλό byte του LCID (408, 409/809, 407, 40c, 410, 40a/c0a)
+LANG_NAMES = {"el": "ελληνική", "en": "αγγλική", "de": "γερμανική", "fr": "γαλλική", "it": "ιταλική", "es": "ισπανική"}
+
+_NATIVE = {"el": "Ελληνικά", "en": "English", "de": "Deutsch", "fr": "Français", "it": "Italiano", "es": "Español"}
+
+
+def lang_name(code):
+    """Όνομα γλώσσας για μηνύματα: στα ελληνικά «γερμανική», στις άλλες γλώσσες το δικό της όνομα."""
+    try:
+        from pdf_tsopy.i18n import get_language
+        ui = get_language()
+    except Exception:                                  # noqa: BLE001
+        ui = "el"
+    return LANG_NAMES[code] if ui == "el" else _NATIVE[code]
+
 
 _STOP = {
     "en": "the and of to is in that for with are was this it as on be at by not have from or".split(),
     "de": "der die und das ist nicht mit ein eine für auf den dem zu von sich auch als wird sind im".split(),
     "fr": "le la les des et est une pour dans que qui pas sur au avec ce par plus sont du un".split(),
+    "it": "il lo gli di che è per una con non sono del della nel alla dei anche come questo più si le".split(),
+    "es": "el los las de que y es para una con no son del por se al como este más su lo en".split(),
 }
 
 
 def detect_lang(text, fallback="en"):
-    """el / en / de / fr. Ελληνικά αν υπάρχει αρκετό ελληνικό κείμενο, ακόμη κι αν η σελίδα έχει πολλούς
+    """el / en / de / fr / it / es. Ελληνικά αν υπάρχει αρκετό ελληνικό κείμενο, ακόμη κι αν η σελίδα έχει πολλούς
     λατινικούς κωδικούς/ονόματα· αλλιώς συχνές λέξεις. Σελίδα χωρίς αρκετό κείμενο → `fallback`
     (η γλώσσα της προηγούμενης σελίδας)."""
     letters = [c for c in text if c.isalpha()]
@@ -187,9 +202,14 @@ ONLINE_VOICES = [
     ("de-DE-ConradNeural", "Deutsch — Conrad", "de"),
     ("fr-FR-DeniseNeural", "Français — Denise", "fr"),
     ("fr-FR-HenriNeural", "Français — Henri", "fr"),
+    ("it-IT-ElsaNeural", "Italiano — Elsa", "it"),
+    ("it-IT-DiegoNeural", "Italiano — Diego", "it"),
+    ("es-ES-ElviraNeural", "Español — Elvira", "es"),
+    ("es-ES-AlvaroNeural", "Español — Álvaro", "es"),
 ]
 DEFAULT_ONLINE = {"el": "el-GR-AthinaNeural", "en": "en-US-AriaNeural",
-                  "de": "de-DE-KatjaNeural", "fr": "fr-FR-DeniseNeural"}
+                  "de": "de-DE-KatjaNeural", "fr": "fr-FR-DeniseNeural",
+                  "it": "it-IT-ElsaNeural", "es": "es-ES-ElviraNeural"}
 
 
 class MciPlayer:
@@ -236,6 +256,9 @@ class MciPlayer:
 
 
 def _edge_synth(text, voice, rate_pct, path):
+    from pdf_tsopy import network
+    if network.is_blocked():
+        raise network.NetworkBlockedError("speech.platform.bing.com")
     import asyncio
     import edge_tts
 
@@ -270,6 +293,12 @@ class OnlineSpeech:
     def available(self):
         if self._synth is not _edge_synth:
             return True
+        from pdf_tsopy import network
+        if network.is_blocked():
+            from pdf_tsopy.messages import msg
+            self.error = msg("Οι συνδέσεις στο Internet είναι μπλοκαρισμένες (Βοήθεια › Συνδέσεις Internet).")
+            return False
+        self.error = None
         try:
             import edge_tts  # noqa: F401
             return True

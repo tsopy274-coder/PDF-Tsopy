@@ -64,23 +64,23 @@
 * Εκτύπωση με επιλογές διπλής όψης και χρώματος.
 * Αντικατάσταση, διαγραφή και εξαγωγή εικόνων μέσα στο PDF, με επιλογή προσαρμογής στην περιοχή.
 * Αρίθμηση σελίδων και σελιδοδείκτες στη συγχώνευση.
-* Ανάγνωση κειμένου με φωνή (ελληνικά, αγγλικά, γερμανικά, γαλλικά) — online με φωνές Microsoft Edge ή offline με φωνές των Windows.
+* Ανάγνωση κειμένου με φωνή (ελληνικά, αγγλικά, γερμανικά, γαλλικά, ιταλικά, ισπανικά) — online με φωνές Microsoft Edge ή offline με φωνές των Windows.
 * Κρυπτογράφηση με κωδικό και δικαιώματα (εκτύπωση, αντιγραφή, επεξεργασία).
 * Ταυτόχρονη εργασία με πολλαπλά έγγραφα.
  
 ### 🌍 Διαθέσιμες γλώσσες
-Ελληνικά, Αγγλικά, Γαλλικά και Γερμανικά.
+Ελληνικά, Αγγλικά, Γαλλικά, Γερμανικά, Ιταλικά και Ισπανικά.
  
 ### 📥 Λήψη και Εγκατάσταση
-1. Επισκέψου τη σελίδα [Releases](https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest).
-2. Κατέβασε το `PDF-Tsopy-Setup-<έκδοση>.exe` (η τελευταία έκδοση).
-3. Ζήτησε τον κωδικό εγκατάστασης από τη [σελίδα του έργου](https://pdf-tsopy.gr/) ή μέσω email στο `tsopy274@gmail.com`.
-4. Εκτέλεσε την εγκατάσταση και πληκτρολόγησε τον κωδικό εγκατάστασης.
-5. Για πλήρη ενεργοποίηση (άδεια χρήσης 15€ — για πάντα, για την 1.6 και όλες τις επόμενες εκδόσεις), πλήρωσε μέσω PayPal και θα λάβεις τον κωδικό ενεργοποίησης `TSOPY-3-XXXX-XXXX-XXXX` στο email σου. Η ενεργοποίηση γίνεται με μία σύνδεση στο internet και ο κωδικός ισχύει για 1 υπολογιστή.
+1. Κατέβασέ το από το [pdf-tsopy.gr](https://pdf-tsopy.gr/download.html) ή από τη σελίδα [Releases](https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest).
+2. Το αρχείο λέγεται `PDF-Tsopy-Setup-<έκδοση>.exe`.
+3. Άνοιξε το αρχείο και ακολούθησε τα βήματα. Δεν χρειάζεται κωδικός εγκατάστασης.
+4. Για πλήρη ενεργοποίηση (άδεια χρήσης 15€ — για πάντα, για την 1.6 και όλες τις επόμενες εκδόσεις), πλήρωσε μέσω PayPal και θα λάβεις τον κωδικό ενεργοποίησης `TSOPY-3-XXXX-XXXX-XXXX` στο email σου. Η ενεργοποίηση γίνεται με μία σύνδεση στο internet και ο κωδικός ισχύει για 1 υπολογιστή.
  
 ### 🔒 Απόρρητο & Απαιτήσεις Συστήματος
 * Τα αρχεία PDF επεξεργάζονται τοπικά στον υπολογιστή σου, χωρίς υποχρεωτικό cloud.
 * Η ανάγνωση με online φωνές στέλνει το κείμενο της σελίδας σε υπηρεσία της Microsoft· για εμπιστευτικά έγγραφα διάλεξε τη λειτουργία Offline.
+* Όλες οι συνδέσεις του προγράμματος κλείνουν με ένα κλικ: **Βοήθεια › Συνδέσεις Internet**.
 * Απαιτεί **Windows 10 ή Windows 11 (64-bit)**.
 * Διανέμεται με άδεια **GNU GPL v3.0** (βλ. `LICENSE`).
  
@@ -119,20 +119,20 @@ No mandatory cloud. No subscription. Your documents stay on your computer.
 | **Scanning** | WIA and Canon IJ Scan Utility |
 | **Printing** | Duplex, color, and page-range options |
 | **Images** | Replace, delete and export images inside a PDF |
-| **Read aloud** | Greek, English, German and French voices, online (Microsoft Edge voices) or offline (Windows voices) |
+| **Read aloud** | Greek, English, German, French, Italian and Spanish voices, online (Microsoft Edge voices) or offline (Windows voices) |
 | **Multi-document** | Work with multiple PDF tabs |
-| **Languages** | Greek, English, French, and German |
+| **Languages** | Greek, English, French, German, Italian, and Spanish |
  
 ### 📥 Download & Installation
-1. Visit the [Releases page](https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest).
-2. Download `PDF-Tsopy-Setup-<version>.exe` (the latest release).
-3. Request your installation password from the [project page](https://pdf-tsopy.gr/) or by emailing `tsopy274@gmail.com`.
-4. Run the installer and enter the installation password.
-5. For full activation (15€ licence — forever, for 1.6 and all future versions), pay via PayPal and receive your activation code `TSOPY-3-XXXX-XXXX-XXXX` by email. Activation needs a one-time internet connection and the code works on 1 computer.
+1. Download it from [pdf-tsopy.gr](https://pdf-tsopy.gr/en/download.html) or from the [Releases page](https://github.com/tsopy274-coder/PDF-Tsopy/releases/latest).
+2. The file is called `PDF-Tsopy-Setup-<version>.exe`.
+3. Open the file and follow the steps. No installation password is needed.
+4. For full activation (15€ licence — forever, for 1.6 and all future versions), pay via PayPal and receive your activation code `TSOPY-3-XXXX-XXXX-XXXX` by email. Activation needs a one-time internet connection and the code works on 1 computer.
  
 ### 🔒 Privacy First & System Requirements
 * Your PDF files are processed locally on your computer without requiring cloud upload.
 * Online read-aloud sends the page text to a Microsoft service; for confidential documents choose Offline mode.
+* One click closes every connection of the program: **Help › Internet connections**.
 * Requires **Windows 10 or Windows 11 (64-bit)**.
 * Licensed under **GNU General Public License v3.0** (`LICENSE`).
  

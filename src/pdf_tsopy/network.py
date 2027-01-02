@@ -21,10 +21,9 @@ class NetworkBlockedError(RuntimeError):
 
     def __init__(self, host: str) -> None:
         self.host = host
-        super().__init__(
-            "Les connexions Internet sont bloquées : "
-            f"la requête vers {host} n'a pas été envoyée."
-        )
+        from pdf_tsopy.messages import msg
+
+        super().__init__(msg("Οι συνδέσεις στο Internet είναι μπλοκαρισμένες (Βοήθεια › Συνδέσεις Internet)."))
 
 
 def set_blocked(blocked: bool) -> None:
@@ -38,9 +37,17 @@ def is_blocked() -> bool:
     return _blocked
 
 
+def _is_local(request) -> bool:
+    """Διακομιστής στον ίδιο τον υπολογιστή (π.χ. Ollama): δεν είναι σύνδεση Internet."""
+    try:
+        return (urlparse(request.full_url).hostname or "") in ("localhost", "127.0.0.1", "::1")
+    except Exception:
+        return False
+
+
 def urlopen(request: urllib.request.Request, timeout):
     """Open ``request`` unless blocked; the result is a context manager."""
-    if _blocked:
+    if _blocked and not _is_local(request):
         try:
             host = urlparse(request.full_url).hostname or "?"
         except Exception:

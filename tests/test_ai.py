@@ -25,7 +25,7 @@ def M(monkeypatch, tmp_path):
         sp = importlib.util.spec_from_file_location(f"pdf_tsopy.{name}", ROOT / f"{name}.py")
         m = importlib.util.module_from_spec(sp); sys.modules[f"pdf_tsopy.{name}"] = m
         sp.loader.exec_module(m); setattr(pkg, name, m); return m
-    st = load("ai_settings"); cl = load("ai_client")
+    load("messages"); st = load("ai_settings"); cl = load("ai_client")
     # Ποτέ τα πραγματικά QSettings του χρήστη: μόνο αρχείο ini μέσα στον προσωρινό φάκελο.
     st._s = lambda: QSettings(str(tmp_path / "ai_test.ini"), QSettings.Format.IniFormat)
     return types.SimpleNamespace(st=st, cl=cl, net=net)

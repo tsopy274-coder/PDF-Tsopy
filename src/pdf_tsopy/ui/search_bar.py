@@ -21,6 +21,22 @@ _TEXTS = {
     "de": {"ph": "Im Dokument suchen…", "none": "Keine Treffer",
            "count": "{n} Treffer · Seite {p} ({i}/{t} Seiten)",
            "prev": "Zurück", "next": "Weiter", "close": "Schließen"},
+    "it": {
+        'ph': "Cerca nel documento…",
+        'none': "Nessun risultato",
+        'count': "{n} risultati · pagina {p} ({i}/{t} pagine)",
+        'prev': "Precedente",
+        'next': "Successivo",
+        'close': "Chiudi",
+    },
+    "es": {
+        'ph': "Buscar en el documento…",
+        'none': "Sin resultados",
+        'count': "{n} resultados · página {p} ({i}/{t} páginas)",
+        'prev': "Anterior",
+        'next': "Siguiente",
+        'close': "Cerrar",
+    },
 }
 
 _STYLE = """

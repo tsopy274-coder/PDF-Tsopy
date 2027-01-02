@@ -30,6 +30,7 @@ from pdf_tsopy import drag_fix  # noqa (παρενέργεια)
 from pdf_tsopy.ui.dialogs import ensure_suffix
 from pdf_tsopy.core.document import Document
 from pdf_tsopy import donation
+from pdf_tsopy.messages import msg as _msg
 
 _RECENT_MAX = 10
 ACCENT = "#6BBF4E"
@@ -79,27 +80,43 @@ _sp_wrap()
 
 
 _MENU_TEXTS = {
-    "sign": {"el": "Υπογραφή…", "en": "Signature…", "fr": "Signature…", "de": "Signatur…"},
+    "sign": {"el": "Υπογραφή…", "en": "Signature…", "fr": "Signature…", "de": "Signatur…", "it": "Firma…", "es": "Firma…"},
     "forms": {"el": "Δημιουργία φόρμας…", "en": "Create form…",
-              "fr": "Créer un formulaire…", "de": "Formular erstellen…"},
+              "fr": "Créer un formulaire…", "de": "Formular erstellen…",
+                                                            "it": "Crea modulo…",
+                                                            "es": "Crear formulario…"},
     "send_sign": {"el": "Αποστολή για υπογραφή…", "en": "Send for signature…",
-                  "fr": "Envoyer pour signature…", "de": "Zur Unterschrift senden…"},
+                  "fr": "Envoyer pour signature…", "de": "Zur Unterschrift senden…",
+                                                                       "it": "Invia per la firma…",
+                                                                       "es": "Enviar para firmar…"},
     "cleanup": {"el": "Καθάρισμα σάρωσης…", "en": "Clean up scan…",
-                "fr": "Nettoyer le scan…", "de": "Scan bereinigen…"},
+                "fr": "Nettoyer le scan…", "de": "Scan bereinigen…",
+                                                              "it": "Pulisci scansione…",
+                                                              "es": "Limpiar escaneo…"},
     "flatten": {"el": "Ισοπέδωση φόρμας…", "en": "Flatten form…",
-                "fr": "Aplatir le formulaire…", "de": "Formular reduzieren…"},
+                "fr": "Aplatir le formulaire…", "de": "Formular reduzieren…",
+                                                            "it": "Appiattisci modulo…",
+                                                            "es": "Aplanar formulario…"},
     "activated": {"el": "🔓 Ενεργοποιημένο ✔", "en": "🔓 Activated ✔",
-                  "fr": "🔓 Activé ✔", "de": "🔓 Aktiviert ✔"},
+                  "fr": "🔓 Activé ✔", "de": "🔓 Aktiviert ✔",
+                                                                 "it": "🔓 Attivato ✔",
+                                                                 "es": "🔓 Activado ✔"},
     "act_title": {"el": "Ενεργοποίηση", "en": "Activation",
-                  "fr": "Activation", "de": "Aktivierung"},
+                  "fr": "Activation", "de": "Aktivierung",
+                                                    "it": "Attivazione",
+                                                    "es": "Activación"},
     "act_done": {
         "el": "Το PDF-Tsopy είναι ήδη ενεργοποιημένο.\nΌλες οι λειτουργίες είναι ξεκλείδωτες. Ευχαριστούμε για την υποστήριξη!",
         "en": "PDF-Tsopy is already activated.\nAll features are unlocked. Thank you for your support!",
         "fr": "PDF-Tsopy est déjà activé.\nToutes les fonctions sont déverrouillées. Merci pour votre soutien !",
         "de": "PDF-Tsopy ist bereits aktiviert.\nAlle Funktionen sind freigeschaltet. Vielen Dank für Ihre Unterstützung!",
+        "it": "PDF-Tsopy è già attivato.\nTutte le funzioni sono sbloccate. Grazie per il tuo sostegno!",
+        "es": "PDF-Tsopy ya está activado.\nTodas las funciones están desbloqueadas. ¡Gracias por tu apoyo!",
     },
     "ocr": {"el": "Ανάλυση OCR (DPI)", "en": "OCR resolution (DPI)",
-            "fr": "Résolution OCR (DPI)", "de": "OCR-Auflösung (DPI)"},
+            "fr": "Résolution OCR (DPI)", "de": "OCR-Auflösung (DPI)",
+                                              "it": "Risoluzione OCR (DPI)",
+                                              "es": "Resolución de OCR (DPI)"},
 }
 
 
@@ -466,7 +483,20 @@ class MainWindow(QWidget):
                 self._title_bar.set_current_index(i)
                 return
         doc = Document()
-        doc.open(path)
+        try:
+            doc.open(path)
+        except Exception as exc:  # κατεστραμμένο / άδειο / όχι πραγματικό PDF
+            from pdf_tsopy.ui.dialogs import show_error
+            try:
+                doc.close()
+            except Exception:
+                pass
+            show_error(
+                self, _msg("Αδυναμία ανοίγματος"),
+                _msg("Το αρχείο «%s» δεν μπορεί να ανοιχτεί.\n"
+                "Μάλλον είναι κενό, κατεστραμμένο ή δεν είναι έγκυρο PDF.\n\n"
+                "(%s)") % (Path(path).name, exc))
+            return
         fitz_doc = getattr(doc, "fitz_doc", None)
         if fitz_doc is not None and getattr(fitz_doc, "needs_pass", False):
             from pdf_tsopy.ui.dialogs_password import ask_open_password
@@ -482,7 +512,7 @@ class MainWindow(QWidget):
                         break
                 except Exception:
                     ok = False
-                show_error(self, "Κλειδωμενο PDF", "Λαθος κωδικος. Δοκιμασε ξανα.")
+                show_error(self, _msg("Κλειδωμένο PDF"), _msg("Λάθος κωδικός. Δοκίμασε ξανά."))
             if not ok:
                 try:
                     doc.close()
@@ -504,12 +534,12 @@ class MainWindow(QWidget):
             return True
         box = QMessageBox(self)
         box.setIcon(QMessageBox.Icon.Question)
-        box.setWindowTitle(self.tr("Μη αποθηκευμένες αλλαγές"))
-        box.setText(self.tr("Το έγγραφο «{0}» έχει αλλαγές που δεν αποθηκεύτηκαν.\n"
+        box.setWindowTitle(_msg("Μη αποθηκευμένες αλλαγές"))
+        box.setText(_msg("Το έγγραφο «{0}» έχει αλλαγές που δεν αποθηκεύτηκαν.\n"
                             "Θέλεις να το αποθηκεύσεις;").format(doc.path.name))
-        b_save = box.addButton(self.tr("Αποθήκευση"), QMessageBox.ButtonRole.AcceptRole)
-        b_no = box.addButton(self.tr("Χωρίς αποθήκευση"), QMessageBox.ButtonRole.DestructiveRole)
-        box.addButton(self.tr("Ακύρωση"), QMessageBox.ButtonRole.RejectRole)
+        b_save = box.addButton(_msg("Αποθήκευση"), QMessageBox.ButtonRole.AcceptRole)
+        b_no = box.addButton(_msg("Χωρίς αποθήκευση"), QMessageBox.ButtonRole.DestructiveRole)
+        box.addButton(_msg("Ακύρωση"), QMessageBox.ButtonRole.RejectRole)
         box.setDefaultButton(b_save)
         box.exec()
         clicked = box.clickedButton()
@@ -517,7 +547,7 @@ class MainWindow(QWidget):
             try:
                 doc.save()
             except Exception as e:
-                QMessageBox.critical(self, self.tr("Σφάλμα"), str(e))
+                QMessageBox.critical(self, _msg("Σφάλμα"), str(e))
                 return False
             return True
         return clicked is b_no
@@ -716,6 +746,19 @@ class MainWindow(QWidget):
         from pdf_tsopy.ui.ai_panel import tx as _aitx
         add(aide, _aitx("menu"), self._open_ai_settings)
         from pdf_tsopy import settings
+        net_menu = aide.addMenu(self.tr("Connexions Internet"))
+        act_block = QAction(self.tr("Bloquer toutes les connexions Internet"), mb)
+        act_block.setCheckable(True)
+        act_block.setChecked(settings.network_blocked())
+        act_block.toggled.connect(self._on_block_network_toggled)
+        net_menu.addAction(act_block)
+        self._act_startup_check = QAction(
+            self.tr("Vérifier les mises à jour au démarrage (api.github.com)"), mb)
+        self._act_startup_check.setCheckable(True)
+        self._act_startup_check.setChecked(settings.startup_update_check())
+        self._act_startup_check.setEnabled(not settings.network_blocked())
+        self._act_startup_check.toggled.connect(settings.set_startup_update_check)
+        net_menu.addAction(self._act_startup_check)
         ocr_menu = aide.addMenu(_mt("ocr"))
         group = QActionGroup(mb)
         group.setExclusive(True)
@@ -735,9 +778,13 @@ class MainWindow(QWidget):
         except Exception:
             lang = "el"
         act_texts = {"el": "Ενεργοποίηση…", "en": "Activation…",
-                     "fr": "Activation…", "de": "Aktivierung…"}
+                     "fr": "Activation…", "de": "Aktivierung…",
+                                                          "it": "Attivazione…",
+                                                          "es": "Activación…"}
         about_texts = {"el": "Σχετικά με το PDF-Tsopy…", "en": "About PDF-Tsopy…",
-                       "fr": "À propos de PDF-Tsopy…", "de": "Über PDF-Tsopy…"}
+                       "fr": "À propos de PDF-Tsopy…", "de": "Über PDF-Tsopy…",
+                                                                      "it": "Informazioni su PDF-Tsopy…",
+                                                                      "es": "Acerca de PDF-Tsopy…"}
         add(aide, act_texts.get(lang) or act_texts["el"], self._show_activation)
         aide.addSeparator()
         add(aide, about_texts.get(lang) or about_texts["el"], self._show_about)
@@ -753,7 +800,7 @@ class MainWindow(QWidget):
             lang = (i18n.get_language() or "el")[:2]
         except Exception:
             lang = "el"
-        idx = {"el": 0, "en": 1, "de": 2, "fr": 3}.get(lang, 0)
+        idx = {"el": 0, "en": 1, "de": 2, "fr": 3, "it": 4, "es": 5}.get(lang, 0)
         sub = menu.addMenu(theme.TITLE.get(lang, theme.TITLE["el"]))
         group = QActionGroup(sub)
         group.setExclusive(True)
@@ -781,7 +828,7 @@ class MainWindow(QWidget):
     def _switch_language(self, lang=None):
         from PyQt6.QtWidgets import QApplication
         from pdf_tsopy.i18n import set_language, get_language
-        langs = ["el", "en", "de", "fr"]
+        langs = ["el", "en", "de", "fr", "it", "es"]
         if isinstance(lang, str) and lang[:2] in langs:
             nxt = lang[:2]
         elif lang is None or isinstance(lang, bool):
@@ -1009,11 +1056,11 @@ class MainWindow(QWidget):
         try:
             from pdf_tsopy.operations.merge_everything import merge_everything
             merge_everything([Path(p) for p in paths], Path(output))
-            QMessageBox.information(self, self.tr("Συγχώνευση"),
+            QMessageBox.information(self, _msg("Συγχώνευση"),
                                     self.tr("Το PDF δημιουργήθηκε:\n{0}").format(output))
             self._open_document(output)
         except Exception as e:
-            QMessageBox.critical(self, self.tr("Σφάλμα"), str(e))
+            QMessageBox.critical(self, _msg("Σφάλμα"), str(e))
 
     def _merge_pdfs_only(self):
         paths, _ = QFileDialog.getOpenFileNames(
@@ -1029,11 +1076,11 @@ class MainWindow(QWidget):
             merged = merge_with_bookmarks([(Path(p).stem, p) for p in paths])
             merged.save(output)
             merged.close()
-            QMessageBox.information(self, self.tr("Συγχώνευση"),
+            QMessageBox.information(self, _msg("Συγχώνευση"),
                                     self.tr("Το PDF δημιουργήθηκε:\n{0}").format(output))
             self._open_document(output)
         except Exception as e:
-            QMessageBox.critical(self, self.tr("Σφάλμα"), str(e))
+            QMessageBox.critical(self, _msg("Σφάλμα"), str(e))
 
     def _choose_scanner(self):
         if sys.platform != "win32":
@@ -1043,6 +1090,8 @@ class MainWindow(QWidget):
                 "en": "Scanning from a scanner is currently supported on Windows only.\nYou can open images or PDFs you have already scanned.",
                 "de": "Das Scannen über einen Scanner wird derzeit nur unter Windows unterstützt.\nSie können bereits gescannte Bilder oder PDFs öffnen.",
                 "fr": "La numérisation depuis un scanner n'est actuellement prise en charge que sous Windows.\nVous pouvez ouvrir des images ou des PDF déjà numérisés.",
+                "it": "La scansione da scanner è al momento supportata solo su Windows.\nPuoi aprire immagini o PDF già scansionati.",
+                "es": "Por ahora, escanear desde un escáner solo es posible en Windows.\nPuedes abrir imágenes o PDF que ya hayas escaneado.",
             }
             try:
                 lang = get_language()
@@ -1084,7 +1133,7 @@ class MainWindow(QWidget):
             if dlg.exec() == dlg.DialogCode.Accepted and dlg.result_path:
                 self._open_document(str(dlg.result_path))
         except Exception:
-            self._show_exception("Δημιουργία φόρμας")
+            self._show_exception(_msg("Δημιουργία φόρμας"))
 
     def _send_for_signature(self):
         doc = self._current_doc
@@ -1097,7 +1146,7 @@ class MainWindow(QWidget):
             data = doc.fitz_doc.tobytes()
             SendForSignatureDialog(self, data, doc.path).exec()
         except Exception:
-            self._show_exception("Αποστολή για υπογραφή")
+            self._show_exception(_msg("Αποστολή για υπογραφή"))
 
     def _run_scan_tool(self, cls_name, title):
         doc = self._current_doc
@@ -1116,10 +1165,10 @@ class MainWindow(QWidget):
             self._show_exception(title)
 
     def _open_scan_cleanup(self):
-        self._run_scan_tool("ScanCleanupDialog", "Καθάρισμα σάρωσης")
+        self._run_scan_tool("ScanCleanupDialog", _msg("Καθάρισμα σάρωσης"))
 
     def _open_flatten(self):
-        self._run_scan_tool("FlattenDialog", "Ισοπέδωση φόρμας")
+        self._run_scan_tool("FlattenDialog", _msg("Ισοπέδωση φόρμας"))
 
     def _show_exception(self, title):
         """Εμφανίζει το τελευταίο σφάλμα και το γράφει σε αρχείο καταγραφής."""
@@ -1127,7 +1176,7 @@ class MainWindow(QWidget):
         try:
             log = Path(tempfile.gettempdir()) / "PDF-Tsopy-error.log"
             log.write_text(tb, encoding="utf-8")
-            tb += f"\n(Το σφάλμα αποθηκεύτηκε στο: {log})"
+            tb += _msg("\n(Το σφάλμα αποθηκεύτηκε στο: {0})").format(log)
         except Exception:
             pass
         QMessageBox.critical(self, title, tb[-1800:])

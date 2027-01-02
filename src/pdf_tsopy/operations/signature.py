@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import List, Tuple
 
 import fitz  # PyMuPDF
+from pdf_tsopy.messages import msg as _msg
 
 
 def signatures_dir() -> Path:
@@ -95,12 +96,12 @@ def add_signature_to_pdf(pdf_path: str | Path, out_path: str | Path,
     out_path = Path(out_path)
     signature_png = Path(signature_png)
     if not signature_png.exists():
-        raise FileNotFoundError(f"Δεν βρέθηκε υπογραφή: {signature_png}")
+        raise FileNotFoundError(_msg("Δεν βρέθηκε υπογραφή: {0}").format(signature_png))
 
     doc = fitz.open(pdf_path)
     try:
         if not (0 <= page_index < len(doc)):
-            raise ValueError(f"Λάθος σελίδα: {page_index + 1} (το PDF έχει {len(doc)} σελίδες)")
+            raise ValueError(_msg("Λάθος σελίδα: {0} (το PDF έχει {1} σελίδες)").format(page_index + 1, len(doc)))
         page = doc[page_index]
         if rect is None:
             # Κάτω δεξιά, με περιθώριο 36pt, μέγεθος 180x66pt

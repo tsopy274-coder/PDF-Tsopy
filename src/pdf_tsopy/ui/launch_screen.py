@@ -22,7 +22,7 @@ def _language() -> str:
         lang = str(QSettings("PDF-Tsopy", "PDF-Tsopy").value("language", "el"))
     except Exception:
         return "el"
-    return lang if lang in ("el", "en", "de", "fr") else "el"
+    return lang if lang in ("el", "en", "de", "fr", "it", "es") else "el"
 
 
 def _image_name() -> str:

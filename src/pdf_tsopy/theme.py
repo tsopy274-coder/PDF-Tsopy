@@ -15,21 +15,23 @@ from PyQt6.QtCore import QSettings
 
 DEFAULT = "purple"
 
-# Ονόματα για το μενού (el, en, de, fr)
+# Ονόματα για το μενού (el, en, de, fr, it, es)
 NAMES = {
-    "classic":  ("Κλασικό (σκούρο μπλε)", "Classic (dark blue)", "Klassisch (dunkelblau)", "Classique (bleu foncé)"),
-    "midnight": ("Μεσάνυχτα (μπλε + γαλάζιο)", "Midnight (blue + cyan)", "Mitternacht (blau + cyan)", "Minuit (bleu + cyan)"),
-    "graphite": ("Γραφίτης (γκρι + πορτοκαλί)", "Graphite (grey + orange)", "Graphit (grau + orange)", "Graphite (gris + orange)"),
-    "purple":   ("Μωβ νύχτα (μωβ + τιρκουάζ)", "Purple night (purple + teal)", "Lila Nacht (lila + türkis)", "Nuit violette (violet + turquoise)"),
-    "forest":   ("Δάσος (πράσινο + λαχανί)", "Forest (green + lime)", "Wald (grün + limette)", "Forêt (vert + citron vert)"),
-    "wine":     ("Κρασί (μπορντό + ροζ)", "Wine (burgundy + rose)", "Wein (bordeaux + rosé)", "Vin (bordeaux + rose)"),
+    "classic":  ("Κλασικό (σκούρο μπλε)", "Classic (dark blue)", "Klassisch (dunkelblau)", "Classique (bleu foncé)", "Classico (blu scuro)", "Clásico (azul oscuro)"),
+    "midnight": ("Μεσάνυχτα (μπλε + γαλάζιο)", "Midnight (blue + cyan)", "Mitternacht (blau + cyan)", "Minuit (bleu + cyan)", "Mezzanotte (blu + ciano)", "Medianoche (azul + cian)"),
+    "graphite": ("Γραφίτης (γκρι + πορτοκαλί)", "Graphite (grey + orange)", "Graphit (grau + orange)", "Graphite (gris + orange)", "Grafite (grigio + arancione)", "Grafito (gris + naranja)"),
+    "purple":   ("Μωβ νύχτα (μωβ + τιρκουάζ)", "Purple night (purple + teal)", "Lila Nacht (lila + türkis)", "Nuit violette (violet + turquoise)", "Notte viola (viola + turchese)", "Noche violeta (violeta + turquesa)"),
+    "forest":   ("Δάσος (πράσινο + λαχανί)", "Forest (green + lime)", "Wald (grün + limette)", "Forêt (vert + citron vert)", "Foresta (verde + lime)", "Bosque (verde + lima)"),
+    "wine":     ("Κρασί (μπορντό + ροζ)", "Wine (burgundy + rose)", "Wein (bordeaux + rosé)", "Vin (bordeaux + rose)", "Vino (bordeaux + rosa)", "Vino (burdeos + rosa)"),
 }
-TITLE = {"el": "Θέμα χρωμάτων", "en": "Colour theme", "de": "Farbschema", "fr": "Thème de couleurs"}
+TITLE = {"el": "Θέμα χρωμάτων", "en": "Colour theme", "de": "Farbschema", "fr": "Thème de couleurs", "it": "Tema dei colori", "es": "Tema de colores"}
 RESTART = {
     "el": "Το θέμα θα εφαρμοστεί στην επόμενη εκκίνηση.",
     "en": "The theme will be applied the next time you start the program.",
     "de": "Das Farbschema wird beim nächsten Start angewendet.",
     "fr": "Le thème sera appliqué au prochain démarrage.",
+    "it": "Il tema verrà applicato al prossimo avvio del programma.",
+    "es": "El tema se aplicará la próxima vez que inicies el programa.",
 }
 
 

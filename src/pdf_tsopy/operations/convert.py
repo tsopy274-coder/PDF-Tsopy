@@ -20,6 +20,7 @@ from collections import Counter
 from io import BytesIO
 from pathlib import Path
 from typing import TYPE_CHECKING
+from pdf_tsopy.messages import msg as _msg
 
 if TYPE_CHECKING:  # pragma: no cover
     import pymupdf
@@ -435,8 +436,7 @@ def to_excel(doc: "pymupdf.Document", output_path: Path,
                 else:
                     filled += write_sheet(ws, copy[i], pdf.pages[i])
     if not filled:
-        raise NoTextError("Οι σελίδες είναι εικόνες, χωρίς κείμενο. Χρησιμοποιήστε το «OCR → Excel».\n"
-                          "The pages are images, without text. Use “OCR → Excel”.")
+        raise NoTextError(_msg("Οι σελίδες είναι εικόνες, χωρίς κείμενο. Χρησιμοποιήστε το «OCR → Excel»."))
     wb.remove(default)
     output_path = Path(output_path)
     _ensure_parent(output_path)

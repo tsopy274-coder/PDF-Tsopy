@@ -25,6 +25,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pymupdf
+from pdf_tsopy.messages import msg as _msg
 
 # --- Δικαιώματα PyMuPDF (bitmask) ---
 # Τα ονόματα είναι όπως τα δίνει το PyMuPDF / PDF spec.
@@ -138,7 +139,7 @@ def build_permissions(
 
 def _validate_passwords(user_pw: str, owner_pw: str) -> None:
     if user_pw is not None and len(user_pw) < 1:
-        raise ValueError("Ο κωδικός ανοίγματος δεν μπορεί να είναι κενός.")
+        raise ValueError(_msg("Ο κωδικός ανοίγματος δεν μπορεί να είναι κενός."))
     # Αν δοθεί μόνο owner_pw, το PyMuPDF τον χρησιμοποιεί και για άνοιγμα
     # σε μερικές εκδόσεις — γι' αυτό απαιτούμε ρητά user_pw αν θέλουμε κλείδωμα.
     if owner_pw and user_pw and owner_pw == user_pw:
@@ -165,7 +166,7 @@ def encrypt_pdf(
     src = Path(src)
     dst = Path(dst)
     if not user_pw:
-        raise ValueError("Χρειάζεται κωδικός ανοίγματος για να κλειδώσει το PDF.")
+        raise ValueError(_msg("Χρειάζεται κωδικός ανοίγματος για να κλειδώσει το PDF."))
     _validate_passwords(user_pw, owner_pw or "")
 
     doc = pymupdf.open(str(src))
@@ -174,7 +175,7 @@ def encrypt_pdf(
         # το save θα αποτύχει — το πιάνουμε με καθαρό μήνυμα.
         if getattr(doc, "needs_pass", False):
             raise ValueError(
-                "Το αρχείο είναι ήδη κλειδωμένο. Άνοιξέ το πρώτα με τον κωδικό του."
+                _msg("Το αρχείο είναι ήδη κλειδωμένο. Άνοιξέ το πρώτα με τον κωδικό του.")
             )
         doc.save(
             str(dst),
@@ -206,7 +207,7 @@ def decrypt_pdf(
     try:
         if getattr(doc, "needs_pass", False):
             if not doc.authenticate(password):
-                raise ValueError("Λάθος κωδικός. Το PDF δεν ξεκλειδώθηκε.")
+                raise ValueError(_msg("Λάθος κωδικός. Το PDF δεν ξεκλειδώθηκε."))
         # Αποθήκευση χωρίς encryption = αφαίρεση προστασίας
         doc.save(str(dst), garbage=4, deflate=True)
     finally:
@@ -229,9 +230,9 @@ def change_passwords(
     try:
         if getattr(doc, "needs_pass", False):
             if not doc.authenticate(old_password):
-                raise ValueError("Λάθος παλιός κωδικός.")
+                raise ValueError(_msg("Λάθος παλιός κωδικός."))
         if not new_user_pw:
-            raise ValueError("Ο νέος κωδικός ανοίγματος δεν μπορεί να είναι κενός.")
+            raise ValueError(_msg("Ο νέος κωδικός ανοίγματος δεν μπορεί να είναι κενός."))
         doc.save(
             str(dst),
             encryption=pymupdf.PDF_ENCRYPT_AES_256,

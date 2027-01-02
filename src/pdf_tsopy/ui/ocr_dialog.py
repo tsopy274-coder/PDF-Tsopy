@@ -76,30 +76,58 @@ FR = {
     "no_doc": "Aucun document donne.",
 }
 
-TABLES = {"el": EL, "en": EN, "de": DE, "fr": FR}
+IT = {
+    "title": "OCR — Ricercabile",
+    "lang_label": "Lingua OCR:",
+    "pages_label": "Pagine:",
+    "all_pages": "Tutte le pagine",
+    "range": "Da – A:",
+    "run": "Esegui OCR",
+    "cancel": "Annulla",
+    "done": "OCR completato.",
+    "no_engine": "Nessun motore OCR trovato (ocrmypdf / pytesseract). Installa ocrmypdf o tesseract.",
+    "no_doc": "Nessun documento indicato.",
+}
+
+ES = {
+    "title": "OCR — Con búsqueda",
+    "lang_label": "Idioma del OCR:",
+    "pages_label": "Páginas:",
+    "all_pages": "Todas las páginas",
+    "range": "Desde – Hasta:",
+    "run": "Ejecutar OCR",
+    "cancel": "Cancelar",
+    "done": "OCR terminado.",
+    "no_engine": "No se ha encontrado ningún motor OCR (ocrmypdf / pytesseract). Instala ocrmypdf o tesseract.",
+    "no_doc": "No se ha indicado ningún documento.",
+}
+
+TABLES = {"el": EL, "en": EN, "de": DE, "fr": FR, "it": IT, "es": ES}
 # OCR language codes for tesseract / ocrmypdf
 OCR_LANGS = [
     ("ell", "el", "Greek"),
     ("eng", "en", "English"),
     ("fra", "fr", "Francais"),
     ("deu", "de", "Deutsch"),
+    ("ita", "it", "Italiano"),
+    ("spa", "es", "Español"),
     ("ell+eng", "el", "Greek + English"),
     ("eng+ell", "en", "English + Greek"),
 ]
 
 def _detect_lang(lang):
-    if lang in ("el", "en", "de", "fr"):
+    if lang in ("el", "en", "de", "fr", "it", "es"):
         return lang
     if _i18n_get_language is not None:
         try:
             v = _i18n_get_language()
-            if isinstance(v, str) and v[:2] in ("el", "en", "de", "fr"):
+            if isinstance(v, str) and v[:2] in ("el", "en", "de", "fr", "it", "es"):
                 return v[:2]
         except Exception:
             pass
     try:
         v = QSettings("PDF-Tsopy", "PDF-Tsopy").value("language", "el")
-        if isinstance(v, str) and v[:2] in ("el", "en", "de", "fr"):
+        if isinstance(v, str) and v[:2] in ("el", "en", "de", "fr", "it", "es"):
             return v[:2]
     except Exception:
         pass
@@ -135,7 +163,7 @@ class OCRDialog(QDialog):
         self._table = TABLES.get(self.lang, EL)
         # Public attributes tab_modifier (or any caller) may read:
         self.selected_lang = self.lang
-        self.ocr_lang = "ell" if self.lang == "el" else {"en": "eng", "de": "deu", "fr": "fra"}.get(self.lang, "ell")
+        self.ocr_lang = "ell" if self.lang == "el" else {"en": "eng", "de": "deu", "fr": "fra", "it": "ita", "es": "spa"}.get(self.lang, "ell")
         self.all_pages = True
         self.page_from = 1
         self.page_to = max(1, self.page_count) if self.page_count else 1
@@ -157,7 +185,7 @@ class OCRDialog(QDialog):
         for code, ui_lang, label in OCR_LANGS:
             self.combo_lang.addItem(f"{label} ({code})", code)
         # Preselect from UI lang
-        want = {"el": "ell", "en": "eng", "de": "deu", "fr": "fra"}.get(self.lang, "ell")
+        want = {"el": "ell", "en": "eng", "de": "deu", "fr": "fra", "it": "ita", "es": "spa"}.get(self.lang, "ell")
         for i in range(self.combo_lang.count()):
             if self.combo_lang.itemData(i) == want:
                 self.combo_lang.setCurrentIndex(i)

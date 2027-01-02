@@ -9,21 +9,27 @@ from pdf_tsopy.i18n import tr_fb
 from pdf_tsopy.operations.protect_perms import ALL, unrestricted
 
 _FB = {
-    "Protection par mot de passe": {"el": "Προστασία με κωδικό", "en": "Password protection", "de": "Passwortschutz"},
+    "Protection par mot de passe": {"el": "Προστασία με κωδικό", "en": "Password protection", "de": "Passwortschutz", "it": "Protezione con password", "es": "Protección con contraseña"},
     "Mot de passe d'ouverture (facultatif)": {"el": "Κωδικός ανοίγματος (προαιρετικός)",
-        "en": "Open password (optional)", "de": "Öffnungspasswort (optional)"},
-    "Confirmer": {"el": "Επιβεβαίωση", "en": "Confirm", "de": "Bestätigen"},
+        "en": "Open password (optional)", "de": "Öffnungspasswort (optional)",
+        "it": "Password di apertura (facoltativa)",
+        "es": "Contraseña de apertura (opcional)"},
+    "Confirmer": {"el": "Επιβεβαίωση", "en": "Confirm", "de": "Bestätigen", "it": "Conferma", "es": "Confirmar"},
     "Mot de passe propriétaire (pour les restrictions)": {"el": "Κωδικός ιδιοκτήτη (για τους περιορισμούς)",
-        "en": "Owner password (for restrictions)", "de": "Besitzerpasswort (für Einschränkungen)"},
-    "Afficher les mots de passe": {"el": "Εμφάνιση κωδικών", "en": "Show passwords", "de": "Passwörter anzeigen"},
-    "Actions autorisées": {"el": "Τι επιτρέπεται", "en": "Allowed actions", "de": "Erlaubte Aktionen"},
-    "print": {"el": "Εκτύπωση", "en": "Printing", "de": "Drucken"},
-    "print_hq": {"el": "Εκτύπωση υψηλής ποιότητας", "en": "High-quality printing", "de": "Hochwertiges Drucken"},
-    "copy": {"el": "Αντιγραφή κειμένου και εικόνων", "en": "Copying text and images", "de": "Text und Bilder kopieren"},
-    "modify": {"el": "Επεξεργασία περιεχομένου", "en": "Editing content", "de": "Inhalt bearbeiten"},
-    "annotate": {"el": "Σχόλια και συμπλήρωση φορμών", "en": "Comments and form filling", "de": "Kommentare und Formulare ausfüllen"},
+        "en": "Owner password (for restrictions)", "de": "Besitzerpasswort (für Einschränkungen)",
+        "it": "Password proprietario (per le restrizioni)",
+        "es": "Contraseña de propietario (para restricciones)"},
+    "Afficher les mots de passe": {"el": "Εμφάνιση κωδικών", "en": "Show passwords", "de": "Passwörter anzeigen", "it": "Mostra password", "es": "Mostrar contraseñas"},
+    "Actions autorisées": {"el": "Τι επιτρέπεται", "en": "Allowed actions", "de": "Erlaubte Aktionen", "it": "Azioni consentite", "es": "Acciones permitidas"},
+    "print": {"el": "Εκτύπωση", "en": "Printing", "de": "Drucken", "it": "Stampa", "es": "Impresión"},
+    "print_hq": {"el": "Εκτύπωση υψηλής ποιότητας", "en": "High-quality printing", "de": "Hochwertiges Drucken", "it": "Stampa ad alta qualità", "es": "Impresión de alta calidad"},
+    "copy": {"el": "Αντιγραφή κειμένου και εικόνων", "en": "Copying text and images", "de": "Text und Bilder kopieren", "it": "Copia di testo e immagini", "es": "Copiar texto e imágenes"},
+    "modify": {"el": "Επεξεργασία περιεχομένου", "en": "Editing content", "de": "Inhalt bearbeiten", "it": "Modifica del contenuto", "es": "Editar el contenido"},
+    "annotate": {"el": "Σχόλια και συμπλήρωση φορμών", "en": "Comments and form filling", "de": "Kommentare und Formulare ausfüllen", "it": "Commenti e compilazione moduli", "es": "Comentarios y relleno de formularios"},
     "assemble": {"el": "Οργάνωση σελίδων (εισαγωγή, διαγραφή, περιστροφή)",
-                 "en": "Page organisation (insert, delete, rotate)", "de": "Seitenverwaltung (einfügen, löschen, drehen)"},
+                 "en": "Page organisation (insert, delete, rotate)", "de": "Seitenverwaltung (einfügen, löschen, drehen)",
+                 "it": "Organizzazione pagine (inserire, eliminare, ruotare)",
+                 "es": "Organización de páginas (insertar, eliminar, girar)"},
     "Note : les restrictions fonctionnent avec les lecteurs PDF courants, mais certains programmes peuvent les ignorer. "
     "Pour une vraie confidentialité, utilisez un mot de passe d'ouverture.": {
         "el": "Σημείωση: οι περιορισμοί τηρούνται από τα συνηθισμένα προγράμματα PDF, αλλά κάποια προγράμματα μπορεί να τους αγνοήσουν. "
@@ -31,20 +37,30 @@ _FB = {
         "en": "Note: restrictions are honoured by common PDF readers, but some programs may ignore them. "
               "For real confidentiality, use an open password.",
         "de": "Hinweis: Einschränkungen werden von gängigen PDF-Programmen beachtet, manche Programme ignorieren sie jedoch. "
-              "Für echte Vertraulichkeit verwenden Sie ein Öffnungspasswort."},
+              "Für echte Vertraulichkeit verwenden Sie ein Öffnungspasswort.",
+        "it": "Nota: le restrizioni sono rispettate dai lettori PDF più comuni, ma alcuni programmi possono ignorarle. Per una vera riservatezza, usa una password di apertura.",
+        "es": "Nota: los lectores de PDF habituales respetan las restricciones, pero algunos programas pueden ignorarlas. Para una confidencialidad real, usa una contraseña de apertura."},
     "Les deux mots de passe sont vides.": {"el": "Δεν έβαλες κανέναν κωδικό.", "en": "No password entered.",
-        "de": "Kein Passwort eingegeben."},
+        "de": "Kein Passwort eingegeben.",
+                                                                                                     "it": "Nessuna password inserita.",
+                                                                                                     "es": "No se ha escrito ninguna contraseña."},
     "La confirmation du mot de passe d'ouverture ne correspond pas.": {
         "el": "Η επιβεβαίωση του κωδικού ανοίγματος δεν ταιριάζει.", "en": "The open password confirmation does not match.",
-        "de": "Die Bestätigung des Öffnungspassworts stimmt nicht überein."},
+        "de": "Die Bestätigung des Öffnungspassworts stimmt nicht überein.",
+                                                                                                                 "it": "La conferma della password di apertura non coincide.",
+                                                                                                                 "es": "La confirmación de la contraseña de apertura no coincide."},
     "La confirmation du mot de passe propriétaire ne correspond pas.": {
         "el": "Η επιβεβαίωση του κωδικού ιδιοκτήτη δεν ταιριάζει.", "en": "The owner password confirmation does not match.",
-        "de": "Die Bestätigung des Besitzerpassworts stimmt nicht überein."},
+        "de": "Die Bestätigung des Besitzerpassworts stimmt nicht überein.",
+                                                                                                               "it": "La conferma della password proprietario non coincide.",
+                                                                                                               "es": "La confirmación de la contraseña de propietario no coincide."},
     "Pour restreindre des actions, il faut un mot de passe propriétaire, différent du mot de passe d'ouverture.": {
         "el": "Για να περιορίσεις ενέργειες χρειάζεται κωδικός ιδιοκτήτη, διαφορετικός από τον κωδικό ανοίγματος.",
         "en": "To restrict actions you need an owner password that differs from the open password.",
-        "de": "Zum Einschränken von Aktionen ist ein Besitzerpasswort nötig, das sich vom Öffnungspasswort unterscheidet."},
-    "Erreur": {"el": "Σφάλμα", "en": "Error", "de": "Fehler"},
+        "de": "Zum Einschränken von Aktionen ist ein Besitzerpasswort nötig, das sich vom Öffnungspasswort unterscheidet.",
+        "it": "Per limitare le azioni serve una password proprietario diversa da quella di apertura.",
+        "es": "Para restringir acciones necesitas una contraseña de propietario distinta de la de apertura."},
+    "Erreur": {"el": "Σφάλμα", "en": "Error", "de": "Fehler", "it": "Errore", "es": "Error"},
 }
 
 

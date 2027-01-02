@@ -40,7 +40,7 @@ def _get_lang():
                 v = getattr(_i18n, fn)
                 try: v = v() if callable(v) else v
                 except Exception: continue
-                if isinstance(v, str) and v[:2].lower() in ("el","fr","en","de"):
+                if isinstance(v, str) and v[:2].lower() in ("el","fr","en","de","it","es"):
                     return v[:2].lower()
     except Exception:
         pass
@@ -49,41 +49,41 @@ def _get_lang():
         s = QSettings("PDF-Tsopy", "PDF-Tsopy")
         for k in ("language","lang","locale","Language","Lang"):
             v = s.value(k, "")
-            if isinstance(v, str) and v[:2].lower() in ("el","fr","en","de","gr"):
+            if isinstance(v, str) and v[:2].lower() in ("el","fr","en","de","it","es","gr"):
                 return "el" if v[:2].lower()=="gr" else v[:2].lower()
     except Exception:
         pass
     return "el"
 
 TR = {
-    "title": {"el":"Redaction — Μαύρισμα Ευαίσθητων Στοιχείων","fr":"Caviardage — Masquer les données sensibles","en":"Redaction — Hide Sensitive Data","de":"Schwärzung — Sensible Daten ausblenden"},
-    "tab_search": {"el":"Αναζήτηση & Μαύρισμα","fr":"Recherche & Caviardage","en":"Search & Redact","de":"Suchen & Schwärzen"},
-    "tab_manual": {"el":"Χειροκίνητο","fr":"Manuel","en":"Manual","de":"Manuell"},
-    "terms_label": {"el":"Όροι προς μαύρισμα — ένας ανά γραμμή (π.χ. ΑΦΜ, τηλέφωνο, όνομα):","fr":"Termes à caviarder — un par ligne :","en":"Terms to redact — one per line:","de":"Zu schwärzende Begriffe — einer pro Zeile:"},
-    "terms_ph": {"el":"π.χ.\n123456789\n2101234567\nΧάρης Τσοπέλας","fr":"p. ex.\n123456789\n01 23 45 67 89\nHaris Tsopelas","en":"e.g.\n123456789\n2101234567\nHaris Tsopelas","de":"z. B.\n123456789\n030 123456\nHaris Tsopelas"},
-    "regex": {"el":"Regex (προχωρημένο)","fr":"Regex (avancé)","en":"Regex (advanced)","de":"Regex (erweitert)"},
-    "case": {"el":"Διάκριση πεζών / κεφαλαίων","fr":"Respecter la casse","en":"Case sensitive","de":"Groß-/Kleinschreibung beachten"},
-    "pages": {"el":"Σελίδες:","fr":"Pages :","en":"Pages:","de":"Seiten:"},
-    "pages_all": {"el":"Όλες","fr":"Toutes","en":"All","de":"Alle"},
-    "pages_one": {"el":"Μόνο αυτή:","fr":"Seulement celle-ci :","en":"Only this:","de":"Nur diese:"},
-    "preview": {"el":"Προεπισκόπηση (μέτρημα)","fr":"Aperçu (compter)","en":"Preview (count)","de":"Vorschau (zählen)"},
-    "apply": {"el":"Εφαρμογή Redaction — ΣΒΗΝΕΙ ΜΟΝΙΜΑ","fr":"Appliquer — SUPPRIME DÉFINITIVEMENT","en":"Apply Redaction — DELETES PERMANENTLY","de":"Anwenden — LÖSCHT DAUERHAFT"},
-    "color": {"el":"Χρώμα:","fr":"Couleur :","en":"Color:","de":"Farbe:"},
-    "color_black": {"el":"Μαύρο (Adobe)","fr":"Noir (Adobe)","en":"Black (Adobe)","de":"Schwarz (Adobe)"},
-    "color_white": {"el":"Λευκό","fr":"Blanc","en":"White","de":"Weiß"},
-    "color_gray": {"el":"Γκρι","fr":"Gris","en":"Gray","de":"Grau"},
-    "color_red": {"el":"Κόκκινο","fr":"Rouge","en":"Red","de":"Rot"},
-    "manual_label": {"el":"Χειροκίνητο: δώσε σελίδα + συντεταγμένες (σε points, 0 = πάνω αριστερά):","fr":"Manuel : donnez la page + coordonnées (en points) :","en":"Manual: enter page + coordinates (in points):","de":"Manuell: Seite + Koordinaten eingeben (in Punkten):"},
-    "add_rect": {"el":"Προσθήκη περιοχής","fr":"Ajouter la zone","en":"Add area","de":"Bereich hinzufügen"},
-    "clear_list": {"el":"Καθαρισμός λίστας","fr":"Effacer la liste","en":"Clear list","de":"Liste leeren"},
-    "apply_manual": {"el":"Εφαρμογή χειροκίνητου Redaction","fr":"Appliquer le caviardage manuel","en":"Apply manual redaction","de":"Manuelles Schwärzen anwenden"},
-    "close": {"el":"Κλείσιμο","fr":"Fermer","en":"Close","de":"Schließen"},
-    "warn": {"el":"Το Redaction ΣΒΗΝΕΙ ΜΟΝΙΜΑ το κείμενο. Δεν γίνεται undo μετά το Save.\nΘέλεις να συνεχίσεις;","fr":"Le caviardage SUPPRIME DÉFINITIVEMENT le texte. Pas d'annulation après Enregistrer.\nContinuer ?","en":"Redaction DELETES the text PERMANENTLY. No undo after Save.\nContinue?","de":"Schwärzung LÖSCHT den Text DAUERHAFT. Kein Undo nach Speichern.\nWeiter?"},
-    "done": {"el":"Έγινε Redaction σε {n} σημεία.","fr":"Caviardage appliqué à {n} endroits.","en":"Redacted {n} spots.","de":"{n} Stellen geschwärzt."},
-    "no_terms": {"el":"Γράψε τουλάχιστον έναν όρο.","fr":"Écrivez au moins un terme.","en":"Write at least one term.","de":"Geben Sie mindestens einen Begriff ein."},
-    "no_found": {"el":"Δεν βρέθηκε τίποτα.","fr":"Rien trouvé.","en":"Nothing found.","de":"Nichts gefunden."},
-    "found": {"el":"Βρέθηκαν {n} σημεία. Πάτα «Εφαρμογή» για να τα σβήσεις.","fr":"{n} endroits trouvés. Cliquez sur « Appliquer » pour les supprimer.","en":"Found {n} spots. Click Apply to delete them.","de":"{n} Stellen gefunden. Klicken Sie auf Anwenden, um sie zu löschen."},
-    "save_first": {"el":"Κάνε Save το PDF μετά για να μείνει μόνιμο.","fr":"Enregistrez le PDF ensuite pour que ce soit permanent.","en":"Save the PDF afterwards to make it permanent.","de":"Speichern Sie das PDF danach, um es dauerhaft zu machen."},
+    "title": {"el":"Redaction — Μαύρισμα Ευαίσθητων Στοιχείων","fr":"Caviardage — Masquer les données sensibles","en":"Redaction — Hide Sensitive Data","de":"Schwärzung — Sensible Daten ausblenden", "it": "Oscuramento — Nascondi dati sensibili", "es": "Censura — Ocultar datos sensibles"},
+    "tab_search": {"el":"Αναζήτηση & Μαύρισμα","fr":"Recherche & Caviardage","en":"Search & Redact","de":"Suchen & Schwärzen", "it": "Cerca e oscura", "es": "Buscar y censurar"},
+    "tab_manual": {"el":"Χειροκίνητο","fr":"Manuel","en":"Manual","de":"Manuell", "it": "Manuale", "es": "Manual"},
+    "terms_label": {"el":"Όροι προς μαύρισμα — ένας ανά γραμμή (π.χ. ΑΦΜ, τηλέφωνο, όνομα):","fr":"Termes à caviarder — un par ligne :","en":"Terms to redact — one per line:","de":"Zu schwärzende Begriffe — einer pro Zeile:", "it": "Termini da oscurare — uno per riga:", "es": "Términos que censurar — uno por línea:"},
+    "terms_ph": {"el":"π.χ.\n123456789\n2101234567\nΧάρης Τσοπέλας","fr":"p. ex.\n123456789\n01 23 45 67 89\nHaris Tsopelas","en":"e.g.\n123456789\n2101234567\nHaris Tsopelas","de":"z. B.\n123456789\n030 123456\nHaris Tsopelas", "it": "ad es.\n123456789\n0612345678\nMario Rossi", "es": "p. ej.\n123456789\n912345678\nJuan Pérez"},
+    "regex": {"el":"Regex (προχωρημένο)","fr":"Regex (avancé)","en":"Regex (advanced)","de":"Regex (erweitert)", "it": "Regex (avanzato)", "es": "Regex (avanzado)"},
+    "case": {"el":"Διάκριση πεζών / κεφαλαίων","fr":"Respecter la casse","en":"Case sensitive","de":"Groß-/Kleinschreibung beachten", "it": "Distingui maiuscole/minuscole", "es": "Distinguir mayúsculas y minúsculas"},
+    "pages": {"el":"Σελίδες:","fr":"Pages :","en":"Pages:","de":"Seiten:", "it": "Pagine:", "es": "Páginas:"},
+    "pages_all": {"el":"Όλες","fr":"Toutes","en":"All","de":"Alle", "it": "Tutte", "es": "Todas"},
+    "pages_one": {"el":"Μόνο αυτή:","fr":"Seulement celle-ci :","en":"Only this:","de":"Nur diese:", "it": "Solo questa:", "es": "Solo esta:"},
+    "preview": {"el":"Προεπισκόπηση (μέτρημα)","fr":"Aperçu (compter)","en":"Preview (count)","de":"Vorschau (zählen)", "it": "Conta i risultati", "es": "Contar resultados"},
+    "apply": {"el":"Εφαρμογή Redaction — ΣΒΗΝΕΙ ΜΟΝΙΜΑ","fr":"Appliquer — SUPPRIME DÉFINITIVEMENT","en":"Apply Redaction — DELETES PERMANENTLY","de":"Anwenden — LÖSCHT DAUERHAFT", "it": "Applica — ELIMINA DEFINITIVAMENTE", "es": "Aplicar — ELIMINA DEFINITIVAMENTE"},
+    "color": {"el":"Χρώμα:","fr":"Couleur :","en":"Color:","de":"Farbe:", "it": "Colore:", "es": "Color:"},
+    "color_black": {"el":"Μαύρο (Adobe)","fr":"Noir (Adobe)","en":"Black (Adobe)","de":"Schwarz (Adobe)", "it": "Nero (Adobe)", "es": "Negro (Adobe)"},
+    "color_white": {"el":"Λευκό","fr":"Blanc","en":"White","de":"Weiß", "it": "Bianco", "es": "Blanco"},
+    "color_gray": {"el":"Γκρι","fr":"Gris","en":"Gray","de":"Grau", "it": "Grigio", "es": "Gris"},
+    "color_red": {"el":"Κόκκινο","fr":"Rouge","en":"Red","de":"Rot", "it": "Rosso", "es": "Rojo"},
+    "manual_label": {"el":"Χειροκίνητο: δώσε σελίδα + συντεταγμένες (σε points, 0 = πάνω αριστερά):","fr":"Manuel : donnez la page + coordonnées (en points) :","en":"Manual: enter page + coordinates (in points):","de":"Manuell: Seite + Koordinaten eingeben (in Punkten):", "it": "Manuale: inserisci pagina + coordinate (in punti):", "es": "Manual: escribe página + coordenadas (en puntos):"},
+    "add_rect": {"el":"Προσθήκη περιοχής","fr":"Ajouter la zone","en":"Add area","de":"Bereich hinzufügen", "it": "Aggiungi area", "es": "Añadir área"},
+    "clear_list": {"el":"Καθαρισμός λίστας","fr":"Effacer la liste","en":"Clear list","de":"Liste leeren", "it": "Svuota elenco", "es": "Vaciar lista"},
+    "apply_manual": {"el":"Εφαρμογή χειροκίνητου Redaction","fr":"Appliquer le caviardage manuel","en":"Apply manual redaction","de":"Manuelles Schwärzen anwenden", "it": "Applica oscuramento manuale", "es": "Aplicar censura manual"},
+    "close": {"el":"Κλείσιμο","fr":"Fermer","en":"Close","de":"Schließen", "it": "Chiudi", "es": "Cerrar"},
+    "warn": {"el":"Το Redaction ΣΒΗΝΕΙ ΜΟΝΙΜΑ το κείμενο. Δεν γίνεται undo μετά το Save.\nΘέλεις να συνεχίσεις;","fr":"Le caviardage SUPPRIME DÉFINITIVEMENT le texte. Pas d'annulation après Enregistrer.\nContinuer ?","en":"Redaction DELETES the text PERMANENTLY. No undo after Save.\nContinue?","de":"Schwärzung LÖSCHT den Text DAUERHAFT. Kein Undo nach Speichern.\nWeiter?", "it": "L’oscuramento ELIMINA il testo DEFINITIVAMENTE. Dopo il salvataggio non si può annullare.\nContinuare?", "es": "La censura ELIMINA el texto DEFINITIVAMENTE. No se puede deshacer después de guardar.\n¿Continuar?"},
+    "done": {"el":"Έγινε Redaction σε {n} σημεία.","fr":"Caviardage appliqué à {n} endroits.","en":"Redacted {n} spots.","de":"{n} Stellen geschwärzt.", "it": "Oscurati {n} punti.", "es": "{n} lugares censurados."},
+    "no_terms": {"el":"Γράψε τουλάχιστον έναν όρο.","fr":"Écrivez au moins un terme.","en":"Write at least one term.","de":"Geben Sie mindestens einen Begriff ein.", "it": "Scrivi almeno un termine.", "es": "Escribe al menos un término."},
+    "no_found": {"el":"Δεν βρέθηκε τίποτα.","fr":"Rien trouvé.","en":"Nothing found.","de":"Nichts gefunden.", "it": "Nessun risultato.", "es": "No se ha encontrado nada."},
+    "found": {"el":"Βρέθηκαν {n} σημεία. Πάτα «Εφαρμογή» για να τα σβήσεις.","fr":"{n} endroits trouvés. Cliquez sur « Appliquer » pour les supprimer.","en":"Found {n} spots. Click Apply to delete them.","de":"{n} Stellen gefunden. Klicken Sie auf Anwenden, um sie zu löschen.", "it": "Trovati {n} punti. Fai clic su Applica per eliminarli.", "es": "Se han encontrado {n} lugares. Haz clic en Aplicar para eliminarlos."},
+    "save_first": {"el":"Κάνε Save το PDF μετά για να μείνει μόνιμο.","fr":"Enregistrez le PDF ensuite pour que ce soit permanent.","en":"Save the PDF afterwards to make it permanent.","de":"Speichern Sie das PDF danach, um es dauerhaft zu machen.", "it": "Poi salva il PDF per renderlo definitivo.", "es": "Después guarda el PDF para que sea definitivo."},
 }
 
 FILLS = {"black": (0,0,0), "white": (1,1,1), "gray": (0.5,0.5,0.5), "red": (0.85,0.1,0.1)}

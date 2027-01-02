@@ -80,7 +80,7 @@ def test_language_menu_lists_languages_and_emits_choice(monkeypatch):
         return self.actions()[2]          # Deutsch
     monkeypatch.setattr(QMenu, "exec", fake_exec)
     bar._btn_lang.click()
-    assert len(seen["items"]) == 4 and seen["items"][0].strip().startswith("✓") and "English" in seen["items"][1]
+    assert len(seen["items"]) == 6 and seen["items"][0].strip().startswith("✓") and "English" in seen["items"][1]
     assert chosen == ["de"]
     monkeypatch.setattr(QMenu, "exec", lambda self, *a, **k: self.actions()[0])   # ίδια γλώσσα (el): χωρίς εκπομπή
     bar._btn_lang.click()

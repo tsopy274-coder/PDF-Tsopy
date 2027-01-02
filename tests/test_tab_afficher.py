@@ -53,6 +53,7 @@ def M(monkeypatch):
         m = types.ModuleType(name); m.__dict__.update(attrs); monkeypatch.setitem(sys.modules, name, m); return m
     mod("pdf_tsopy"); mod("pdf_tsopy.ui"); mod("pdf_tsopy.ui.tabs"); mod("pdf_tsopy.operations")
     mod("pdf_tsopy.ui.widgets", RibbonButton=Btn, RibbonGroup=Grp)
+    mod("pdf_tsopy.ui.ai_panel", tx=lambda k: k)
     sp = importlib.util.spec_from_file_location("real_pages", ROOT / "operations/pages.py"); pg = importlib.util.module_from_spec(sp); sp.loader.exec_module(pg)
     mod("pdf_tsopy.operations.pages", rotate_pages=pg.rotate_pages)
     cmpm = mod("pdf_tsopy.operations.compare", compare_documents=lambda a, b, p, c: ["diff"])
@@ -97,7 +98,7 @@ def test_layout_buttons_and_initial_state(M):
     assert not t._btn_rpause.isEnabled() and not t._btn_rstop.isEnabled() and t._btn_read.isEnabled()
     assert t._btn_out.maximumWidth() == 30 and t._btn_in.maximumWidth() == 30
     titles = [g.title for g in t.findChildren(Grp)]
-    assert len(titles) == 5 and all(titles)
+    assert len(titles) == 6 and all(titles)
     assert t._reader.owner is t
 
 

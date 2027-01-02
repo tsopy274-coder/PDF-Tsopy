@@ -30,10 +30,31 @@ _TIPS = {
            "restore": "Restaurer", "close": "Fermer", "tabclose": "Fermer l'onglet"},
     "de": {"undo": "Rückgängig (Strg+Z)", "new": "PDF öffnen", "lang": "Sprache wechseln", "min": "Minimieren", "max": "Maximieren",
            "restore": "Wiederherstellen", "close": "Schließen", "tabclose": "Tab schließen"},
+    "it": {
+        'undo': "Annulla (Ctrl+Z)",
+        'new': "Apri PDF",
+        'lang': "Cambia lingua",
+        'min': "Riduci a icona",
+        'max': "Ingrandisci",
+        'restore': "Ripristina",
+        'close': "Chiudi",
+        'tabclose': "Chiudi scheda",
+    },
+    "es": {
+        'undo': "Deshacer (Ctrl+Z)",
+        'new': "Abrir PDF",
+        'lang': "Cambiar idioma",
+        'min': "Minimizar",
+        'max': "Maximizar",
+        'restore': "Restaurar",
+        'close': "Cerrar",
+        'tabclose': "Cerrar pestaña",
+    },
 }
 
 
-LANGUAGES = (("el", "Ελληνικά"), ("en", "English"), ("de", "Deutsch"), ("fr", "Français"))
+LANGUAGES = (("el", "Ελληνικά"), ("en", "English"), ("de", "Deutsch"), ("fr", "Français"),
+             ("it", "Italiano"), ("es", "Español"))
 _MENU_STYLE = (
     "QMenu { background: #1F2733; color: #F0F0F0; border: 1px solid #3A3A3A; padding: 4px 0; }"
     "QMenu::item { padding: 7px 26px 7px 12px; background: transparent; }"

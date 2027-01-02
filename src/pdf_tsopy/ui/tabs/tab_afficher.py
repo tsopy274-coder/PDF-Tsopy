@@ -32,57 +32,77 @@ _COMBO_STYLE = (
     " QComboBox QAbstractItemView { background:#2D2D2D; color:#F0F0F0; }"
 )
 
-# Translations keyed by the French source text: key -> (el, en, de, fr).
-_TR: dict[str, tuple[str, str, str, str]] = {
-    "Agrandissement": ("Μεγέθυνση", "Zoom", "Zoom", "Agrandissement"),
-    "Rotation": ("Περιστροφή", "Rotation", "Drehung", "Rotation"),
-    "Gauche": ("Αριστερά", "Left", "Links", "Gauche"),
-    "Droite": ("Δεξιά", "Right", "Rechts", "Droite"),
-    "Impression": ("Εκτύπωση", "Print", "Drucken", "Impression"),
-    "Comparaison": ("Σύγκριση", "Comparison", "Vergleich", "Comparaison"),
+# Translations keyed by the French source text: key -> (el, en, de, fr, it, es).
+_TR: dict[str, tuple[str, ...]] = {
+    "Agrandissement": ("Μεγέθυνση", "Zoom", "Zoom", "Agrandissement", "Zoom", "Zoom"),
+    "Rotation": ("Περιστροφή", "Rotation", "Drehung", "Rotation", "Rotazione", "Rotación"),
+    "Gauche": ("Αριστερά", "Left", "Links", "Gauche", "Sinistra", "Izquierda"),
+    "Droite": ("Δεξιά", "Right", "Rechts", "Droite", "Destra", "Derecha"),
+    "Impression": ("Εκτύπωση", "Print", "Drucken", "Impression", "Stampa", "Imprimir"),
+    "Comparaison": ("Σύγκριση", "Comparison", "Vergleich", "Comparaison", "Confronto", "Comparación"),
     "Comparer\nles versions": (
         "Σύγκριση\nεκδόσεων", "Compare\nversions", "Versionen\nvergleichen",
-        "Comparer\nles versions"),
-    "Lecture vocale": ("Ανάγνωση φωνής", "Read aloud", "Vorlesen", "Lecture vocale"),
-    "Lire": ("Ανάγνωση", "Read", "Lesen", "Lire"),
-    "Pause": ("Παύση", "Pause", "Pause", "Pause"),
-    "Arrêter": ("Διακοπή", "Stop", "Stopp", "Arrêter"),
-    "Voix": ("Φωνή", "Voice", "Stimme", "Voix"),
-    "Comparer": ("Σύγκριση", "Compare", "Vergleichen", "Comparer"),
+        "Comparer\nles versions",
+        "Confronta\nversioni",
+        "Comparar\nversiones"),
+    "Lecture vocale": ("Ανάγνωση φωνής", "Read aloud", "Vorlesen", "Lecture vocale", "Lettura vocale", "Lectura en voz alta"),
+    "Lire": ("Ανάγνωση", "Read", "Lesen", "Lire", "Leggi", "Leer"),
+    "Pause": ("Παύση", "Pause", "Pause", "Pause", "Pausa", "Pausa"),
+    "Arrêter": ("Διακοπή", "Stop", "Stopp", "Arrêter", "Ferma", "Detener"),
+    "Voix": ("Φωνή", "Voice", "Stimme", "Voix", "Voce", "Voz"),
+    "Comparer": ("Σύγκριση", "Compare", "Vergleichen", "Comparer", "Confronta", "Comparar"),
     "Ouvrez d'abord un PDF.": (
         "Άνοιξε πρώτα ένα PDF.", "Open a PDF first.",
-        "Öffnen Sie zuerst ein PDF.", "Ouvrez d'abord un PDF."),
+        "Öffnen Sie zuerst ein PDF.", "Ouvrez d'abord un PDF.",
+        "Apri prima un PDF.",
+        "Abre primero un PDF."),
     "Une comparaison est déjà en cours.": (
         "Μια σύγκριση βρίσκεται ήδη σε εξέλιξη.", "A comparison is already in progress.",
-        "Ein Vergleich läuft bereits.", "Une comparaison est déjà en cours."),
+        "Ein Vergleich läuft bereits.", "Une comparaison est déjà en cours.",
+        "Un confronto è già in corso.",
+        "Ya hay una comparación en curso."),
     "Choisir la seconde version (PDF)": (
         "Επιλογή δεύτερης έκδοσης (PDF)", "Select the second version (PDF)",
-        "Zweite Version auswählen (PDF)", "Choisir la seconde version (PDF)"),
+        "Zweite Version auswählen (PDF)", "Choisir la seconde version (PDF)",
+        "Seleziona la seconda versione (PDF)",
+        "Seleccionar la segunda versión (PDF)"),
     "Document protégé": (
         "Προστατευμένο έγγραφο", "Protected document",
-        "Geschütztes Dokument", "Document protégé"),
-    "Erreur": ("Σφάλμα", "Error", "Fehler", "Erreur"),
+        "Geschütztes Dokument", "Document protégé",
+        "Documento protetto",
+        "Documento protegido"),
+    "Erreur": ("Σφάλμα", "Error", "Fehler", "Erreur", "Errore", "Error"),
     "Mot de passe incorrect.": (
         "Λάθος κωδικός.", "Wrong password.", "Falsches Passwort.",
-        "Mot de passe incorrect."),
+        "Mot de passe incorrect.",
+        "Password errata.",
+        "Contraseña incorrecta."),
     "Le second fichier doit être un PDF.": (
         "Το δεύτερο αρχείο πρέπει να είναι PDF.", "The second file must be a PDF.",
-        "Die zweite Datei muss ein PDF sein.", "Le second fichier doit être un PDF."),
+        "Die zweite Datei muss ein PDF sein.", "Le second fichier doit être un PDF.",
+        "Il secondo file deve essere un PDF.",
+        "El segundo archivo debe ser un PDF."),
     "Impossible d'ouvrir le fichier :\n{0}": (
         "Δεν άνοιξε το αρχείο:\n{0}", "Could not open the file:\n{0}",
         "Die Datei konnte nicht geöffnet werden:\n{0}",
-        "Impossible d'ouvrir le fichier :\n{0}"),
+        "Impossible d'ouvrir le fichier :\n{0}",
+        "Impossibile aprire il file:\n{0}",
+        "No se ha podido abrir el archivo:\n{0}"),
     "La comparaison a échoué :\n{0}": (
         "Η σύγκριση δεν ήταν δυνατή:\n{0}", "The comparison failed:\n{0}",
-        "Der Vergleich ist fehlgeschlagen:\n{0}", "La comparaison a échoué :\n{0}"),
+        "Der Vergleich ist fehlgeschlagen:\n{0}", "La comparaison a échoué :\n{0}",
+        "Il confronto non è riuscito:\n{0}",
+        "La comparación ha fallado:\n{0}"),
     "Comparaison des documents…": (
         "Σύγκριση εγγράφων…", "Comparing documents…",
-        "Dokumente werden verglichen …", "Comparaison des documents…"),
-    "Annuler": ("Ακύρωση", "Cancel", "Abbrechen", "Annuler"),
+        "Dokumente werden verglichen …", "Comparaison des documents…",
+        "Confronto dei documenti…",
+        "Comparando documentos…"),
+    "Annuler": ("Ακύρωση", "Cancel", "Abbrechen", "Annuler", "Annulla", "Cancelar"),
     "Annulation en cours…": (
-        "Ακύρωση σε εξέλιξη…", "Cancelling…", "Abbruch läuft …", "Annulation en cours…"),
+        "Ακύρωση σε εξέλιξη…", "Cancelling…", "Abbruch läuft …", "Annulation en cours…", "Annullamento…", "Cancelando…"),
 }
-_LANGS = {"el": 0, "en": 1, "de": 2, "fr": 3}
+_LANGS = {"el": 0, "en": 1, "de": 2, "fr": 3, "it": 4, "es": 5}
 
 
 class TabAfficher(QWidget):
@@ -149,7 +169,7 @@ class TabAfficher(QWidget):
 
         # AI (πειραματικό, προαιρετικό)
         from pdf_tsopy.ui.ai_panel import tx as _aitx
-        g = RibbonGroup("AI")
+        g = RibbonGroup(_aitx("title").split(" (")[0])
         self._btn_ai = RibbonButton("✨", _aitx("title").split(" (")[0])
         g.add(self._btn_ai)
         layout.addWidget(g)

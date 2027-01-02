@@ -1,22 +1,20 @@
-﻿; installer.iss — Inno Setup script για PDF-Tsopy 1.7.3
+﻿; installer.iss — Inno Setup script για PDF-Tsopy 1.7.4
 
 #define MyAppName "PDF-Tsopy"
-#define MyAppVersion "1.7.3"
+#define MyAppVersion "1.7.4"
 #define MyAppPublisher "Tsopy"
 #define MyCopyright "Copyright © 2026 By Tsopy"
 #define MyAppURL "https://github.com/tsopy274-coder/PDF-Tsopy"
 #define MyAppExeName "PDF-Tsopy.exe"
 
-#define MySourceDir     "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\dist\PDF-Tsopy"
-#define MyIconFile      "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\assets\logo\PDF-by-tsopy.ico"
-#define MyLicenseFile   "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\LICENSE.txt"
-#define MyReadmeFile    "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\README.txt"
-#define MyChangelogFile "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\CHANGELOG.txt"
-#define MyThirdPartyFile "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\THIRD_PARTY_NOTICES.txt"
+#define MySourceDir     "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.4\dist\PDF-Tsopy"
+#define MyIconFile      "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.4\assets\logo\PDF-by-tsopy.ico"
+#define MyLicenseFile   "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.4\LICENSE.txt"
+#define MyReadmeFile    "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.4\README.txt"
+#define MyChangelogFile "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.4\CHANGELOG.txt"
+#define MyThirdPartyFile "E:\web\Qnap-PDF\PDF-Qnap-264-1.7.4\THIRD_PARTY_NOTICES.txt"
 
-; Ο κωδικός εγκατάστασης ΔΕΝ γράφεται εδώ (το installer.iss ανεβαίνει στο GitHub).
-; Φτιάξε τοπικά το installer_secret.iss (δες installer_secret.iss.example).
-#include "installer_secret.iss"
+; Από 1/1/2027 ο installer ΔΕΝ ζητάει κωδικό εγκατάστασης. Μένει μόνο η ενεργοποίηση μέσα στο πρόγραμμα.
 
 [Setup]
 AppId={{B8F4E1A2-3C5D-4E6F-9A1B-2C3D4E5F6A7B}
@@ -25,7 +23,7 @@ AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppCopyright={#MyCopyright}
-VersionInfoVersion=1.7.3.0
+VersionInfoVersion=1.7.4.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoCopyright={#MyCopyright}
 VersionInfoProductName={#MyAppName}
@@ -46,10 +44,9 @@ WizardStyle=modern
 PrivilegesRequired=admin
 ArchitecturesInstallIn64BitMode=x64compatible
 ChangesAssociations=yes
-Password={#MyInstallPassword}
 
-WizardImageFile=E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\assets\installer\wizard_banner.bmp
-WizardSmallImageFile=E:\web\Qnap-PDF\PDF-Qnap-264-1.7.3\assets\installer\wizard_header.bmp
+WizardImageFile=E:\web\Qnap-PDF\PDF-Qnap-264-1.7.4\assets\installer\wizard_banner.bmp
+WizardSmallImageFile=E:\web\Qnap-PDF\PDF-Qnap-264-1.7.4\assets\installer\wizard_header.bmp
 
 LicenseFile={#MyLicenseFile}
 InfoBeforeFile={#MyReadmeFile}
@@ -60,6 +57,8 @@ Name: "greek";   MessagesFile: "compiler:Languages\Greek.isl"
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "french";  MessagesFile: "compiler:Languages\French.isl"
 Name: "german";  MessagesFile: "compiler:Languages\German.isl"
+Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl"
+Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 
 [CustomMessages]
 ; Ελληνικά
@@ -67,28 +66,36 @@ greek.DesktopIcon=Δημιουργία εικονιδίου στην Επιφά�
 greek.StartMenuIcon=Δημιουργία συντόμευσης στο Μενού Έναρξη
 greek.ExtraIconsGroup=Επιπλέον εικονίδια:
 greek.LaunchApp=Άνοιγμα του PDF-Tsopy τώρα
-greek.ShowPassword=Εμφάνιση κωδικού
 
 ; Αγγλικά
 english.DesktopIcon=Create a desktop icon
 english.StartMenuIcon=Create a Start Menu shortcut
 english.ExtraIconsGroup=Additional icons:
 english.LaunchApp=Launch PDF-Tsopy now
-english.ShowPassword=Show password
 
 ; Γαλλικά
 french.DesktopIcon=Créer une icône sur le Bureau
 french.StartMenuIcon=Créer un raccourci dans le menu Démarrer
 french.ExtraIconsGroup=Icônes supplémentaires :
 french.LaunchApp=Lancer PDF-Tsopy maintenant
-french.ShowPassword=Afficher le mot de passe
 
 ; Γερμανικά
 german.DesktopIcon=Desktopsymbol erstellen
 german.StartMenuIcon=Verknüpfung im Startmenü erstellen
 german.ExtraIconsGroup=Zusätzliche Symbole:
 german.LaunchApp=PDF-Tsopy jetzt starten
-german.ShowPassword=Passwort anzeigen
+
+; Ιταλικά
+italian.DesktopIcon=Crea un'icona sul desktop
+italian.StartMenuIcon=Crea un collegamento nel menu Start
+italian.ExtraIconsGroup=Icone aggiuntive:
+italian.LaunchApp=Avvia PDF-Tsopy adesso
+
+; Ισπανικά
+spanish.DesktopIcon=Crear un icono en el escritorio
+spanish.StartMenuIcon=Crear un acceso directo en el menú Inicio
+spanish.ExtraIconsGroup=Iconos adicionales:
+spanish.LaunchApp=Abrir PDF-Tsopy ahora
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:DesktopIcon}"; GroupDescription: "{cm:ExtraIconsGroup}"
@@ -112,20 +119,7 @@ Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchApp}"; Flags: nowait 
 
 [Code]
 var
-  ShowPasswordCheckBox: TNewCheckBox;
   TasksDefaultsInitialized: Boolean;
-
-const
-  EM_SETPASSWORDCHAR = $00CC;
-
-procedure ShowPasswordCheckBoxClick(Sender: TObject);
-begin
-  if ShowPasswordCheckBox.Checked then
-    SendMessage(WizardForm.PasswordEdit.Handle, EM_SETPASSWORDCHAR, 0, 0)
-  else
-    SendMessage(WizardForm.PasswordEdit.Handle, EM_SETPASSWORDCHAR, Ord('*'), 0);
-  WizardForm.PasswordEdit.Invalidate();
-end;
 
 procedure CurPageChanged(CurPageID: Integer);
 begin
@@ -137,17 +131,4 @@ begin
     if WizardForm.TasksList.Items.Count > 1 then
       WizardForm.TasksList.Checked[1] := True;
   end;
-end;
-
-procedure InitializeWizard();
-begin
-  ShowPasswordCheckBox := TNewCheckBox.Create(WizardForm);
-  ShowPasswordCheckBox.Parent := WizardForm.PasswordPage;
-  ShowPasswordCheckBox.Left := WizardForm.PasswordEdit.Left;
-  ShowPasswordCheckBox.Top := WizardForm.PasswordEdit.Top + WizardForm.PasswordEdit.Height + 12;
-  ShowPasswordCheckBox.Width := WizardForm.PasswordEdit.Width;
-  ShowPasswordCheckBox.Height := 17;
-  ShowPasswordCheckBox.Caption := ExpandConstant('{cm:ShowPassword}');
-  ShowPasswordCheckBox.Checked := False;
-  ShowPasswordCheckBox.OnClick := @ShowPasswordCheckBoxClick;
 end;
